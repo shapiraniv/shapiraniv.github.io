@@ -44,6 +44,7 @@ const publications = [
     },
     thumbnail: '/publications/mosaic-ai-infra-thumbnail.jpeg',
     pdf: '/publications/mosaic-ai-infra.pdf',
+    pdfEn: '/publications/mosaic-ai-infra-en.pdf',
     articleLink: 'https://www.mosaic.org.il/post/%D7%91%D7%99%D7%A0%D7%94-%D7%9E%D7%9C%D7%90%D7%9B%D7%95%D7%AA%D7%99%D7%AA-%D7%9B%D7%AA%D7%A9%D7%AA%D7%99%D7%AA-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA',
     year: '2025'
   }
@@ -60,7 +61,7 @@ const publications = [
     {publications.map((pub) => (
       <article id={pub.id} class="publication-item">
         <div class="publication-thumbnail">
-          <a href={pub.pdf} target="_blank">
+          <a href={pub.pdf} target="_blank" rel="noopener noreferrer">
             <img src={pub.thumbnail} alt={pub.title[lang]} class="img-fluid rounded" />
           </a>
         </div>
@@ -69,15 +70,22 @@ const publications = [
           <p class="publication-meta">{pub.year}{pub.authors && ` · ${pub.authors}`}</p>
           <p class="publication-description">{pub.description[lang]}</p>
           <div class="publication-links">
-            <a href={pub.pdf} target="_blank" class="btn btn-primary btn-sm">
-              {lang === 'en' ? 'Download PDF' : 'הורד PDF'}
+            <a href={pub.pdf} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              {pub.pdfEn
+                ? (lang === 'en' ? 'Download PDF (Hebrew)' : 'הורד PDF (עברית)')
+                : (lang === 'en' ? 'Download PDF' : 'הורד PDF')}
             </a>
+            {pub.pdfEn && (
+              <a href={pub.pdfEn} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                {lang === 'en' ? 'Download PDF (English)' : 'הורד PDF (אנגלית)'}
+              </a>
+            )}
             {pub.externalLink && (
-              <a href={pub.externalLink} target="_blank" class="btn btn-outline-secondary btn-sm">
+              <a href={pub.externalLink} target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm">
                 {lang === 'en' ? 'Interactive Tool' : 'כלי אינטראקטיבי'}
               </a>
             )}
-            <a href={pub.articleLink} target="_blank" class="btn btn-outline-secondary btn-sm">
+            <a href={pub.articleLink} target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm">
               {lang === 'en' ? 'Read Article' : 'קרא מאמר'}
             </a>
           </div>
