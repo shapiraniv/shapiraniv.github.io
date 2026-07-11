@@ -44,9 +44,11 @@ const publications = [
   }
 ];
 
-// Combine and sort by year, take latest 5
+// Combine and sort by date desc, take latest 5.
+// Publications/works only have year granularity — treat them as Jan 1 of that year,
+// so substack posts with a real date within the same year sort ahead of them.
 const allItems = [
-  ...publications,
+  ...publications.map(p => ({ ...p, sortDate: `${p.year}-01-01` })),
   ...sortedWorks.slice(0, 5).map(w => ({
     type: 'graphics',
     id: w.data.id,
@@ -54,7 +56,8 @@ const allItems = [
     thumbnail: w.data.banner,
     link: `/${lang}/graphics/${w.data.id}/`,
     external: false,
-    year: w.data.year
+    year: w.data.year,
+    sortDate: `${w.data.year}-01-01`,
   })),
   ...substackPosts.map(p => ({
     type: 'substack',
@@ -63,9 +66,10 @@ const allItems = [
     thumbnail: null,
     link: p.link,
     external: true,
-    year: p.year
+    year: p.year,
+    sortDate: p.pubDate || `${p.year}-01-01`,
   }))
-].sort((a, b) => parseInt(b.year) - parseInt(a.year)).slice(0, 5);
+].sort((a, b) => (a.sortDate < b.sortDate ? 1 : a.sortDate > b.sortDate ? -1 : 0)).slice(0, 5);
 ---
 
 <BaseLayout title={`${t('page.about')} | Niv Shapira`} lang={lang}>
