@@ -39,8 +39,8 @@
   --ink: #26262b;
   --ink-2: #5c5c66;
   --ink-3: #9b9ba5;
-  /* the notebook's ruled line */
-  --rule: #c3d6ef;
+  /* hairlines under the header and above the footer: a light graphite grey, like the faint link underlines */
+  --rule: #d8d8dc;
   /* coloured pencils, taken from the sketches */
   --red: #d2493c;
   --teal: #3f9a94;
