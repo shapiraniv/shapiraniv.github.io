@@ -8,6 +8,7 @@ import Lightbox from '../components/Lightbox.astro';
 import type { Doodle } from '../data/doodles';
 import { useTranslations } from '../i18n/utils';
 import '../styles/global.css';
+import { tabAttrs } from '../lib/links';
 
 interface Props {
   title?: string;
@@ -84,8 +85,8 @@ const preview = new URL(image ?? '/img/niv-shapira-studio/niv-portrait.jpg', sit
         </div>
         <div class="link-row footer-links">
           <EmailLink label={t('contact.email')} />
-          <a class="ul" href="https://www.linkedin.com/in/niv-shapira/" target="_blank" rel="noopener noreferrer">{t('contact.linkedin')}</a>
-          <a class="ul" href="https://nivshapira.substack.com" target="_blank" rel="noopener noreferrer">{t('nav.substack')}</a>
+          <a class="ul" href="https://www.linkedin.com/in/niv-shapira/" {...tabAttrs('https://www.linkedin.com/in/niv-shapira/')}>{t('contact.linkedin')}</a>
+          <a class="ul" href="https://nivshapira.substack.com" {...tabAttrs('https://nivshapira.substack.com')}>{t('nav.substack')}</a>
         </div>
       </div>
     </footer>

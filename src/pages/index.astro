@@ -54,7 +54,7 @@ const person = {
         <p class="cv-profile">{t('cv.profile')}</p>
         <p class="note link-row cv-contact">
           <EmailLink label={t('contact.email')} />
-          <a class="ul" href="https://www.linkedin.com/in/niv-shapira/" target="_blank" rel="noopener noreferrer">{t('contact.linkedin')}</a>
+          <a class="ul" href="https://www.linkedin.com/in/niv-shapira/" {...tabAttrs('https://www.linkedin.com/in/niv-shapira/')}>{t('contact.linkedin')}</a>
         </p>
       </header>
 
@@ -368,7 +368,7 @@ const person = {
     aspect-ratio: 1;
     overflow: hidden;
     border: 1.5px solid var(--ink-3);
-    border-radius: 7px 3px 8px 2px / 3px 8px 2px 7px;
+    border-radius: var(--radius-frame);
     transition: border-color 0.3s;
   }
 

@@ -5,6 +5,7 @@ import BackLink from '../../components/BackLink.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations } from '../../i18n/utils';
+import { tabAttrs } from '../../lib/links';
 
 type Lang = 'en' | 'he';
 type WorkData = CollectionEntry<'works'>['data'];
@@ -21,7 +22,7 @@ const at = linkWords ? description.indexOf(linkWords) : -1;
 if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${linkWords}" is not in its description`);
 ---
 
-<BaseLayout title={`${workData.title[lang]} | Niv Shapira`} lang={lang} doodle={doodle} description={workData.description[lang]}>
+<BaseLayout title={`${workData.title[lang]} | ${t('site.name')}`} lang={lang} doodle={doodle} description={workData.description[lang]}>
   <article class="work-detail">
     <BackLink href="/" label={t('back.home')} />
     <div data-reveal>
@@ -31,14 +32,14 @@ if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${lin
         {workData.link && at >= 0 ? (
           <>
             {description.slice(0, at)}
-            <a class="faint-link" href={workData.link} target="_blank" rel="noopener noreferrer">{linkWords}</a>
+            <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{linkWords}</a>
             {description.slice(at + linkWords!.length)}
           </>
         ) : (
           <>
             {description}
             {workData.link && (
-              <a class="faint-link" href={workData.link} target="_blank" rel="noopener noreferrer">{workData.link}</a>
+              <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{workData.link}</a>
             )}
           </>
         )}

@@ -6,20 +6,44 @@
   },
   "year": "2020",
   "tags": {
-    "en": ["Document Design", "Medical"],
-    "he": ["עיצוב מסמכים", "רפואה"]
+    "en": [
+      "Document Design",
+      "Medical"
+    ],
+    "he": [
+      "עיצוב מסמכים",
+      "רפואה"
+    ]
   },
   "description": {
     "en": "Business overview document design for Tamar Robotics",
     "he": "עיצוב מסמך התכנית העסקית של תמר רובוטיקה"
   },
-  "banner": "img/tamar-business-overview/tamar-business-overview-banner-blurred-500x500.jpg",
+  "banner": "img/tamar-business-overview/tamar-business-overview-thumb.webp",
   "media": [
-    { "src": "img/tamar-business-overview/tamar-business-overview-01-blurred.jpg", "type": "image" },
-    { "src": "img/tamar-business-overview/tamar-business-overview-02-blurred.jpg", "type": "image" },
-    { "src": "img/tamar-business-overview/tamar-business-overview-03-blurred.jpg", "type": "image" },
-    { "src": "img/tamar-business-overview/tamar-business-overview-04-blurred.jpg", "type": "image" },
-    { "src": "img/tamar-business-overview/tamar-business-overview-05-blurred.jpg", "type": "image" },
-    { "src": "img/tamar-business-overview/tamar-business-overview-06-blurred.jpg", "type": "image" }
+    {
+      "src": "img/tamar-business-overview/tamar-business-overview-01-blurred.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/tamar-business-overview/tamar-business-overview-02-blurred.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/tamar-business-overview/tamar-business-overview-03-blurred.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/tamar-business-overview/tamar-business-overview-04-blurred.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/tamar-business-overview/tamar-business-overview-05-blurred.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/tamar-business-overview/tamar-business-overview-06-blurred.jpg",
+      "type": "image"
+    }
   ]
 }

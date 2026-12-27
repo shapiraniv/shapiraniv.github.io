@@ -15,20 +15,11 @@ export interface ResumeProject {
   href: string;
 }
 
-// Works shown in the margins, with the picture to use for each (most use their banner).
-const WORK_IMAGES: Record<string, string> = {
-  'tamar-explainer-2': 'img/tamar-explainer-2/tamar-explainer-2-01.png',
-  'tamar-explainer': 'img/tamar-explainer/tamar-explainer-banner-500x500.jpg',
-  'tamar-business-overview': 'img/tamar-business-overview/tamar-business-overview-banner-blurred-500x500.jpg',
-  'declining-clot': 'img/declining-clot/declining-clot-banner-500x500.jpg',
-  'niv-in-a-hood-logos': 'img/niv-in-a-hood-logos/niv-in-a-hood-logos-banner-500x500.jpg',
-  'nini-gia': 'img/nini-gia/nini-gia-banner-500x500.jpg',
-  'nini-games': 'img/nini-games/nini-games-banner-500x500.jpg',
-  'the-lolluitar': 'img/the-lolluitar/the-lolluitar-banner-500x500.jpg',
-  'waterclimbs': 'img/waterclimbs/waterclimbs-banner-500x500.jpg',
-  'reincarnation': 'img/reincarnation/reincarnation-banner-500x500.jpg',
-  'tabula-rasa': 'img/tabula-rasa/tabula-rasa-banner-500x500.jpg',
-};
+// Works shown in the margins; each hangs its banner (a small thumbnail made for this).
+const WORK_IDS = [
+  'tamar-explainer-2', 'tamar-explainer', 'tamar-business-overview', 'declining-clot', 'niv-in-a-hood-logos',
+  'nini-gia', 'nini-games', 'the-lolluitar', 'waterclimbs', 'reincarnation', 'tabula-rasa',
+];
 
 const MABUA = { en: 'Mabua Haifa', he: 'מבוע חיפה' };
 
@@ -48,14 +39,12 @@ export async function getResumeProjects(lang: Lang): Promise<Record<string, Resu
   const works = await getCollection('works');
   const products = await getCollection('products');
   const list: ResumeProject[] = [
-    ...publications
-      .filter((p) => p.id === 'mosaic-model' || p.id === 'mosaic-ai-infra')
-      .map((p) => ({ id: p.id, title: p.title[lang], img: coverOf(p, lang), href: `/${p.id}/` })),
+    ...publications.map((p) => ({ id: p.id, title: p.title[lang], img: coverOf(p, lang), href: `/${p.id}/` })),
     ...products.map(({ data: p }) => ({ id: p.id, title: p.title[lang], img: `/${p.card}`, href: `/${p.id}/` })),
-    ...Object.entries(WORK_IMAGES).map(([id, img]) => {
+    ...WORK_IDS.map((id) => {
       const work = works.find((w) => w.data.id === id);
       if (!work) throw new Error(`résumé: no work "${id}" in src/content/works/`);
-      return { id, title: work.data.title[lang], img: `/${img}`, href: `/${id}/` };
+      return { id, title: work.data.title[lang], img: `/${work.data.banner}`, href: `/${id}/` };
     }),
     { id: 'tamar-workspace', title: WORKSPACE[lang], img: '/img/tamar-workspace/clot-model-square.webp', href: '/img/tamar-workspace/clot-models.webp' },
     { id: 'dora', title: DORA[lang], img: '/img/dora/maze.png', href: '/papers/dora-exploration-seminar-2024.pdf' },

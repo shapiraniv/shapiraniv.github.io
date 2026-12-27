@@ -50,10 +50,8 @@ const productsCollection = defineCollection({
     link: z.string().url().optional(),
     card: z.string(),
     facts: z.object({ for: bilingual, role: bilingual, status: bilingual }),
-    /** One before → after number, for a product that has one. */
-    highlight: z.object({ before: bilingual, after: bilingual, label: bilingual }).optional(),
     problem: bilingual,
-    /** Each decision is shown with a screenshot, a gallery, a sketch of a screen, or a diagram of steps. */
+    /** Each decision is shown with a screenshot, a sketch of a screen, or a diagram of steps. */
     decisions: z.array(
       z.object({
         title: bilingual,
@@ -61,8 +59,6 @@ const productsCollection = defineCollection({
         image: z.string().optional(),
         caption: bilingual.optional(),
         flow: z.object({ en: z.array(z.string()), he: z.array(z.string()) }).optional(),
-        /** Several small pictures instead of one screenshot (e.g. images the product made). */
-        gallery: z.array(z.string()).optional(),
         /** How `flow`'s steps are drawn (StepDiagram.astro): flow, row, merge, branch or loop. */
         shape: z.enum(['flow', 'row', 'merge', 'branch', 'loop']).optional(),
         /** A hand-drawn sketch of a screen instead of a screenshot (ScreenSketch.astro), with what it shows. */
