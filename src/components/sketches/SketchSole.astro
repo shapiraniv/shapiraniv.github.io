@@ -1,0 +1,97 @@
+---
+/**
+ * Notebook page 6 (large): a foot seen from below, an arm reaching up out of a hole in its sole.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { hatch, oval, smooth, nearRim } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 3.6 } = Astro.props;
+const vb = '0 0 602 569';
+
+const leg = smooth([[18, 488], [60, 450], [110, 405], [152, 354]]) + smooth([[118, 562], [200, 480], [300, 380], [405, 264]]);
+const footTop = smooth([[170, 222], [200, 196], [250, 186], [330, 178]]);
+const heel = smooth([[330, 178], [390, 180], [430, 186], [441, 210], [430, 240], [405, 262]]);
+const sole = smooth([[405, 262], [360, 282], [300, 296], [262, 305], [235, 318], [212, 325], [190, 330], [174, 345], [158, 352]]);
+const ball = smooth([[158, 352], [140, 348], [130, 335], [132, 312], [150, 305], [176, 298]]);
+const toes = [
+  smooth([[170, 222], [150, 218], [140, 226], [150, 235], [165, 234]]),
+  smooth([[165, 236], [145, 236], [132, 245], [140, 258], [160, 258]]),
+  smooth([[160, 260], [138, 258], [128, 270], [135, 282], [155, 282]]),
+  smooth([[155, 283], [135, 285], [128, 292], [140, 299], [176, 291], [178, 284]]),
+].join('');
+const footPaper = `${footTop}${heel.replace(/^M[^C]*/, '')}${sole.replace(/^M[^C]*/, '')}${ball.replace(/^M[^C]*/, '')}L170 222Z`;
+const footShade = hatch([[176, 300], [230, 312], [262, 305], [300, 296], [250, 318], [212, 330], [180, 340]], { angle: -25, gap: 4, seed: 3, ragged: 14, tilt: 8, skip: 0.2 });
+
+// the hole, tilted with the sole
+const hole = { cx: 307, cy: 236, rx: 62, ry: 30, ri: 50, rj: 22, tilt: -14 };
+const rim = nearRim(hole.cx, hole.cy, hole.rx, hole.ry, hole.ri, hole.rj);
+const holeDark = hatch(oval([hole.cx, hole.cy], hole.ri, hole.rj, { tilt: hole.tilt }), { angle: -14, gap: 1.9, seed: 5, ragged: 6, tilt: 8 });
+
+// the arm: its base is inside the hole, behind the near rim
+const armUpper = smooth([[268, 246], [290, 222], [330, 192], [380, 160], [420, 124], [440, 98], [452, 74], [462, 52], [466, 38]]);
+const armLower = smooth([[324, 263], [345, 240], [370, 215], [400, 186], [430, 160], [460, 138], [490, 122], [510, 112], [525, 103]]);
+const hand = [
+  smooth([[466, 38], [465, 28], [472, 22], [480, 30], [478, 48], [472, 64], [470, 72]]),
+  smooth([[470, 72], [485, 58], [500, 42], [515, 25], [522, 12]]),
+  smooth([[522, 12], [530, 8], [536, 16], [534, 26]]),
+  smooth([[534, 24], [545, 20], [552, 30], [548, 40]]),
+  smooth([[548, 38], [558, 38], [563, 48], [556, 58]]),
+  smooth([[556, 58], [566, 62], [566, 76], [555, 80]]),
+  smooth([[555, 80], [540, 90], [525, 100], [510, 108]]),
+].join('');
+// Closed below the hole's inner rim, so the near rim (drawn over it) is what ends the arm.
+const armPaper = `${armUpper}L470 72L500 42L522 12L540 15L565 70L525 103L324 263L300 262L268 246Z`;
+---
+
+<div class:list={['sk', 'sk-sole', cls]} style={`aspect-ratio:602/569;--sk-w:${weight}`} aria-hidden="true">
+  <svg class="sk-l" viewBox={vb}>
+    <path class="o" d={leg}></path>
+    <path class="p" d={footPaper}></path>
+    <path class="h" stroke-opacity=".3" d={footShade}></path>
+    <path class="o" d={footTop}></path>
+    <path class="o" d={heel}></path>
+    <path class="o" d={sole}></path>
+    <path class="o" d={ball}></path>
+    <path class="o thin" d={toes}></path>
+    <g transform={`rotate(${hole.tilt} ${hole.cx} ${hole.cy})`}>
+      <ellipse class="p" cx={hole.cx} cy={hole.cy} rx={hole.rx} ry={hole.ry}></ellipse>
+    </g>
+    <path class="h" style="--h-w:.55" stroke-opacity=".85" d={holeDark}></path>
+    <g transform={`rotate(${hole.tilt} ${hole.cx} ${hole.cy})`}>
+      <ellipse class="o" cx={hole.cx} cy={hole.cy} rx={hole.rx} ry={hole.ry}></ellipse>
+      <ellipse class="o thin" cx={hole.cx} cy={hole.cy} rx={hole.ri} ry={hole.rj}></ellipse>
+    </g>
+  </svg>
+
+  <svg class="sk-l sole-arm" viewBox={vb} style="--d:.7s">
+    <path class="p" d={armPaper}></path>
+    <path class="o" d={armUpper}></path>
+    <path class="o" d={armLower}></path>
+    <path class="o thin" d={hand}></path>
+    <path class="o thin" stroke-opacity=".5" d="M505 55L540 32M510 70L548 48M515 86L552 66"></path>
+  </svg>
+
+  <!-- near rim of the hole, over the base of the arm -->
+  <svg class="sk-l" viewBox={vb}>
+    <g transform={`rotate(${hole.tilt} ${hole.cx} ${hole.cy})`}>
+      <path class="p" d={rim.band}></path>
+      <path class="o" d={rim.outer}></path>
+      <path class="o thin" d={rim.inner}></path>
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  .sole-arm {
+    transform-origin: 49% 43%;
+    animation: sole-reach 4.8s ease-in-out infinite alternate;
+  }
+  @keyframes sole-reach {
+    from { rotate: -2deg; }
+    to { rotate: 1.6deg; }
+  }
+</style>

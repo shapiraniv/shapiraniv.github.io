@@ -1,0 +1,195 @@
+---
+/**
+ * One product as a case: who it is for, the problem, the decisions behind it (each beside the screen
+ * that shows it), and what came of it. The words and pictures are in src/content/products/.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
+import StepDiagram from '../../components/StepDiagram.astro';
+import ScreenSketch from '../../components/ScreenSketch.astro';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../../i18n/utils';
+import { tabAttrs } from '../../lib/links';
+
+type Lang = 'en' | 'he';
+type Product = CollectionEntry<'products'>['data'];
+
+
+const { product, lang } = Astro.props as { product: Product; lang: Lang };
+const t = useTranslations(lang);
+const facts = [
+  { label: t('products.for'), value: product.facts.for[lang] },
+  { label: t('products.role'), value: product.facts.role[lang] },
+  { label: t('products.status'), value: product.facts.status[lang] },
+];
+---
+
+<BaseLayout title={`${product.title[lang]} | ${t('site.name')}`} lang={lang} description={product.tagline[lang]}>
+  <article class="case">
+    <BackLink href="/" label={t('back.home')} />
+
+    <header class="case-head" data-reveal>
+      <img class="case-logo" src={`/${product.card}`} alt="" width="600" height="600" />
+      <h1><bdi>{product.title[lang]}</bdi></h1>
+      <p class="tagline">{product.tagline[lang]}</p>
+      {product.link && (
+        <p class="visit"><a class="faint-link" href={product.link} {...tabAttrs(product.link)}>{t('products.visit')}</a></p>
+      )}
+    </header>
+
+    <dl class="facts" data-reveal>
+      {facts.map((f) => (
+        <div>
+          <dt class="note">{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <section class="plain" data-reveal>
+      <h2 class="section-title section-title--strong">{t('products.problem')}</h2>
+      <p>{product.problem[lang]}</p>
+    </section>
+
+    <section>
+      <h2 class="section-title section-title--strong">{t('products.decisions')}</h2>
+      {product.decisions.map((d) => (
+        <div class="decision" data-reveal>
+          <div class="why">
+            <h3>{d.title[lang]}</h3>
+            <p>{d.text[lang]}</p>
+          </div>
+          {d.image && (
+            <figure>
+              <a href={`/${d.image}`} title={t('products.enlarge')}>
+                <img src={`/${d.image}`} alt={d.caption?.[lang] ?? d.title[lang]} loading="lazy" />
+              </a>
+              {d.caption && <figcaption class="note">{d.caption[lang]}</figcaption>}
+            </figure>
+          )}
+          {d.sketch && <ScreenSketch view={d.sketch.view} label={d.sketch.label[lang]} />}
+          {d.flow && <StepDiagram steps={d.flow[lang]} shape={d.shape} />}
+        </div>
+      ))}
+    </section>
+
+    {product.outcome && (
+      <section class="plain" data-reveal>
+        <h2 class="section-title section-title--strong">{t('products.outcome')}</h2>
+        <p>{product.outcome[lang]}</p>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  /* Title and tagline on one side, the product's logo (its card) at the top of the other. */
+  .case-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .case-head > :not(.case-logo) {
+    grid-column: 1;
+  }
+
+  .case-logo {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: clamp(4.5rem, 12vw, 8rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-top: 1.6rem;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-frame);
+  }
+
+  .case h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    margin-block: 1.4rem 0.8rem;
+  }
+
+  /* Same voice as the résumé's profile line under the name. */
+  .tagline {
+    max-width: 38rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .visit {
+    margin: 0;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem clamp(1.5rem, 4vw, 3rem);
+    margin: clamp(2rem, 5vw, 2.75rem) 0 0;
+  }
+
+  .facts dd {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* Spaced like the résumé's sections. */
+  section {
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .plain p {
+    max-width: 42rem;
+  }
+
+  /* The reason on one side, the screen that shows it on the other. */
+  .decision {
+    display: grid;
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    gap: 1.25rem clamp(1.75rem, 5vw, 4rem);
+    align-items: start;
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .decision h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .decision p {
+    margin: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  figure img {
+    max-height: 34rem;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-frame);
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+  }
+
+  @media (max-width: 52rem) {
+    .decision {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

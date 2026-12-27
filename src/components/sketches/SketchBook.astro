@@ -1,0 +1,240 @@
+---
+/**
+ * Notebook sketch 2: a figure whose head and neck come up through a hole in an open book;
+ * the rest of the body hangs below it.
+ *
+ * Traced from the notebook page: coordinates are the page's own (1 unit = 1 px of the photo crop).
+ */
+import { rng, hatch, hatchQuad, oval, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 4 } = Astro.props;
+const vb = '0 0 625 1014';
+
+// --- the book. Corners of the two page surfaces; the spine runs between them, behind the head.
+const spineTop: Pt = [256, 168];
+const spineBottom: Pt = [373, 401];
+const rightPage: [Pt, Pt, Pt, Pt] = [spineTop, [452, 44], [568, 262], spineBottom];
+const leftPage: [Pt, Pt, Pt, Pt] = [[80, 330], spineTop, spineBottom, [207, 528]];
+
+const bookPaper =
+  'M113 277C92 290 76 310 75 337C76 368 92 410 122 462C150 510 182 548 208 568L214 584C270 530 334 484 393 443L566 326L577 300L568 262L452 44L256 168Z';
+const rightEdge = 'M300 140L452 44C488 96 532 180 568 262';
+const rightBottom = 'M568 262C500 300 430 350 373 401';
+const rightBlock = 'M568 262L577 300L566 326C504 362 446 404 393 443';
+const leftOuter = 'M113 277C92 290 76 310 75 337C76 368 92 410 122 462C150 510 182 548 208 568L214 584';
+const leftInner = 'M80 334C84 372 108 420 138 458C162 486 186 510 207 528';
+const leftBottom = 'M207 528C262 478 322 438 373 401';
+const blockBottom = 'M214 584C270 530 334 484 393 443';
+
+const text = rng(11);
+const rightText = hatchQuad(rightPage, 10, text, { inset: 0.1, from: 0.12, to: 0.9 });
+const leftText = hatchQuad(leftPage, 9, text, { inset: 0.14, from: 0.2, to: 0.92, ragged: 0.4 });
+
+// The edge of the page block, seen from below: this is the darkest part of the book.
+const leftFace: Pt[] = [[207, 528], [373, 401], [393, 443], [214, 584]];
+const rightFace: Pt[] = [[373, 401], [568, 262], [577, 300], [566, 326], [393, 443]];
+const faceShade = [
+  hatch(leftFace, { angle: -38, gap: 2.2, seed: 4, ragged: 14, tilt: 5 }),
+  hatch(leftFace, { angle: 40, gap: 4.5, seed: 9, ragged: 10, tilt: 12 }),
+  hatch(rightFace, { angle: -35, gap: 2.6, seed: 6, ragged: 16, tilt: 5 }),
+].join('');
+const sideFace = hatch([[78, 340], [100, 410], [150, 480], [205, 534], [208, 566], [150, 506], [96, 420]], { angle: 52, gap: 5, seed: 13, ragged: 20, tilt: 4 });
+
+// --- the hole in the page
+const hole = oval([222, 365], 60, 61, { tilt: 12 });
+const holeShade = [
+  hatch(hole, { angle: -50, gap: 2.2, seed: 2, ragged: 5, tilt: 10 }),
+  hatch(hole, { angle: 35, gap: 3.4, seed: 8, ragged: 5, tilt: 12 }),
+].join('');
+const underHole = hatch([[176, 418], [262, 410], [312, 430], [340, 440], [250, 500], [200, 470]], { angle: -36, gap: 3, seed: 17, ragged: 24, tilt: 8 });
+
+// --- head and neck
+const headNeck =
+  'M203 408C198 374 186 330 166 292C140 276 112 252 102 218C96 196 96 178 98 162C104 110 140 64 190 58C236 54 268 90 273 140C276 180 262 220 236 244C228 252 220 258 213 262C222 304 236 352 248 404';
+const jaw = 'M98 162C96 178 96 196 102 218C112 252 140 276 166 292';
+const neckLeft = 'M166 292C186 330 198 374 203 408';
+const face = 'M190 58C236 54 268 90 273 140C276 180 262 220 236 244C228 252 220 258 213 262C222 304 236 352 248 404';
+const crown = 'M98 162C104 110 140 64 190 58';
+const mouth = 'M178 218C200 216 226 204 243 185C248 204 228 230 200 233C190 232 182 226 178 218Z';
+
+const hairArea: Pt[] = [[34, 206], [40, 150], [66, 96], [110, 48], [160, 18], [236, 10], [262, 26], [240, 62], [196, 60], [150, 84], [120, 124], [102, 166], [100, 216], [84, 262], [52, 262]];
+const hair = [
+  hatch(hairArea, { angle: -52, gap: 4.6, seed: 5, ragged: 34, tilt: 7 }),
+  hatch(hairArea, { angle: -44, gap: 8, seed: 14, ragged: 40, tilt: 10 }),
+].join('');
+const nape = hatch([[44, 196], [98, 190], [108, 240], [150, 276], [96, 280], [48, 258]], { angle: 20, gap: 4, seed: 22, ragged: 18, tilt: 16 });
+const neckShade = hatch([[176, 318], [230, 322], [248, 404], [203, 408]], { angle: 76, gap: 3.4, seed: 3, ragged: 26, tilt: 6, skip: 0.15 });
+// Where the neck goes down into the hole it darkens until it is lost in it — no visible end.
+const neckSink = [
+  hatch([[190, 366], [244, 362], [256, 420], [196, 424]], { angle: 76, gap: 2, seed: 33, ragged: 22, tilt: 8 }),
+  hatch([[192, 384], [248, 380], [258, 424], [196, 428]], { angle: -40, gap: 2, seed: 34, ragged: 10, tilt: 10 }),
+].join('');
+const cheek = hatch([[236, 150], [270, 150], [262, 214], [238, 236]], { angle: 70, gap: 5, seed: 31, ragged: 14, tilt: 8, skip: 0.2 });
+
+// --- the body below the book
+const underBook: Pt[] = [[224, 566], [300, 506], [400, 446], [426, 474], [402, 540], [360, 604], [352, 648], [250, 648], [234, 606]];
+const bodyShade = [
+  hatch(underBook, { angle: -38, gap: 2.6, seed: 7, ragged: 20, tilt: 8 }),
+  hatch(underBook, { angle: 56, gap: 7, seed: 12, ragged: 22, tilt: 12, skip: 0.2 }),
+].join('');
+const belt: Pt[] = [[286, 746], [386, 706], [390, 724], [292, 770]];
+const beltShade = [
+  hatch(belt, { angle: -23, gap: 1.7, seed: 4, ragged: 10, tilt: 4 }),
+  hatch([[282, 728], [392, 692], [398, 742], [300, 786]], { angle: -23, gap: 4, seed: 18, ragged: 22, tilt: 8, skip: 0.2 }),
+].join('');
+const legShade = hatch([[352, 792], [386, 760], [408, 830], [432, 900], [404, 902], [372, 850]], { angle: 68, gap: 5, seed: 27, ragged: 26, tilt: 6, skip: 0.25 });
+
+const legLeft = 'M292 760C306 820 322 880 334 924C340 942 352 952 372 954C392 955 408 948 411 934C412 926 406 916 398 908C380 880 362 830 340 792';
+const legRight = 'M352 792C366 832 384 876 404 904C414 918 428 934 442 934C452 932 454 920 448 910C430 890 416 860 406 824C398 796 392 770 386 744';
+---
+
+<div class:list={['sk', 'sk-book', cls]} style={`aspect-ratio:625/1014;--sk-w:${weight}`} data-eyes="0.16" aria-hidden="true">
+  <svg class="sk-l book-legs" viewBox={vb} style="--d:1s">
+    <path class="h" stroke-opacity=".4" d={legShade}></path>
+    <path class="o" d={legLeft}></path>
+    <path class="o" d={legRight}></path>
+  </svg>
+
+  <svg class="sk-l" viewBox={vb} style="--d:.8s">
+    <path class="t" fill-opacity=".5" d="M246 560C300 520 360 480 404 462C404 520 372 580 350 620L262 628Z"></path>
+    <path class="h" style="--h-w:.5" stroke-opacity=".6" d={bodyShade}></path>
+    <path class="h" style="--h-w:.6" stroke-opacity=".8" d={beltShade}></path>
+    <g class="o">
+      <!-- left arm and hand -->
+      <path d="M236 590C228 630 226 690 232 730C236 748 242 758 246 764"></path>
+      <path d="M262 650C258 690 258 725 266 762"></path>
+      <path d="M246 762C240 778 244 800 258 810C270 814 276 800 274 782C273 772 270 765 266 762"></path>
+      <path class="thin" d="M262 790l10 -4"></path>
+      <!-- torso -->
+      <path d="M262 700C270 720 280 740 292 756"></path>
+      <path d="M350 588C356 630 364 680 372 716"></path>
+      <path d="M290 757L386 716"></path>
+      <!-- right arm and hand -->
+      <path d="M352 556C372 580 392 612 404 650C410 668 414 684 416 694"></path>
+      <path d="M354 592C366 616 378 640 386 664"></path>
+      <path d="M386 664C380 672 388 690 396 702C404 708 416 704 417 692"></path>
+      <path class="thin" d="M392 668l8 -12"></path>
+    </g>
+  </svg>
+
+  <svg class="sk-l" viewBox={vb} style="--d:.4s">
+    <path class="p" d={bookPaper}></path>
+    <path class="t" fill-opacity=".5" d="M216 548C270 500 330 456 384 424L392 440C334 480 270 528 218 578Z"></path>
+    <path class="h" style="--h-w:.5" stroke-opacity=".75" d={faceShade}></path>
+    <path class="h" stroke-opacity=".4" d={sideFace}></path>
+    <path class="h" style="--h-w:.5" stroke-opacity=".55" d={underHole}></path>
+    <path class="o thin" stroke-opacity=".75" d={rightText}></path>
+    <path class="o thin" stroke-opacity=".7" d={leftText}></path>
+    <g class="o">
+      <path d={rightEdge}></path>
+      <path d={rightBottom}></path>
+      <path d={rightBlock}></path>
+      <path d={leftOuter}></path>
+      <path d={leftInner}></path>
+      <path d={leftBottom}></path>
+      <path d={blockBottom}></path>
+      <path d="M373 401L393 443"></path>
+      <path class="thin" stroke-opacity=".6" d="M300 270L373 401M96 404C122 452 160 500 204 546"></path>
+    </g>
+    <path class="o e" d={rightEdge}></path>
+    <path class="o e" d={blockBottom}></path>
+
+    <!-- the hole -->
+    <g transform="rotate(12 222 365)">
+      <ellipse class="p" cx="222" cy="365" rx="67" ry="68"></ellipse>
+      <ellipse class="s" fill-opacity=".5" cx="222" cy="365" rx="60" ry="61"></ellipse>
+    </g>
+    <path class="h" style="--h-w:.6" stroke-opacity=".85" d={holeShade}></path>
+    <g class="o" transform="rotate(12 222 365)">
+      <ellipse cx="222" cy="365" rx="67" ry="68"></ellipse>
+      <ellipse class="thin" cx="222" cy="365" rx="60" ry="61"></ellipse>
+    </g>
+  </svg>
+
+  <svg class="sk-l book-head" viewBox={vb}>
+    <path class="p" d={`${headNeck}Z`}></path>
+    <path class="h" stroke-opacity=".45" d={neckShade}></path>
+    <path class="h" stroke-opacity=".35" d={cheek}></path>
+    <path class="h" style="--h-w:.5" stroke-opacity=".6" d={nape}></path>
+    <path class="h" style="--h-w:.56" stroke-opacity=".7" d={hair}></path>
+    <path class="o thin" stroke-opacity=".5" d={crown}></path>
+    <path class="o" d={jaw}></path>
+    <path class="o" d={neckLeft}></path>
+    <path class="o" d={face}></path>
+    <path class="o e" d={jaw}></path>
+    <path class="o e" d={face}></path>
+
+    <g class="eye">
+      <ellipse class="p" cx="159" cy="160" rx="18" ry="33" transform="rotate(-13 159 160)"></ellipse>
+      <ellipse class="o" cx="159" cy="160" rx="18" ry="33" transform="rotate(-13 159 160)"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="165" cy="172" rx="9.5" ry="15" transform="rotate(-13 165 172)"></ellipse></g>
+    </g>
+    <g class="eye">
+      <ellipse class="p" cx="211" cy="130" rx="21" ry="22"></ellipse>
+      <ellipse class="o" cx="211" cy="130" rx="21" ry="22"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="213" cy="141" rx="10" ry="9.5"></ellipse></g>
+    </g>
+    <g class="o">
+      <path class="thin" d="M129 146C130 136 136 128 144 124M196 96L216 93"></path>
+      <path d="M118 188C106 184 98 196 102 208C106 220 116 226 126 222"></path>
+      <path class="thin" d="M112 198C108 204 112 212 118 212"></path>
+      <path d="M207 168C202 176 200 184 204 190L212 190"></path>
+    </g>
+    <path class="p" d={mouth}></path>
+    <path class="o" d={mouth}></path>
+  </svg>
+
+  <!-- The near side of the hole, over the base of the neck, so the neck reads as coming out of it. -->
+  <svg class="sk-l" viewBox={vb} style="--d:.5s">
+    <ellipse class="t" fill-opacity=".9" cx="225" cy="404" rx="30" ry="20"></ellipse>
+    <path class="h" style="--h-w:.6" stroke-opacity=".85" d={neckSink}></path>
+    <path class="o" d="M168 398C182 424 216 438 248 428C262 424 274 414 282 402"></path>
+  </svg>
+</div>
+
+<style is:global>
+  /* The head pops up through the hole on arrival, then nods; the legs dangle. */
+  .book-head {
+    transform-origin: 35.5% 39%;
+    animation: book-nod 5.2s ease-in-out infinite alternate;
+  }
+
+  .js .sk-book .book-head {
+    scale: 0.25;
+    opacity: 0;
+    transition:
+      scale 0.9s cubic-bezier(0.3, 1.45, 0.5, 1) 0.9s,
+      opacity 0.3s ease 0.9s;
+  }
+
+  .js .sk-book.is-in .book-head {
+    scale: 1;
+    opacity: 1;
+  }
+
+  .book-legs {
+    transform-origin: 54% 75%;
+    animation: book-dangle 3.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes book-nod {
+    from { rotate: -2deg; }
+    to { rotate: 1.6deg; }
+  }
+
+  @keyframes book-dangle {
+    from { rotate: -2.5deg; }
+    to { rotate: 3deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .sk-book .book-head {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+</style>

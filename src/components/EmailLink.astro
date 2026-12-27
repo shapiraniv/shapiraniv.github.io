@@ -1,0 +1,21 @@
+---
+/**
+ * An "Email" link whose address never appears in the page as written: it is stored in two pieces
+ * and joined in the browser. Spam bots that read the raw page find no address; visitors get a
+ * normal link that opens their mail app. Without scripts the link does nothing (rare).
+ */
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = 'ul' } = Astro.props;
+---
+
+<a class={className} data-mail-user="shapiraniv" data-mail-host="gmail.com">{label}</a>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mail-user]')) {
+    link.href = `mailto:${link.dataset.mailUser}@${link.dataset.mailHost}`;
+  }
+</script>

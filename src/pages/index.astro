@@ -1,10 +1,437 @@
 ---
+/**
+ * The home page: Niv's résumé. Phrases that name a project are linked; each linked project's picture
+ * hangs in the margin beside its phrase, joined to it by a faint pencil line. Pointing at the phrase
+ * or the picture brings both, and the line, to full colour.
+ *
+ * The words are in ResumeEn (src/components/resume/); the projects they link to, with
+ * their titles and pictures, in src/lib/resume.ts. The earlier home page (one grid of everything
+ * with filters) is kept, unbuilt, in src/pages/mock/_grid.astro.
+ *
+ * Layout is done in the browser (see the script): each picture goes to the free spot in the margins
+ * nearest its phrase's height, with clear space kept from the text. On narrow screens (phones) the
+ * text steps aside for one slim column of small pictures down the far edge, always in colour.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailLink from '../components/EmailLink.astro';
+import ResumeEn from '../components/resume/ResumeEn.astro';
+import { getSubstackPosts } from '../lib/substack';
+import { getResumeProjects, type Lang } from '../lib/resume';
+import { useTranslations } from '../i18n/utils';
+import { tabAttrs } from '../lib/links';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+const p = await getResumeProjects(lang);
+const posts = await getSubstackPosts();
+
+// Who this is, for search engines and AI assistants: the same facts the page shows, nothing more
+// (no email, no phone).
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t('site.name'),
+  url: new URL('/', Astro.site).href,
+  image: new URL('/img/niv-shapira-studio/niv-portrait.jpg', Astro.site).href,
+  jobTitle: 'AI Policy Researcher',
+  description: t('cv.profile'),
+  worksFor: { '@type': 'Organization', name: 'Mosaic Institute' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Hebrew University of Jerusalem' },
+  knowsAbout: ['AI governance', 'AI policy', 'Economics of AI', 'Post-labor economics', 'Economic modelling', 'AI products'],
+  sameAs: ['https://www.linkedin.com/in/niv-shapira/', 'https://nivshapira.substack.com'],
+};
 ---
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0;url=/en/about/" />
-    <link rel="canonical" href="/en/about/" />
-  </head>
-  <body></body>
-</html>
+
+<BaseLayout title={t('site.name')} lang={lang} jsonLd={person}>
+  <div class="cv" data-cv>
+    <svg class="cv-lines" aria-hidden="true"></svg>
+
+    <article class="cv-text">
+      <header class="cv-head">
+        <p class="note note--script">{t('about.hello')}</p>
+        <h1>{t('site.name')}</h1>
+        <img class="cv-portrait" src="/img/niv-shapira-studio/niv-portrait.jpg?v=3" alt={t('site.name')} width="480" height="480" />
+        <p class="cv-profile">{t('cv.profile')}</p>
+        <p class="note link-row cv-contact">
+          <EmailLink label={t('contact.email')} />
+          <a class="ul" href="https://www.linkedin.com/in/niv-shapira/" {...tabAttrs('https://www.linkedin.com/in/niv-shapira/')}>{t('contact.linkedin')}</a>
+        </p>
+      </header>
+
+      <ResumeEn p={p} posts={posts} />
+    </article>
+
+    {Object.values(p).map((proj) => (
+      <a class="cv-pic" data-link={proj.id} data-caption={proj.title} href={proj.href} {...tabAttrs(proj.href)} title={proj.title}>
+        <span class="cv-frame"><img src={proj.img} alt="" loading="lazy" /></span>
+        <span class="note">{proj.title}</span>
+      </a>
+    ))}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const cv = document.querySelector('[data-cv]');
+      if (!cv) return;
+      const svg = cv.querySelector('.cv-lines');
+      const pics = [...cv.querySelectorAll('.cv-pic')];
+      const words = [...cv.querySelectorAll('.cv-link')];
+      const GAP = 14;
+
+      // One line per phrase-picture pair; both ends and the line light up together.
+      const setOn = (id, on) => {
+        for (const el of cv.querySelectorAll(`[data-link="${id}"]`)) el.classList.toggle('is-on', on);
+        svg.querySelector(`[data-link="${id}"]`)?.classList.toggle('is-on', on);
+      };
+      for (const el of [...pics, ...words]) {
+        el.addEventListener('mouseenter', () => setOn(el.dataset.link, true));
+        el.addEventListener('mouseleave', () => setOn(el.dataset.link, false));
+        el.addEventListener('focus', () => setOn(el.dataset.link, true));
+        el.addEventListener('blur', () => setOn(el.dataset.link, false));
+      }
+
+      const layout = () => {
+        // Two layouts, chosen by the room beside the text (not a fixed breakpoint):
+        //  - margins: pictures in both margins, 1–2 columns a side, sized to fit (5–8rem), faded until pointed at;
+        //  - slim (phones): the text steps aside for one column of small pictures, always in colour (no hover).
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const between = 16;
+        const minPic = 5 * rem;
+        const maxPic = 8 * rem;
+        const cvWidth = cv.getBoundingClientRect().width;
+        const textWidth = Math.min(38 * rem, cvWidth);
+        const sideRoom = (cvWidth - textWidth) / 2;
+        // clear space between the text and the nearest pictures: grows with the window, 2.5–7rem
+        const wideClear = Math.min(7 * rem, Math.max(2.5 * rem, innerWidth * 0.045));
+        const wide = sideRoom - wideClear >= minPic;
+        cv.classList.toggle('is-wide', wide);
+        cv.classList.toggle('is-narrow', !wide);
+        svg.replaceChildren();
+        cv.style.minHeight = '';
+        const rtl = getComputedStyle(cv).direction === 'rtl';
+
+        // Picture size and columns per side: two columns when both can be at least 5rem, else one.
+        const usable = sideRoom - wideClear;
+        const count = wide ? (usable >= 2 * minPic + between ? 2 : 1) : 1;
+        // With a single column a side the pictures stack tall, so they stay small and drop their captions.
+        const picW = wide ? Math.min(count === 1 ? 5.5 * rem : maxPic, (usable - (count - 1) * between) / count) : 0;
+        cv.classList.toggle('is-single', wide && count === 1);
+        for (const p of pics) p.style.width = wide ? `${picW}px` : '';
+
+        const box = cv.getBoundingClientRect();
+        const text = cv.querySelector('.cv-text').getBoundingClientRect();
+        const mid = text.left + text.width / 2;
+        svg.setAttribute('width', box.width);
+        svg.setAttribute('height', box.height);
+
+        // Each column remembers where its pictures sit. A picture goes to the free spot nearest its
+        // phrase's height, above or below it, preferring the side the phrase leans towards and the
+        // column nearest the text. Nothing goes up beside the opening (name, photo, headline).
+        const slimW = pics[0].offsetWidth;
+        const clear = wide ? wideClear : 0.8 * rem;
+        const w = wide ? picW : slimW;
+        const sides = wide ? ['left', 'right'] : [rtl ? 'left' : 'right'];
+        const columns = [];
+        for (const side of sides) {
+          for (let i = 0; i < count; i++) {
+            // i = 0 is the column next to the text; the second steps outwards
+            const x = side === 'left' ? text.left - box.left - clear - w - i * (w + between) : text.right - box.left + clear + i * (w + between);
+            columns.push({ side, x, nearness: i, placed: [], crossing: [] });
+          }
+        }
+
+        const gap = wide ? GAP : 6;
+        const headBottom = cv.querySelector('.cv-head').getBoundingClientRect().bottom - box.top + gap;
+        const overlaps = (spans, y1, y2) => spans.some(([a, b]) => a < y2 && b > y1);
+        // The free top nearest `ideal` in a column (going up counts 1.5x): the ideal itself, or just
+        // above or below a picture already there.
+        const freeTop = (col, ideal, h) => {
+          const tries = [ideal, ...col.placed.flatMap(([a, b]) => [b + gap, a - gap - h])];
+          const fits = tries.filter((t) => t >= headBottom && !overlaps(col.placed, t - gap + 0.5, t + h + gap - 0.5));
+          const shift = (t) => (t < ideal ? (ideal - t) * 1.5 : t - ideal);
+          return fits.reduce((best, t) => (shift(t) < shift(best) ? t : best), Infinity);
+        };
+        let lowest = 0;
+
+        for (const word of words) {
+          const pic = pics.find((p) => p.dataset.link === word.dataset.link);
+          if (!pic) continue;
+          const rects = [...word.getClientRects()];
+          const first = rects[0];
+          const leans = first.left + first.width / 2 < mid ? 'left' : 'right';
+          const h = pic.offsetHeight;
+          const ideal = first.top + first.height / 2 - box.top - h / 2.6;
+          // A wrapped phrase's line leaves from the end on the picture's side: its first line on the
+          // right, its last on the left (in reading order these are its outer ends).
+          const endOn = (side) => (side === 'left' ? rects.reduce((a, r) => (r.left < a.left ? r : a)) : rects.reduce((a, r) => (r.right > a.right ? r : a)));
+          const endY = (side) => { const r = endOn(side); return r.top + r.height / 2 - box.top; };
+          // A line to an outer column passes through the columns inside it. A picture sitting on a line
+          // is avoided, but only gently: keeping pictures near their phrases matters more.
+          const lineSpan = (side, top) => [Math.min(endY(side), top + w / 2) - 8, Math.max(endY(side), top + w / 2) + 8];
+          const inside = (col) => columns.filter((c) => c.side === col.side && c.nearness < col.nearness);
+          const blocked = (col, top) => overlaps(col.crossing, top, top + h) || inside(col).some((c) => overlaps(c.placed, ...lineSpan(col.side, top)));
+          let best = null;
+          for (const col of columns) {
+            const top = freeTop(col, ideal, h);
+            // above the phrase is fine, but a little less natural than below
+            const shift = top < ideal ? (ideal - top) * 1.5 : top - ideal;
+            const cost = shift + (col.side === leans ? 0 : 60) + col.nearness * 35 + (blocked(col, top) ? 90 : 0);
+            if (!best || cost < best.cost) best = { col, top, cost };
+          }
+          const { col, top } = best;
+          lowest = Math.max(lowest, top + h);
+          col.placed.push([top, top + h]);
+          for (const c of inside(col)) c.crossing.push(lineSpan(col.side, top));
+          pic.style.left = `${col.x}px`;
+          pic.style.top = `${top}px`;
+
+          // The line: one curve from the phrase's end on the picture's side to the picture's inner edge,
+          // leaving and arriving level; it may cut across the text on its way (Niv likes that).
+          const end = endOn(col.side);
+          const wordY = endY(col.side);
+          const x1 = (col.side === 'left' ? end.left - 4 : end.right + 4) - box.left;
+          const imgEdge = col.side === 'left' ? col.x + w : col.x;
+          const y2 = top + pic.querySelector('.cv-frame').offsetHeight / 2;
+          const bend = (imgEdge - x1) * 0.5;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M${x1} ${wordY}C${x1 + bend} ${wordY} ${imgEdge - bend} ${y2} ${imgEdge} ${y2}`);
+          path.dataset.link = word.dataset.link;
+          svg.append(path);
+        }
+
+        // Pictures hang over the page, so the page itself must reach past the lowest one, or it runs
+        // into the footer.
+        if (lowest + gap > box.height) {
+          cv.style.minHeight = `${lowest + gap}px`;
+          svg.setAttribute('height', lowest + gap);
+        }
+      };
+
+      layout();
+      document.fonts?.ready.then(layout);
+      addEventListener('load', layout);
+      let t = 0;
+      addEventListener('resize', () => {
+        clearTimeout(t);
+        t = setTimeout(layout, 120);
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  /* Global because the words live in ResumeEn; every rule is scoped under .cv. */
+  /* The resume area reaches past the site's content column to nearly the full window, so the margins
+     have room for pictures (still centred on the page). */
+  .cv {
+    position: relative;
+    width: min(100vw - 2.5rem, 100rem);
+    margin-inline: calc((100% - min(100vw - 2.5rem, 100rem)) / 2);
+    padding-top: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .cv-text {
+    position: relative;
+    z-index: 1;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+
+  .cv-head {
+    text-align: center;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .cv-head .note--script {
+    margin: 0 0 0.3rem;
+    font-size: 1.45rem;
+  }
+
+  .cv-contact {
+    justify-content: center;
+  }
+
+  .cv-head h1 {
+    font-size: clamp(2.8rem, 8vw, 4.8rem);
+    line-height: 1;
+  }
+
+  /* The same round portrait as the home page. */
+  .cv-portrait {
+    display: block;
+    width: clamp(6.5rem, 16vw, 8.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: clamp(1.25rem, 4vw, 2rem) auto 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  }
+
+  .cv-profile {
+    margin: 1.1rem auto 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--ink-2);
+    text-wrap: balance;
+  }
+
+  .cv section {
+    margin-top: clamp(2rem, 5vw, 2.75rem);
+  }
+
+  .cv-role {
+    margin-bottom: 1.6rem;
+  }
+
+  .cv h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+  }
+
+  .cv h3 .note {
+    display: block;
+    font-size: 1.1rem;
+  }
+
+  .cv ul {
+    padding-inline-start: 1.1rem;
+  }
+
+  .cv li {
+    margin-bottom: 0.55rem;
+  }
+
+  .cv-plain {
+    list-style: none;
+    padding: 0 !important;
+  }
+
+  .cv-education p {
+    margin-bottom: 0.8rem;
+  }
+
+  /* A phrase that names a project: underlined in faint pencil, full ink while it or its picture is pointed at. */
+  .cv-link.is-on {
+    color: var(--red);
+    text-decoration-color: var(--red);
+  }
+
+  /* Phones: the text steps aside for one slim column of small pictures, in colour, no captions. */
+  /* Text and its picture column are centred together as one block; on a phone they fill the width. */
+  .cv.is-narrow .cv-text {
+    margin-inline-start: max(0px, calc((100% - 38rem - 3.6rem) / 2));
+    margin-inline-end: 3.6rem;
+  }
+
+  /* The opening (greeting, name, photo, profile) reaches over the picture strip too, so it is
+     centred on the page rather than on the text column beside the strip. */
+  .cv.is-narrow .cv-head {
+    margin-inline-end: -3.6rem;
+  }
+
+  .cv.is-narrow .cv-pic {
+    position: absolute;
+    display: block;
+    width: 2.6rem;
+    z-index: 1;
+  }
+
+  .cv.is-narrow .cv-pic .note,
+  .cv.is-single .cv-pic .note {
+    display: none;
+  }
+
+  .cv.is-narrow .cv-frame img {
+    filter: none;
+    opacity: 0.9;
+  }
+
+
+  /* Pictures: hung in the margins by the script; faded until their phrase or they are pointed at. */
+  .cv-pic {
+    display: none;
+    text-decoration: none;
+  }
+
+  /* width set by the script: 5–8rem, to fit the margin */
+  .cv.is-wide .cv-pic {
+    position: absolute;
+    display: block;
+    width: 6rem;
+    z-index: 1;
+  }
+
+  .cv-frame {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1.5px solid var(--ink-3);
+    border-radius: var(--radius-frame);
+    transition: border-color 0.3s;
+  }
+
+  .cv-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(1) contrast(0.9);
+    opacity: 0.42;
+    transition: filter 0.35s, opacity 0.35s;
+  }
+
+  .cv-pic .note {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    opacity: 0.55;
+    transition: opacity 0.3s;
+  }
+
+  .cv-pic.is-on .cv-frame {
+    border-color: var(--ink);
+  }
+
+  .cv-pic.is-on img {
+    filter: none;
+    opacity: 1;
+  }
+
+  .cv-pic.is-on .note {
+    opacity: 1;
+  }
+
+  /* The lines: faint pencil, drawn with the site's pencil wobble; full ink while pointed at. */
+  .cv-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .cv-lines path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-opacity: 0.16;
+    stroke-linecap: round;
+    filter: url(#sk-line);
+    transition: stroke-opacity 0.3s, stroke 0.3s;
+  }
+
+  .cv-lines path.is-on {
+    stroke: var(--red);
+    stroke-opacity: 0.9;
+    stroke-width: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cv-frame img,
+    .cv-lines path {
+      transition: none;
+    }
+  }
+</style>

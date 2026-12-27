@@ -1,0 +1,240 @@
+---
+/**
+ * Notebook page 4: a room seen in cutaway — window onto dunes and a moon, someone asleep in bed,
+ * a cow putting its head through the wall, and two people coming up through holes in the floor.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { hatch, oval, smooth, nearRim, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 3.6 } = Astro.props;
+const vb = '0 0 801 727';
+
+const room = [
+  smooth([[10, 38], [150, 30], [300, 20], [460, 12]]),
+  smooth([[10, 38], [14, 150], [18, 250], [22, 328]]),
+  smooth([[460, 12], [458, 150], [455, 300]]),
+  smooth([[460, 12], [540, 152], [617, 300]]),
+  smooth([[617, 300], [600, 420], [575, 560], [548, 678]]),
+  smooth([[78, 505], [100, 580], [135, 692]]),
+  smooth([[135, 692], [300, 686], [548, 678]]),
+  smooth([[470, 520], [510, 600], [548, 678]]),
+].join('');
+
+const windowFrame = 'M78 80L382 72L360 218L80 227Z';
+const windowInner = 'M90 88L372 82L353 211L92 219ZM216 84L214 219M229 82L227 218';
+const moon = 'M97 84C100 100 112 108 124 108C136 108 146 98 148 84Z';
+const moonShade = hatch(oval([122, 84], 26, 24, { from: 0, to: 180 }), { angle: -35, gap: 2.2, seed: 3, ragged: 3, tilt: 10 });
+const dunes = [
+  smooth([[100, 156], [140, 152], [175, 158], [208, 168]]),
+  smooth([[98, 203], [140, 197], [180, 186], [212, 162]]),
+  smooth([[236, 145], [255, 138], [275, 142], [290, 150], [310, 148], [330, 142], [355, 152]]),
+  smooth([[238, 195], [255, 182], [275, 176], [300, 182], [325, 190], [345, 190]]),
+].join('');
+const duneShade = hatch([[242, 196], [275, 180], [310, 186], [345, 193], [344, 211], [242, 214]], { angle: -8, gap: 5, seed: 5, ragged: 10, tilt: 6, skip: 0.3 });
+
+const bed = [
+  smooth([[38, 326], [150, 315], [280, 308], [392, 303]]),
+  smooth([[36, 326], [26, 360], [22, 400], [40, 440], [62, 480], [80, 505]]),
+  smooth([[40, 330], [52, 380], [70, 430], [90, 470]]),
+  smooth([[90, 470], [200, 477], [330, 480], [470, 470]]),
+  smooth([[80, 505], [200, 500], [340, 497], [463, 495]]),
+  'M470 470L466 495',
+].join('');
+const bedEndShade = hatch([[24, 350], [40, 333], [60, 400], [90, 470], [80, 505], [50, 462], [28, 410]], { angle: 62, gap: 4, seed: 7, ragged: 14, tilt: 10, skip: 0.2 });
+const bedFrontShade = hatch([[92, 478], [465, 474], [463, 495], [82, 503]], { angle: -4, gap: 5, seed: 8, ragged: 30, tilt: 3, skip: 0.35 });
+const blanket = smooth([[96, 478], [140, 483], [185, 486], [215, 466], [250, 456], [285, 460], [318, 482], [335, 480], [350, 462], [365, 435], [385, 397], [398, 370], [405, 348]]);
+const folds = [
+  smooth([[152, 358], [170, 342], [200, 332], [218, 352]]),
+  smooth([[210, 330], [232, 318], [255, 316], [268, 322]]),
+  smooth([[318, 352], [333, 344], [350, 346], [357, 357]]),
+  smooth([[332, 318], [345, 312], [360, 318]]),
+].join('');
+const foldShade = [
+  hatch([[155, 358], [200, 336], [218, 354], [190, 362]], { angle: 20, gap: 3.5, seed: 9, ragged: 10, tilt: 8 }),
+  hatch([[320, 354], [350, 346], [357, 360], [330, 362]], { angle: 15, gap: 3.5, seed: 10, ragged: 8, tilt: 8 }),
+  hatch([[188, 486], [250, 460], [318, 484], [300, 492], [250, 472], [205, 492]], { angle: 18, gap: 3, seed: 11, ragged: 10, tilt: 8 }),
+].join('');
+
+// someone asleep at the head of the bed
+const sleeper = smooth([[398, 332], [406, 318], [418, 322]]) + smooth([[408, 342], [430, 351], [452, 343], [456, 326], [447, 313]]);
+const sleeperShade = hatch(oval([430, 336], 26, 14), { angle: 70, gap: 4, seed: 12, ragged: 10, tilt: 12, skip: 0.25 });
+const sleeperHair = hatch(oval([424, 298], 22, 24, { from: 160, to: 300 }), { angle: -50, gap: 2.6, seed: 13, ragged: 4, tilt: 10 });
+
+// The pillow against the wall: soft and round-cornered, drawn at ordinary pencil weight.
+const pillow = smooth([[440, 377], [468, 373], [489, 380], [497, 400], [496, 425], [487, 442], [462, 448], [438, 444], [427, 428], [425, 402], [430, 384]], true);
+
+// the hole in the wall the cow looks through, and the cow
+const wallHole = { cx: 548, cy: 415, tilt: 15 };
+const wallHoleShade = hatch(oval([wallHole.cx + 4, wallHole.cy], 15, 38, { tilt: wallHole.tilt }), { angle: -60, gap: 2, seed: 14, ragged: 4, tilt: 8 });
+const cowHead = smooth([[541, 396], [522, 400], [512, 415], [505, 430], [490, 444], [477, 450], [476, 460], [490, 463], [510, 456], [530, 446], [550, 440]]);
+const cowHorn = smooth([[522, 399], [516, 386], [518, 370], [524, 362], [528, 369], [524, 382], [528, 396]]);
+// Darkness at the back of the neck, inside the hole: strokes stop short of the neck's front unevenly.
+const cowNeckDark = hatch(oval([wallHole.cx + 8, wallHole.cy], 14, 40, { tilt: wallHole.tilt }), { angle: -60, gap: 1.8, seed: 18, ragged: 9, tilt: 10 });
+const cowEar = smooth([[546, 400], [553, 388], [562, 384], [568, 392], [560, 402]]);
+const cowBody = [
+  smooth([[585, 452], [610, 448], [640, 453], [670, 449], [700, 446], [720, 452]]),
+  smooth([[720, 452], [732, 470], [736, 495], [730, 520]]),
+  smooth([[730, 520], [750, 530], [770, 536], [792, 540]]),
+  smooth([[585, 452], [580, 480], [588, 512]]),
+  smooth([[598, 516], [630, 521], [665, 518], [700, 514], [722, 512]]),
+  smooth([[588, 512], [585, 545], [588, 580]]),
+  smooth([[600, 517], [597, 548], [600, 578]]),
+  'M586 580L602 580',
+  smooth([[690, 514], [687, 536], [690, 556], [689, 576]]),
+  smooth([[703, 514], [701, 534], [704, 554], [703, 576]]),
+  'M687 576L705 576',
+].join('');
+// Everything right of the room's right wall edge (the same curve the wall is drawn with).
+const outside = `${smooth([[617, 300], [600, 420], [575, 560], [548, 678]])}L801 678L801 300Z`;
+const cowShade = hatch(oval([660, 484], 62, 22), { angle: 6, gap: 6, seed: 15, ragged: 30, tilt: 8, skip: 0.45 });
+
+// two people coming up through holes in the floor
+const hole1 = { cx: 250, cy: 592, rx: 58, ry: 17, ri: 48, rj: 12 };
+const rim1 = nearRim(hole1.cx, hole1.cy, hole1.rx, hole1.ry, hole1.ri, hole1.rj);
+const head1 = smooth([[222, 605], [219, 578], [228, 553], [246, 542], [264, 548], [272, 566], [270, 606]]);
+const spikes1 = 'M230 552L229 545L235 549M240 546L242 538L246 545M252 544L256 537L257 546M261 549L266 545L265 553';
+const hole2 = { cx: 395, cy: 612, rx: 48, ry: 26, ri: 38, rj: 18, tilt: -42 };
+const rim2 = nearRim(hole2.cx, hole2.cy, hole2.rx, hole2.ry, hole2.ri, hole2.rj);
+const head2Hair = hatch(oval([381, 548], 22, 20, { from: 170, to: 370 }), { angle: -60, gap: 2.6, seed: 16, ragged: 6, tilt: 12 });
+const figure2Body = smooth([[378, 571], [384, 600], [404, 632]]) + smooth([[392, 571], [398, 598], [416, 622]]);
+const figure2Arms = smooth([[381, 592], [370, 602], [362, 612], [356, 622]]) + smooth([[397, 594], [405, 601], [413, 606], [420, 612]]);
+const holeShade = (cx: number, cy: number, rx: number, ry: number, tilt: number, seed: number) =>
+  hatch(oval([cx, cy], rx, ry, { tilt }), { angle: -20, gap: 2.2, seed, ragged: 4, tilt: 6 });
+---
+
+<div class:list={['sk', 'sk-room', cls]} style={`aspect-ratio:801/727;--sk-w:${weight}`} aria-hidden="true">
+  <svg class="sk-l" viewBox={vb} style="--d:.2s">
+    <path class="o" d={room}></path>
+    <path class="o thin" d="M585 252L618 296"></path>
+
+    <path class="o" d={windowFrame}></path>
+    <path class="o thin" d={windowInner}></path>
+    <path class="h" style="--h-w:.6" stroke-opacity=".85" d={moonShade}></path>
+    <path class="o thin" d={moon}></path>
+    <path class="o thin" d={dunes}></path>
+    <path class="h" stroke-opacity=".4" d={duneShade}></path>
+
+    <path class="h" stroke-opacity=".55" d={bedEndShade}></path>
+    <path class="h" stroke-opacity=".35" d={bedFrontShade}></path>
+    <path class="o" d={bed}></path>
+    <path class="o" d={blanket}></path>
+    <path class="o thin" d={folds}></path>
+    <path class="h" stroke-opacity=".45" d={foldShade}></path>
+
+    <ellipse class="p" cx="424" cy="298" rx="22" ry="24"></ellipse>
+    <path class="h" stroke-opacity=".6" d={sleeperHair}></path>
+    <path class="h" stroke-opacity=".4" d={sleeperShade}></path>
+    <ellipse class="o thin" cx="424" cy="298" rx="22" ry="24"></ellipse>
+    <circle class="k" cx="419" cy="297" r="2.6"></circle>
+    <circle class="k" cx="431" cy="295" r="2.6"></circle>
+    <path class="o thin" d="M416 307C422 312 430 311 434 305"></path>
+    <path class="o" d={sleeper}></path>
+
+    <path class="p" d={pillow}></path>
+    <path class="h" stroke-opacity=".3" d={hatch(oval([461, 428], 30, 16), { angle: -15, gap: 5, seed: 24, ragged: 14, tilt: 10, skip: 0.3 })}></path>
+    <path class="o" d={pillow}></path>
+
+    <g transform={`rotate(${wallHole.tilt} ${wallHole.cx} ${wallHole.cy})`}>
+      <ellipse class="p" cx={wallHole.cx} cy={wallHole.cy} rx="24" ry="48"></ellipse>
+      <ellipse class="o" cx={wallHole.cx} cy={wallHole.cy} rx="24" ry="48"></ellipse>
+      <ellipse class="o thin" cx={wallHole.cx + 3} cy={wallHole.cy} rx="17" ry="40"></ellipse>
+    </g>
+    <path class="h" style="--h-w:.55" stroke-opacity=".75" d={wallHoleShade}></path>
+
+    <!-- the cow stands outside: its body ends exactly at the room's right wall -->
+    <defs>
+      <clipPath id="rm-outside"><path d={outside}></path></clipPath>
+    </defs>
+    <g clip-path="url(#rm-outside)">
+      <path class="h" stroke-opacity=".35" d={cowShade}></path>
+      <path class="o thin" d={cowBody}></path>
+    </g>
+    <path class="o thin" d="M785 532L795 546M790 534L800 540"></path>
+
+    {[hole1, hole2].map((hole, i) => (
+      <g transform={`rotate(${hole.tilt ?? 0} ${hole.cx} ${hole.cy})`}>
+        <ellipse class="p" cx={hole.cx} cy={hole.cy} rx={hole.rx} ry={hole.ry}></ellipse>
+        <path class="h" style="--h-w:.55" stroke-opacity=".8" d={holeShade(hole.cx, hole.cy, hole.ri, hole.rj, 0, 20 + i)}></path>
+        <ellipse class="o" cx={hole.cx} cy={hole.cy} rx={hole.rx} ry={hole.ry}></ellipse>
+        <ellipse class="o thin" cx={hole.cx} cy={hole.cy} rx={hole.ri} ry={hole.rj}></ellipse>
+      </g>
+    ))}
+  </svg>
+
+  <!-- the cow's head, through the wall -->
+  <svg class="sk-l room-cow" viewBox={vb} style="--d:.8s">
+    <defs>
+      <clipPath id="rm-wall-hole">
+        <ellipse cx={wallHole.cx + 3} cy={wallHole.cy} rx="17" ry="40" transform={`rotate(${wallHole.tilt} ${wallHole.cx} ${wallHole.cy})`}></ellipse>
+      </clipPath>
+    </defs>
+    <path class="p" d={`${cowHead}${smooth([[550, 440], [562, 430], [566, 410], [560, 390], [548, 382], [541, 396]]).replace(/^M[^C]*/, '')}Z`}></path>
+    <g clip-path="url(#rm-wall-hole)">
+      <path class="h" style="--h-w:.55" stroke-opacity=".8" d={cowNeckDark}></path>
+    </g>
+    <path class="h" stroke-opacity=".35" d={hatch([[540, 400], [525, 402], [512, 420], [530, 440], [548, 436]], { angle: 60, gap: 4, seed: 17, ragged: 8, tilt: 8 })}></path>
+    <path class="o thin" d={cowHead}></path>
+    <path class="o thin" d={cowHorn}></path>
+    <path class="o thin" d={cowEar}></path>
+    <circle class="k" cx="518" cy="421" r="3.2"></circle>
+    <ellipse class="k" cx="481" cy="455" rx="5" ry="3.6"></ellipse>
+  </svg>
+
+  <!-- floor hole 1: a head bobbing up -->
+  <svg class="sk-l room-rise-1" viewBox={vb} style="--d:1s">
+    <path class="p" d={`${head1}Z`}></path>
+    <path class="o thin" d={head1}></path>
+    <path class="o thin" d={spikes1}></path>
+    <ellipse class="k" cx="239" cy="565" rx="3.4" ry="5"></ellipse>
+    <ellipse class="k" cx="254" cy="562" rx="3.4" ry="5"></ellipse>
+    <path class="o thin" d="M234 578C242 584 252 583 258 577"></path>
+  </svg>
+  <svg class="sk-l" viewBox={vb} style="--d:1s">
+    <path class="p" d={rim1.band}></path>
+    <path class="o" d={rim1.outer}></path>
+    <path class="o thin" d={rim1.inner}></path>
+  </svg>
+
+  <!-- floor hole 2: someone climbing out, hands on the rim -->
+  <svg class="sk-l" viewBox={vb} style="--d:1.1s">
+    <path class="p" d="M378 571L384 600L404 632L416 622L398 598L392 571Z"></path>
+    <circle class="p" cx="383" cy="552" r="20"></circle>
+    <path class="h" stroke-opacity=".7" d={head2Hair}></path>
+    <circle class="o thin" cx="383" cy="552" r="20"></circle>
+    <circle class="k" cx="378" cy="553" r="2.6"></circle>
+    <circle class="k" cx="390" cy="551" r="2.6"></circle>
+    <path class="o thin" d="M375 561C381 566 389 565 393 559"></path>
+    <path class="o thin" d={figure2Body}></path>
+  </svg>
+  <svg class="sk-l" viewBox={vb} style="--d:1.1s">
+    <g transform={`rotate(${hole2.tilt} ${hole2.cx} ${hole2.cy})`}>
+      <path class="p" d={rim2.band}></path>
+      <path class="o" d={rim2.outer}></path>
+      <path class="o thin" d={rim2.inner}></path>
+    </g>
+    <path class="o thin" d={figure2Arms}></path>
+    <path class="o thin" d="M352 620l-6 6M356 623l-4 8M422 610l7 -2M421 614l7 2"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .room-cow {
+    transform-origin: 68.4% 57.1%;
+    animation: room-nod 5.5s ease-in-out infinite alternate;
+  }
+  .room-rise-1 {
+    animation: room-rise 4.2s ease-in-out infinite alternate;
+  }
+  @keyframes room-nod {
+    from { rotate: -2.5deg; }
+    to { rotate: 2deg; }
+  }
+  @keyframes room-rise {
+    from { translate: 0 0.5%; }
+    to { translate: 0 -0.6%; }
+  }
+</style>

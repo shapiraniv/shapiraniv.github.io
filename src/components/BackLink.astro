@@ -1,0 +1,32 @@
+---
+/** The way back to the list a page belongs to: a handwritten line with a backwards arrow. */
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<p class="note back">
+  <a href={href}><span class="arrow back-arrow" aria-hidden="true">←</span> <span class="ul">{label}</span></a>
+</p>
+
+<style>
+  .back {
+    margin: clamp(1.5rem, 4vw, 2.75rem) 0 0;
+  }
+
+  .back a {
+    text-decoration: none;
+  }
+
+  /* The back arrow leans the other way from the forward ones. */
+  .back a:hover .back-arrow {
+    translate: -0.3em 0;
+  }
+
+  :global([dir='rtl']) .back a:hover .back-arrow {
+    translate: 0.3em 0;
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+/**
+ * One piece of work as a card: a picture (or, for a post, its title on paper), then its title and a
+ * small handwritten line saying what it is and when. Used by the home grid and the graphics page.
+ */
+import { useTranslations } from '../i18n/utils';
+import type { Item } from '../lib/items';
+import { tabAttrs } from '../lib/links';
+
+interface Props {
+  item: Item;
+  lang: 'en' | 'he';
+  /** Position within its row; staggers the iris-open so a row opens in reading order. */
+  order?: number;
+  /** Say what kind of work it is (the home grid mixes kinds; the graphics page doesn't need to). */
+  showType?: boolean;
+}
+
+const { item, lang, order = 0, showType = true } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<a
+  class="item-card"
+  href={item.link}
+  {...tabAttrs(item.link)}
+  data-type={item.type}
+  data-iris
+  style={`--i:${order}`}
+>
+  <div class:list={['frame', 'iris', { 'frame--paper': !item.thumbnail }]}>
+    {item.thumbnail ? <img src={item.thumbnail} alt="" loading="lazy" /> : <span class="frame-title" dir="auto">{item.title}</span>}
+  </div>
+  <div class="cap">
+    <span class="cap-title" dir="auto"><span class="ul">{item.title}</span></span>
+    <span class="note">{showType ? `${t(`type.${item.type}`)} · ${item.year}` : item.year}</span>
+  </div>
+</a>

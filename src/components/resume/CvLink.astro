@@ -1,0 +1,13 @@
+---
+/** A résumé phrase that names a project: links to it, and its picture hangs in the margin beside it. */
+import type { ResumeProject } from '../../lib/resume';
+import { tabAttrs } from '../../lib/links';
+
+interface Props {
+  p: ResumeProject;
+}
+
+const { p } = Astro.props;
+---
+
+<a class="cv-link faint-link" data-link={p.id} data-caption={p.title} href={p.href} {...tabAttrs(p.href)}><slot /></a>

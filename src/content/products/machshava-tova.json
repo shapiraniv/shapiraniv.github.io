@@ -1,0 +1,161 @@
+{
+  "id": "machshava-tova",
+  "title": {
+    "en": "Machshava Tova: evaluation platform",
+    "he": "מחשבה טובה: מערכת מדידה והערכה"
+  },
+  "tagline": {
+    "en": "Surveys, live follow-up and analysis in one place, for a non-profit that teaches technological literacy.",
+    "he": "סקרים, מעקב חי וניתוח במקום אחד, עבור עמותה שמלמדת אוריינות טכנולוגית."
+  },
+  "year": "2025 – 2026",
+  "date": "2025-09-21",
+  "card": "img/products/machshava-tova/card.webp",
+  "facts": {
+    "for": {
+      "en": "Participants, instructors and program managers",
+      "he": "משתתפים, מדריכים ומנהלי תוכניות"
+    },
+    "role": {
+      "en": "Product, design and build",
+      "he": "מוצר, עיצוב ופיתוח"
+    },
+    "status": {
+      "en": "In full use across the organization",
+      "he": "בשימוש מלא בכל הארגון"
+    }
+  },
+  "problem": {
+    "en": "Only about 5–15% of participants answered the surveys. The surveys were scattered across separate Google Forms, so instructors struggled to give each group the right one. The forms had no shared wording, statistics, translations or grouping by the organization's goals, and nothing connected them to the CRM where courses and participants were managed. Instructors and program managers saw results only when the evaluator sent them a summary.",
+    "he": "רק כ-⁦5–15%⁩ מהמשתתפים ענו על הסקרים. הסקרים היו מפוזרים בטפסי Google נפרדים, ולמדריכים היה קשה לתת לכל קבוצה את הסקר הנכון. לטפסים לא היו ניסוח משותף, סטטיסטיקה, תרגום או קיבוץ לפי מטרות הארגון, ושום דבר לא חיבר אותם ל-CRM שבו נוהלו הקורסים והמשתתפים. מדריכים ומנהלי תוכניות ראו תוצאות רק כשהמעריך שלח להם סיכום."
+  },
+  "decisions": [
+    {
+      "title": {
+        "en": "Give the follow-up to the person in the room",
+        "he": "לתת את המעקב למי שנמצא בחדר"
+      },
+      "text": {
+        "en": "Instructors see their own courses live: who has answered and who has not.",
+        "he": "המדריכים רואים את הקורסים שלהם בזמן אמת: מי ענה ומי עוד לא."
+      },
+      "sketch": {
+        "view": "dashboard",
+        "label": {
+          "en": "Sketch of the live view: summary cards over a bar per course, green to red by how many answered",
+          "he": "סקיצה של התצוגה החיה: כרטיסי סיכום מעל עמודה לכל קורס, מירוק לאדום לפי כמה ענו"
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Make starting a survey almost effortless",
+        "he": "להתחיל סקר כמעט בלי מאמץ"
+      },
+      "text": {
+        "en": "One link for everyone: choose a language and a course, and the right survey opens.",
+        "he": "קישור אחד לכולם: בוחרים שפה וקורס, והסקר הנכון נפתח."
+      },
+      "sketch": {
+        "view": "start",
+        "label": {
+          "en": "Sketch of the start screen: choose a language and a course, then start",
+          "he": "סקיצה של מסך הפתיחה: בוחרים שפה וקורס, ומתחילים"
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Bridge the old system instead of replacing it",
+        "he": "לגשר על המערכת הישנה במקום להחליף אותה"
+      },
+      "text": {
+        "en": "Staff keep working in the CRM. Every day, Zapier carries the changed courses and participants into the platform, which does the sorting.",
+        "he": "הצוות ממשיך לעבוד ב-CRM. בכל יום Zapier מעביר את הקורסים והמשתתפים שהשתנו אל המערכת, והמיון נעשה בה."
+      },
+      "flow": {
+        "en": [
+          "Old CRM",
+          "Zapier, every day",
+          "Survey platform",
+          "Live view and analysis"
+        ],
+        "he": [
+          "CRM ישן",
+          "Zapier, כל יום",
+          "מערכת הסקרים",
+          "מעקב חי וניתוח"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Summarize answers by goal",
+        "he": "לסכם את התשובות לפי מטרה"
+      },
+      "text": {
+        "en": "Every question is tied to one of the organization's goals, so a summary can be read goal by goal, with the questions themselves still there underneath.",
+        "he": "כל שאלה קשורה לאחת ממטרות הארגון, כך שאפשר לקרוא את הסיכום מטרה אחר מטרה, והשאלות עצמן עדיין שם מתחת."
+      },
+      "flow": {
+        "en": [
+          "A question",
+          "Another question",
+          "A third question",
+          "One goal, such as confidence"
+        ],
+        "he": [
+          "שאלה",
+          "שאלה נוספת",
+          "שאלה שלישית",
+          "מטרה אחת, למשל מסוגלות"
+        ]
+      },
+      "shape": "merge"
+    },
+    {
+      "title": {
+        "en": "Let managers answer their own questions",
+        "he": "לתת למנהלים לענות לעצמם"
+      },
+      "text": {
+        "en": "Each manager sees the statistics that matter for their own programs, including in-depth analyses, without waiting for the evaluator.",
+        "he": "כל מנהל רואה את הנתונים הרלוונטיים לתוכניות שלו, כולל ניתוחים מעמיקים, בלי לחכות למעריך."
+      },
+      "flow": {
+        "en": [
+          "A manager",
+          "The statistics for their own programs",
+          "In-depth analyses, no waiting"
+        ],
+        "he": [
+          "מנהל",
+          "הנתונים של התוכניות שלו",
+          "ניתוחים מעמיקים, בלי לחכות"
+        ]
+      },
+      "shape": "row"
+    },
+    {
+      "title": {
+        "en": "Turn the results into a finished report",
+        "he": "להפוך את התוצאות לדוח מוכן"
+      },
+      "text": {
+        "en": "The platform exports a designed summary report on its own: results by goal, the questions that stood out, and comparisons between groups, ready to share.",
+        "he": "המערכת מפיקה בעצמה דוח סיכום מעוצב: תוצאות לפי מטרות, השאלות שבלטו והשוואות בין קבוצות, מוכן לשליחה."
+      },
+      "sketch": {
+        "view": "report",
+        "label": {
+          "en": "Sketch of a generated report page: each goal as a gauge, over a table",
+          "he": "סקיצה של עמוד בדוח שהמערכת מפיקה: כל מטרה כמד, מעל טבלה"
+        }
+      }
+    }
+  ],
+  "outcome": {
+    "en": "In use across the organization. Response rose from about 5–15% to as much as 60% in some programs.",
+    "he": "בשימוש בכל הארגון. שיעור המענה עלה מכ-⁦5–15%⁩ עד ל-60% בחלק מהתוכניות."
+  }
+}

@@ -1,0 +1,37 @@
+---
+/**
+ * Every project at the top level of the site, by its name alone: /dweeno/, /mosaic-model/,
+ * /waterclimbs/. Works, products and publications share this one level (their names never clash;
+ * a clash fails the build), and each is drawn by its own layout in src/components/pages/.
+ */
+import { getCollection } from 'astro:content';
+import WorkPage from '../components/pages/WorkPage.astro';
+import ProductPage from '../components/pages/ProductPage.astro';
+import PublicationPage from '../components/pages/PublicationPage.astro';
+import { publications } from '../data/publications';
+import { workDoodles } from '../data/doodles';
+
+export async function getStaticPaths() {
+  const lang = 'en' as const;
+  const works = await getCollection('works');
+  const products = await getCollection('products');
+  const paths = [
+    // each work page ends with one of a few notebook drawings, taking turns down the list
+    ...works.map((w, i) => ({ params: { slug: w.data.id }, props: { kind: 'work' as const, work: w.data, doodle: workDoodles[i % workDoodles.length], lang } })),
+    ...products.map((p) => ({ params: { slug: p.data.id }, props: { kind: 'product' as const, product: p.data, lang } })),
+    ...publications.map((pub) => ({ params: { slug: pub.id }, props: { kind: 'publication' as const, pub, lang } })),
+  ];
+  const seen = new Set<string>();
+  for (const { params } of paths) {
+    if (seen.has(params.slug)) throw new Error(`two projects are both named "${params.slug}"; each needs its own address`);
+    seen.add(params.slug);
+  }
+  return paths;
+}
+
+const props = Astro.props;
+---
+
+{props.kind === 'work' && <WorkPage workData={props.work} lang={props.lang} doodle={props.doodle} />}
+{props.kind === 'product' && <ProductPage product={props.product} lang={props.lang} />}
+{props.kind === 'publication' && <PublicationPage pub={props.pub} lang={props.lang} />}

@@ -1,0 +1,81 @@
+---
+/** The résumé's body in English. Linked phrases (CvLink) get their picture in the margin. */
+import CvLink from './CvLink.astro';
+import type { ResumeProject } from '../../lib/resume';
+import type { SubstackPost } from '../../lib/substack';
+import { tabAttrs } from '../../lib/links';
+
+interface Props {
+  p: Record<string, ResumeProject>;
+  posts: SubstackPost[];
+}
+
+const { p, posts } = Astro.props;
+---
+
+<section>
+  <h2 class="section-title section-title--strong">Work</h2>
+
+  <div class="cv-role">
+    <h3>AI Policy Researcher <span class="note">Mosaic Institute · 2025 – present</span></h3>
+    <p>Policy papers for the Prime Minister, ministers and industry leaders:</p>
+    <ul>
+      <li><CvLink p={p['mosaic-model']}>The MOSAIC Model</CvLink>, with Daniel Schreiber: funding a national negative income tax from the surplus of AI profits, with a <a class="faint-link" href="https://mosaic-ai-policy-institute.github.io/mosaic-model/" {...tabAttrs('https://mosaic-ai-policy-institute.github.io/mosaic-model/')}>live simulator</a> I built. Recognised by Israeli and British officials, <a class="faint-link" href="https://x.com/PeterDiamandis/status/2016925244410499394" {...tabAttrs('https://x.com/PeterDiamandis/status/2016925244410499394')}>Peter Diamandis and Elon Musk</a>.</li>
+      <li>The future of public-sector work: matching classified and public jobs with AI. Adopted by an inter-ministerial working group and presented to the Prime Minister.</li>
+      <li><CvLink p={p['mosaic-ai-infra']}>Critical AI infrastructure for national preparedness and innovation</CvLink>, submitted to ministers.</li>
+    </ul>
+    <p>Helped organize the <CvLink p={p['beyond-intelligence']}>'Beyond Intelligence' forum</CvLink> on the future of humanity and society in the age of AI, at the President's Residence.</p>
+  </div>
+
+  <div class="cv-role">
+    <h3>Founder <span class="note">dweeno · 2026</span></h3>
+    <p>Built <CvLink p={p['dweeno']}>dweeno</CvLink>, from zero to production: it turns a founder's material into a complete grant application to the Israel Innovation Authority.</p>
+  </div>
+
+  <div class="cv-role">
+    <h3>AI Architect <span class="note">NovoDia · 2026</span></h3>
+    <p>Designed and built <CvLink p={p['novodia']}>NovoDia's curriculum generator for US school districts</CvLink>: curricula that meet district standards, follow the education specialists' guidance and play as the platform's ready-made games.</p>
+  </div>
+
+  <div class="cv-role">
+    <h3>Monitoring and Evaluation Coordinator <span class="note">Machshava Tova · 2025</span></h3>
+    <p>Built the <CvLink p={p['machshava-tova']}>evaluation and analytics platform</CvLink> the organization uses across its programs. Survey response rose from about 5–15% to as much as 60% in some programs.</p>
+  </div>
+
+  <div class="cv-role">
+    <h3>Student Researcher <span class="note">Prof. Yonatan Loewenstein Lab · 2024 – 2025</span></h3>
+    <p>Evaluated and improved <CvLink p={p['dora']}>DORA, a model-free reinforcement-learning model of exploration</CvLink>.</p>
+  </div>
+
+  <div class="cv-role">
+    <h3>Biomedical Analyst <span class="note">Tamar Robotics · 2020 – 2023</span></h3>
+    <p>Mapped a brain-surgery robot's workspace from <CvLink p={p['tamar-workspace']}>medical imaging and 3D geometry</CvLink>. Also made its <CvLink p={p['tamar-explainer-2']}>explainer video</CvLink>, <CvLink p={p['tamar-explainer']}>another explainer</CvLink>, <CvLink p={p['tamar-business-overview']}>business overview</CvLink> and the animation <CvLink p={p['declining-clot']}>Declining Clot</CvLink>. During a COVID pivot, designed the logos for <CvLink p={p['niv-in-a-hood-logos']}>NIV in a Hood</CvLink>.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title section-title--strong">Writing</h2>
+  <ul class="cv-plain">
+    {posts.map((post) => (
+      <li><a class="faint-link" href={post.link} {...tabAttrs(post.link)}>{post.title}</a> <span class="note">Substack · {post.year}</span></li>
+    ))}
+  </ul>
+</section>
+
+<section class="cv-education">
+  <h2 class="section-title section-title--strong">Education</h2>
+  <p><strong>BSc, Mathematics and Cognitive Sciences</strong>, magna cum laude in Cognitive Sciences <span class="note">Hebrew University · 2021 – 2024</span></p>
+  <p>Exchange semester <span class="note">National University of Singapore · 2023</span></p>
+  <p><strong><a class="faint-link" href="https://www.hartman.org.il/program/hazon/" {...tabAttrs('https://www.hartman.org.il/program/hazon/')}>Hazon Leadership Initiative</a></strong> <span class="note">Shalom Hartman Institute · Pioneer cohort (Hazon Halutz) · 2024</span></p>
+  <p><strong><a class="faint-link" href="https://bluedot.org/courses/ai-governance" {...tabAttrs('https://bluedot.org/courses/ai-governance')}>Frontier AI Governance course</a></strong> <span class="note">BlueDot Impact · 2026</span></p>
+</section>
+
+<section>
+  <h2 class="section-title section-title--strong">Animation &amp; Graphics</h2>
+  <p>For NiNiSpeech: its <CvLink p={p['nini-gia']}>GIA 2016 film</CvLink> and <CvLink p={p['nini-games']}>games</CvLink>. Short films: <CvLink p={p['the-lolluitar']}>The Lolluitar</CvLink>, <CvLink p={p['waterclimbs']}>Waterclimbs</CvLink>, <CvLink p={p['reincarnation']}>Reincarnation</CvLink>, <CvLink p={p['tabula-rasa']}>Tabula Rasa</CvLink>, <CvLink p={p['no-more-walking-to-school']}>No More Walking To School</CvLink> and <CvLink p={p['al-af-shmo']}>Al Af Shmo</CvLink>.</p>
+</section>
+
+<section>
+  <h2 class="section-title section-title--strong">Community</h2>
+  <p>I co-lead <CvLink p={p['mabua-haifa']}>Mabua Haifa</CvLink>, a liberal Jewish study community. I also train in Jiu Jitsu and play the guitar.</p>
+</section>

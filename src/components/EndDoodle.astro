@@ -1,0 +1,46 @@
+---
+/**
+ * One notebook drawing at the foot of a page, above the footer, like a doodle at the end of a page.
+ * Pages pick it through BaseLayout's `doodle` prop; the names live in data/doodles.ts.
+ */
+import SketchRoom from './sketches/SketchRoom.astro';
+import SketchRing from './sketches/SketchRing.astro';
+import SketchCurly from './sketches/SketchCurly.astro';
+import SketchSole from './sketches/SketchSole.astro';
+import SketchGrip from './sketches/SketchGrip.astro';
+import SketchRunner from './sketches/SketchRunner.astro';
+import SketchPortal from './sketches/SketchPortal.astro';
+import type { Doodle } from '../data/doodles';
+
+const doodles = {
+  room: { Sketch: SketchRoom, height: 19 },
+  ring: { Sketch: SketchRing, height: 10 },
+  curly: { Sketch: SketchCurly, height: 9.5 },
+  sole: { Sketch: SketchSole, height: 12 },
+  grip: { Sketch: SketchGrip, height: 7.5 },
+  runner: { Sketch: SketchRunner, height: 14 },
+  portal: { Sketch: SketchPortal, height: 20 },
+} satisfies Record<Doodle, { Sketch: unknown; height: number }>;
+
+interface Props {
+  name: Doodle;
+}
+const { name } = Astro.props;
+const { Sketch, height } = doodles[name];
+---
+
+<div class="end-doodle" style={`--doodle-h:${height}rem`}>
+  <Sketch />
+</div>
+
+<style>
+  .end-doodle {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(3.5rem, 9vw, 6rem);
+  }
+
+  .end-doodle :global(.sk) {
+    height: min(var(--doodle-h), 46vw);
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+/**
+ * The site's one picture viewer. Any link that leads straight to an image (a screenshot, a margin
+ * picture, a photo) opens it here, over the page, instead of in a new tab. A click anywhere, the ×
+ * or Escape closes it. Without scripts the links still work: they open the image itself.
+ *
+ * Caption: the picture's own alt text, else the link's data-caption.
+ */
+interface Props {
+  closeLabel: string;
+}
+
+const { closeLabel } = Astro.props;
+---
+
+<dialog class="lightbox" aria-label="">
+  <button type="button" class="lightbox-close" aria-label={closeLabel}>×</button>
+  <figure>
+    <img alt="" />
+    <figcaption class="note"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const IMAGE = /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i;
+  const box = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  const shown = box?.querySelector('img');
+  const caption = box?.querySelector('figcaption');
+
+  if (box && shown && caption) {
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest?.('a[href]');
+      if (!(link instanceof HTMLAnchorElement) || !IMAGE.test(link.pathname)) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const text = link.querySelector('img')?.alt || link.dataset.caption || '';
+      shown.src = link.href;
+      shown.alt = text;
+      caption.textContent = text;
+      caption.hidden = !text;
+      box.setAttribute('aria-label', text);
+      box.showModal();
+    });
+    // Any click closes it, on the picture or around it.
+    box.addEventListener('click', () => box.close());
+  }
+</script>
+
+<style is:global>
+  .lightbox {
+    max-width: none;
+    max-height: none;
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    border: none;
+    background: transparent;
+    cursor: zoom-out;
+  }
+
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+    animation: lightbox-in 0.22s ease-out;
+  }
+
+  /* Light, not dark: the page stays faintly visible behind, like paper laid over it. */
+  .lightbox::backdrop {
+    background: rgb(255 255 255 / 0.88);
+    backdrop-filter: blur(3px);
+  }
+
+  .lightbox figure {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .lightbox img {
+    max-width: min(100%, 1400px);
+    max-height: calc(100dvh - 8rem);
+    object-fit: contain;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-frame);
+    box-shadow: 0 0.6rem 2rem rgb(38 38 43 / 0.12);
+  }
+
+  .lightbox figcaption {
+    max-width: 40rem;
+    text-align: center;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 0.6rem;
+    inset-inline-end: 0.9rem;
+    padding: 0.1rem 0.5rem;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox[open] {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Doodle } from '../../data/doodles';
+import BackLink from '../../components/BackLink.astro';
+import MediaGallery from '../../components/MediaGallery.astro';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../../i18n/utils';
+import { tabAttrs } from '../../lib/links';
+
+type Lang = 'en' | 'he';
+type WorkData = CollectionEntry<'works'>['data'];
+
+
+const { workData, lang, doodle } = Astro.props as { workData: WorkData; lang: Lang; doodle: Doodle };
+const t = useTranslations(lang);
+const tags = workData.tags?.[lang] ?? [];
+
+// The link sits on its own words in the description when they're given, else after it as the address.
+const description = workData.description[lang];
+const linkWords = workData.linkText?.[lang];
+const at = linkWords ? description.indexOf(linkWords) : -1;
+if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${linkWords}" is not in its description`);
+---
+
+<BaseLayout title={`${workData.title[lang]} | ${t('site.name')}`} lang={lang} doodle={doodle} description={workData.description[lang]}>
+  <article class="work-detail">
+    <BackLink href="/" label={t('back.home')} />
+    <div data-reveal>
+      <h1>{workData.title[lang]}</h1>
+      <p class="note">{[workData.year, ...tags].join(' · ')}</p>
+      <p class="lead">
+        {workData.link && at >= 0 ? (
+          <>
+            {description.slice(0, at)}
+            <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{linkWords}</a>
+            {description.slice(at + linkWords!.length)}
+          </>
+        ) : (
+          <>
+            {description}
+            {workData.link && (
+              <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{workData.link}</a>
+            )}
+          </>
+        )}
+      </p>
+    </div>
+    <MediaGallery media={workData.media} />
+  </article>
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+/**
+ * One publication on its own page, like a work or a product: title, year and authors, the cover
+ * beside what it argues, and links to read it. The words are in src/data/publications.ts.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackLink from '../../components/BackLink.astro';
+import { coverOf, type Publication } from '../../data/publications';
+import { useTranslations } from '../../i18n/utils';
+import { tabAttrs } from '../../lib/links';
+
+type Lang = 'en' | 'he';
+
+
+const { pub, lang } = Astro.props as { pub: Publication; lang: Lang };
+const t = useTranslations(lang);
+
+// The PDF in the page's own language comes first.
+const pdfs = pub.pdfEn
+  ? [
+      { href: pub.pdf, label: t('pub.pdfHe'), lang: 'he' },
+      { href: pub.pdfEn, label: t('pub.pdfEn'), lang: 'en' },
+    ].sort((a, b) => Number(b.lang === lang) - Number(a.lang === lang))
+  : [{ href: pub.pdf, label: t('pub.pdf'), lang }];
+const links = [
+  ...pdfs,
+  ...(pub.externalLink ? [{ href: pub.externalLink, label: t('pub.tool') }] : []),
+  { href: pub.articleLink, label: t('pub.article') },
+];
+const cover = pdfs[0].href;
+
+// The paper's facts for search engines and AI assistants.
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: pub.title[lang],
+  description: pub.description[lang],
+  author: pub.authors.split(',').map((name) => ({ '@type': 'Person', name: name.trim() })),
+  datePublished: pub.year,
+  publisher: { '@type': 'Organization', name: 'Mosaic Institute' },
+  url: new URL(`/${pub.id}/`, Astro.site).href,
+  encoding: pdfs.map((p) => ({ '@type': 'MediaObject', contentUrl: new URL(p.href, Astro.site).href, encodingFormat: 'application/pdf' })),
+};
+---
+
+<BaseLayout title={`${pub.title[lang]} | ${t('site.name')}`} lang={lang} description={pub.description[lang]} jsonLd={article}>
+  <article class="work-detail pub-page">
+    <BackLink href="/" label={t('back.home')} />
+    <header data-reveal>
+      <h1>{pub.title[lang]}</h1>
+      <p class="note">{pub.year} · <bdi>{pub.authors}</bdi></p>
+    </header>
+
+    <div class="pub-body" data-reveal>
+      <a class="pub-cover" href={cover} {...tabAttrs(cover)}>
+        <img src={coverOf(pub, lang)} alt={pub.title[lang]} />
+      </a>
+      <div>
+        <p class="lead">{pub.description[lang]}</p>
+        <p class="note link-row">
+          {links.map((l) => (
+            <a class="faint-link" href={l.href} {...tabAttrs(l.href)}>{l.label}</a>
+          ))}
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* The cover on one side, what it argues and where to read it on the other. */
+  .pub-body {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1.5rem clamp(1.75rem, 5vw, 3.5rem);
+    align-items: start;
+    margin-top: 1.4rem;
+  }
+
+  .pub-cover {
+    display: block;
+  }
+
+  .pub-cover img {
+    width: 100%;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-frame);
+  }
+
+  .pub-body .lead {
+    margin-top: 0;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 40rem) {
+    .pub-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pub-cover {
+      max-width: 12rem;
+    }
+  }
+</style>

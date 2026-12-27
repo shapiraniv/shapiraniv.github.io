@@ -6,16 +6,37 @@
   },
   "year": "2020",
   "tags": {
-    "en": ["Logo Design", "Medical"],
-    "he": ["עיצוב לוגואים", "רפואה"]
+    "en": [
+      "Logo Design",
+      "Medical"
+    ],
+    "he": [
+      "עיצוב לוגואים",
+      "רפואה"
+    ]
   },
   "description": {
-    "en": "Logo design for NIV in a Hood",
-    "he": "עיצוב לוגואים עבור NIV in a Hood"
+    "en": "Logo design for NIV in a Hood, a hood Tamar Robotics developed during COVID-19: patients receive non-invasive ventilation (NIV) inside it, while the medical team stays protected from the virus. It is shown in a video on the Technion's channel.",
+    "he": "עיצוב לוגואים עבור NIV in a Hood, ברדס שתמר רובוטיקה פיתחה בתקופת הקורונה: המטופלים מקבלים בתוכו הנשמה לא פולשנית (NIV), והצוות הרפואי מוגן מהנגיף. אפשר לראות אותו בסרטון בערוץ של הטכניון."
   },
-  "banner": "img/niv-in-a-hood-logos/niv-in-a-hood-logos-banner-500x500.jpg",
+  "banner": "img/niv-in-a-hood-logos/niv-in-a-hood-logos-thumb.webp",
+  "link": "https://www.youtube.com/watch?v=hA1Jwu-6S2g",
+  "linkText": {
+    "en": "a video on the Technion's channel",
+    "he": "בסרטון בערוץ של הטכניון"
+  },
   "media": [
-    { "src": "img/niv-in-a-hood-logos/niv-in-a-hood-logos-01.jpg", "type": "image" },
-    { "src": "img/niv-in-a-hood-logos/niv-in-a-hood-logos-02.jpg", "type": "image" }
+    {
+      "src": "img/niv-in-a-hood-logos/niv-in-a-hood-logos-01.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/niv-in-a-hood-logos/niv-in-a-hood-logos-02.jpg",
+      "type": "image"
+    },
+    {
+      "src": "img/niv-in-a-hood-logos/niv-in-a-hood-on-the-hood.webp",
+      "type": "image"
+    }
   ]
 }

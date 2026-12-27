@@ -1,0 +1,161 @@
+---
+/**
+ * Notebook sketch 1: a big head with a second, smaller head growing out of its ear on a stalk.
+ *
+ * Traced from the notebook page: coordinates are the page's own (1 unit = 1 px of the photo crop).
+ * Each moving part is its own layer so it can drift without redrawing the rest.
+ */
+import { hatch, oval, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 3.4 } = Astro.props;
+// Only the two heads: the cylinder and tail that were below them on the page are left out (Niv's call).
+const vb = '0 0 455 360';
+
+// --- big head
+const head = 'M46 140C42 72 94 16 160 16C226 16 274 68 272 140C270 206 222 256 156 256C92 256 48 206 46 140Z';
+// Both contours stop where they meet the stalk, as in the notebook: the jaw at its lower edge,
+// the back of the head at the point where the stalk comes out of the hole.
+const jaw = 'M47 150C50 208 96 256 156 256C196 256 222 242 236 222';
+const crown = 'M47 150C40 76 94 16 160 16C224 16 272 64 272 132C272 160 264 182 253 196';
+const mouth = 'M99 231C116 238 136 240 153 237C149 247 138 253 125 253C112 252 102 243 99 231Z';
+// The hair is scribbled in several directions; its lower edge wanders instead of running straight.
+const hairArea: Pt[] = [
+  ...oval([159, 140], 121, 128, { from: 178, to: 362 }),
+  [262, 152], [240, 141], [214, 154], [186, 143], [160, 156], [132, 145], [104, 158], [78, 147], [56, 160],
+];
+const hair = [
+  hatch(hairArea, { angle: -64, gap: 2.1, seed: 3, ragged: 12, tilt: 10 }),
+  hatch(hairArea, { angle: 14, gap: 3.2, seed: 8, ragged: 12, tilt: 12 }),
+  hatch(hairArea, { angle: -28, gap: 4.6, seed: 21, ragged: 18, tilt: 20 }),
+].join('');
+const temple = hatch([[45, 140], [92, 146], [82, 200], [60, 218], [47, 176]], { angle: -70, gap: 3.4, seed: 5, ragged: 14, tilt: 10 });
+const cheek = hatch([[150, 206], [196, 214], [236, 232], [200, 252], [160, 252]], { angle: -20, gap: 6, seed: 12, ragged: 14, skip: 0.25 });
+
+// --- the hole in its ear, and the stalk + small head that grow out of it.
+// The hole is a ring (rim) around a dark inside. The stalk lies in the hole with only its lower edge
+// drawn; its top edge is simply where the darkness starts — no line, so no cut.
+const hole = { cx: 224, cy: 185, tilt: -20 };
+const holeInside = oval([hole.cx, hole.cy - 2], 21, 29, { tilt: hole.tilt });
+const holeRing = hatch(oval([hole.cx, hole.cy], 28, 37, { tilt: hole.tilt }), { angle: -60, gap: 4, seed: 4, ragged: 4, tilt: 8, skip: 0.2 });
+const holeShade = hatch(holeInside, { angle: -40, gap: 1.8, seed: 4, ragged: 3, tilt: 6 });
+// The darkness above the stalk, laid over it: strokes overshoot the stalk's top unevenly.
+const holeOverStalk: Pt[] = [...oval([hole.cx, hole.cy - 2], 21, 29, { from: 185, to: 380, tilt: hole.tilt, steps: 20 }), [246, 198], [236, 190], [224, 186], [212, 182], [203, 179]];
+const holeOverShade = [
+  hatch(holeOverStalk, { angle: -40, gap: 1.7, seed: 41, ragged: 7, tilt: 8 }),
+  hatch(holeOverStalk, { angle: 25, gap: 3, seed: 42, ragged: 6, tilt: 12 }),
+].join('');
+// Outline: starts where the stalk comes out over the rim, runs round the small head, and ends at
+// the far side of the hole's inside — the lower edge of the stalk.
+const gourd = 'M250 195C256 202 262 206 268 207C284 192 318 181 348 191C382 204 402 240 398 280C394 318 362 342 322 341C284 340 250 318 244 280C242 262 245 248 252 237C240 222 222 206 200 186';
+const gourdPaper = `${gourd}L203 174C218 178 236 186 250 195Z`;
+const smallHairArea: Pt[] = [[282, 190], [330, 182], [374, 197], [402, 240], [401, 292], [386, 276], [368, 252], [340, 250], [318, 236], [296, 240], [274, 216]];
+const smallHair = [
+  hatch(smallHairArea, { angle: -58, gap: 2.4, seed: 6, ragged: 12, tilt: 10 }),
+  hatch(smallHairArea, { angle: 18, gap: 4, seed: 15, ragged: 12, tilt: 12 }),
+].join('');
+const smallCheek = hatch([[352, 250], [398, 262], [390, 312], [356, 336], [336, 300]], { angle: -62, gap: 6.5, seed: 9, ragged: 18, skip: 0.3 });
+const smallMouth = 'M291 322C306 318 318 306 324 291C330 308 320 328 302 331C297 329 293 326 291 322Z';
+
+---
+
+<div class:list={['sk', 'sk-heads', cls]} style={`aspect-ratio:455/360;--sk-w:${weight}`} data-eyes="0.52" aria-hidden="true">
+
+  <div class="sk-g heads-float">
+    <svg class="sk-l" viewBox={vb}>
+      <path class="p" d={head}></path>
+      <path class="t" fill-opacity=".85" d="M58 126C58 62 106 26 160 26C216 26 262 64 262 124C222 136 96 138 58 126Z"></path>
+      <path class="h" style="--h-w:.62" stroke-opacity=".8" d={hair}></path>
+      <path class="h" stroke-opacity=".5" d={temple}></path>
+      <path class="h" stroke-opacity=".35" d={cheek}></path>
+      <path class="o thin" stroke-opacity=".55" d={crown}></path>
+      <path class="o" d={jaw}></path>
+      <path class="o e" d={jaw}></path>
+
+      <g class="eye">
+        <ellipse class="p" cx="100" cy="181" rx="13.5" ry="31" transform="rotate(5 100 181)"></ellipse>
+        <ellipse class="o thin" cx="100" cy="181" rx="13.5" ry="31" transform="rotate(5 100 181)"></ellipse>
+        <g class="pupil"><ellipse class="k" cx="102" cy="194" rx="7.5" ry="10"></ellipse></g>
+      </g>
+      <g class="eye">
+        <ellipse class="p" cx="143" cy="181" rx="20" ry="29" transform="rotate(4 143 181)"></ellipse>
+        <ellipse class="o thin" cx="143" cy="181" rx="20" ry="29" transform="rotate(4 143 181)"></ellipse>
+        <g class="pupil"><ellipse class="k" cx="141" cy="199" rx="10" ry="8"></ellipse></g>
+      </g>
+
+      <path class="o" d="M124 208L118 221L127 223"></path>
+      <path class="p" d={mouth}></path>
+      <path class="s" fill="var(--red)" fill-opacity=".85" d={mouth}></path>
+      <path class="o" d={mouth}></path>
+
+      <!-- the hole in the ear: rim, then the dark inside -->
+      <g transform={`rotate(${hole.tilt} ${hole.cx} ${hole.cy})`}>
+        <ellipse class="p" cx={hole.cx} cy={hole.cy} rx="28" ry="37"></ellipse>
+      </g>
+      <path class="h" stroke-opacity=".35" d={holeRing}></path>
+      <g transform={`rotate(${hole.tilt} ${hole.cx} ${hole.cy})`}>
+        <ellipse class="s" fill-opacity=".85" cx={hole.cx} cy={hole.cy - 2} rx="21" ry="29"></ellipse>
+        <ellipse class="o" cx={hole.cx} cy={hole.cy} rx="28" ry="37"></ellipse>
+        <ellipse class="o thin" cx={hole.cx} cy={hole.cy - 2} rx="21" ry="29"></ellipse>
+      </g>
+      <path class="h" stroke-opacity=".8" d={holeShade}></path>
+    </svg>
+
+    <svg class="sk-l heads-small" viewBox={vb} style="--d:.35s">
+      <defs>
+        <clipPath id="hd-hole-inside">
+          <ellipse cx={hole.cx} cy={hole.cy - 2} rx="21" ry="29" transform={`rotate(${hole.tilt} ${hole.cx} ${hole.cy})`}></ellipse>
+        </clipPath>
+      </defs>
+      <path class="p" d={gourdPaper}></path>
+      <g clip-path="url(#hd-hole-inside)">
+        <path class="t" fill-opacity=".8" d="M206 172C220 160 240 164 246 186C236 182 220 178 206 176Z"></path>
+        <path class="h" style="--h-w:.6" stroke-opacity=".9" d={holeOverShade}></path>
+      </g>
+      <path class="t" fill-opacity=".6" d="M296 200C330 190 366 204 386 236C366 228 330 224 300 222Z"></path>
+      <path class="h" style="--h-w:.56" stroke-opacity=".75" d={smallHair}></path>
+      <path class="h" stroke-opacity=".35" d={smallCheek}></path>
+      <path class="o" d={gourd}></path>
+      <path class="o e" d={gourd}></path>
+
+      <g class="eye">
+        <ellipse class="p" cx="285" cy="248" rx="11.5" ry="17" transform="rotate(-10 285 248)"></ellipse>
+        <ellipse class="o thin" cx="285" cy="248" rx="11.5" ry="17" transform="rotate(-10 285 248)"></ellipse>
+        <g class="pupil"><ellipse class="k" cx="286" cy="255" rx="5.5" ry="7"></ellipse></g>
+      </g>
+      <g class="eye">
+        <ellipse class="p" cx="258" cy="275" rx="8" ry="16" transform="rotate(-15 258 275)"></ellipse>
+        <ellipse class="o thin" cx="258" cy="275" rx="8" ry="16" transform="rotate(-15 258 275)"></ellipse>
+        <g class="pupil"><ellipse class="k" cx="258" cy="282" rx="4" ry="6"></ellipse></g>
+      </g>
+      <path class="o thin" d="M277 293q4 9 10 1"></path>
+      <path class="p" d={smallMouth}></path>
+      <path class="s" fill="var(--red)" fill-opacity=".85" d={smallMouth}></path>
+      <path class="o thin" d={smallMouth}></path>
+    </svg>
+  </div>
+</div>
+
+<style is:global>
+  /* Slow, out-of-phase drifts: the heads bob, the small one nods on its stalk. */
+  .heads-float {
+    animation: heads-float 6.5s ease-in-out infinite alternate;
+  }
+  /* The small head turns about the hole it grows from, so the stalk never leaves it. */
+  .heads-small {
+    transform-origin: 49.7% 50.6%;
+    animation: heads-nod 4.7s ease-in-out infinite alternate;
+  }
+
+  @keyframes heads-float {
+    from { translate: 0 0.5%; }
+    to { translate: 0 -0.6%; }
+  }
+  @keyframes heads-nod {
+    from { rotate: -2.2deg; }
+    to { rotate: 2.6deg; }
+  }
+</style>

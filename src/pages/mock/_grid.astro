@@ -1,0 +1,237 @@
+---
+/**
+ * The earlier home page, kept for reference (the home page is now the résumé, /[lang]/about/).
+ * As Niv sketched it: a centred introduction (greeting, name, photo, a short text in a
+ * paragraph), then everything he has made in one grid, with Publications / Products /
+ * Animation & Graphics / Substack as filters over it. Drawings sit out in the margins.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import SketchHeads from '../../../components/sketches/SketchHeads.astro';
+import SketchCurly from '../../../components/sketches/SketchCurly.astro';
+import SketchSole from '../../../components/sketches/SketchSole.astro';
+import SketchRoom from '../../../components/sketches/SketchRoom.astro';
+import { useTranslations } from '../../../i18n/utils';
+import { getItems, type ItemType } from '../../../lib/items';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'he' } }];
+}
+
+const { lang } = Astro.params as { lang: 'en' | 'he' };
+const t = useTranslations(lang);
+const items = await getItems(lang);
+
+// Each filter, and the address fragment that opens the page with it on (e.g. /en/about/#graphics).
+const filters: { type: ItemType; label: string; hash: string }[] = [
+  { type: 'publication', label: t('nav.publications'), hash: 'publications' },
+  { type: 'product', label: t('nav.products'), hash: 'products' },
+  { type: 'graphics', label: t('nav.works'), hash: 'graphics' },
+  { type: 'substack', label: t('nav.substack'), hash: 'substack' },
+];
+---
+
+<BaseLayout title={`${t('site.name')}`} lang={lang}>
+  <div class="home">
+    <section class="home-intro">
+      <p class="note note--script" data-reveal>{t('about.hello')}</p>
+      <h1 data-reveal style="--i:1">{t('site.name')}</h1>
+      <img class="portrait" src="/img/niv-shapira-studio/niv-portrait.jpg?v=3" alt={t('site.name')} width="480" height="480" data-reveal style="--i:2" />
+      <div class="bio-box" data-reveal style="--i:3">
+        <p class="prose" set:html={t('about.content')} />
+      </div>
+    </section>
+
+    <div class="home-filters" role="group" aria-label={t('filter.label')}>
+      {filters.map((f) => (
+        <button type="button" class="filter ul" data-filter-to={f.type} data-hash={f.hash} aria-pressed="false">
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="works-grid home-grid" data-filter="all">
+      {items.map((item, i) => (
+        <li data-type={item.type}>
+          <ItemCard item={item} lang={lang} order={i % 3} />
+        </li>
+      ))}
+    </ul>
+
+    <div class="margin-drawing md-name"><SketchHeads /></div>
+    <div class="margin-drawing md-filters"><SketchCurly /></div>
+    <div class="margin-drawing md-grid"><SketchSole weight={6.5} /></div>
+    <div class="margin-drawing md-end"><SketchRoom /></div>
+  </div>
+
+  <!-- Filters: click one to show only that kind of work; click it again to show everything.
+       The choice is kept in the address (#publications …), so it can be linked to. -->
+  <script is:inline>
+    (() => {
+      const grid = document.querySelector('.home-grid');
+      const buttons = [...document.querySelectorAll('[data-filter-to]')];
+      if (!grid) return;
+      const apply = (type, remember) => {
+        grid.dataset.filter = type || 'all';
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filterTo === type));
+        if (!remember) return;
+        const hash = buttons.find((b) => b.dataset.filterTo === type)?.dataset.hash;
+        history.replaceState(null, '', hash ? `#${hash}` : location.pathname);
+      };
+      for (const b of buttons) {
+        b.addEventListener('click', () => apply(grid.dataset.filter === b.dataset.filterTo ? null : b.dataset.filterTo, true));
+      }
+      const fromHash = buttons.find((b) => `#${b.dataset.hash}` === location.hash);
+      if (fromHash) apply(fromHash.dataset.filterTo, false);
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  /* Three tracks: margin, content, margin. Content always takes the middle one; drawings the sides. */
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr);
+    column-gap: clamp(1rem, 3vw, 2.5rem);
+    padding-top: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  .home > :not(.margin-drawing) {
+    grid-column: 2;
+  }
+
+  .home-intro {
+    grid-row: 1;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-intro .note {
+    margin: 0 0 0.3rem;
+    font-size: 1.45rem;
+  }
+
+  .home-intro h1 {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 1;
+  }
+
+  .home-intro .portrait {
+    width: clamp(6.5rem, 16vw, 8.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+    border: 1.5px solid var(--ink);
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  }
+
+  .bio-box {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    max-width: 38rem;
+    text-align: start;
+  }
+
+  .bio-box p {
+    margin: 0;
+  }
+
+  .home-filters {
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.5rem;
+    margin-top: clamp(3rem, 8vw, 5rem);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .filter {
+    padding: 0.1rem 0.15rem 0.25rem;
+    border: 0;
+    background-color: transparent;
+    font: inherit;
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .filter[aria-pressed='true'] {
+    color: var(--ink);
+    background-size: 100% 0.42em;
+  }
+
+  .home-grid {
+    grid-row: 3;
+  }
+
+  /* With a filter on, only that kind of work shows. */
+  .home-grid[data-filter='publication'] > li:not([data-type='publication']),
+  .home-grid[data-filter='product'] > li:not([data-type='product']),
+  .home-grid[data-filter='graphics'] > li:not([data-type='graphics']),
+  .home-grid[data-filter='substack'] > li:not([data-type='substack']) {
+    display: none;
+  }
+
+  /* Drawings in the margins, each at its own height and tilt, as in the sketch. */
+  .margin-drawing {
+    align-self: start;
+  }
+
+  .md-name {
+    grid-area: 1 / 3;
+    justify-self: start;
+    width: min(100%, 11rem);
+    margin-top: 4.5rem;
+    rotate: 3deg;
+  }
+
+  .md-filters {
+    grid-area: 2 / 1 / span 2;
+    justify-self: end;
+    width: min(100%, 9.5rem);
+    margin-top: 2.5rem;
+    rotate: -4deg;
+  }
+
+  .md-grid {
+    grid-area: 3 / 3;
+    justify-self: start;
+    width: min(100%, 12rem);
+    margin-top: 14rem;
+    rotate: 4deg;
+  }
+
+  .md-end {
+    grid-area: 4 / 1 / auto / 3;
+    justify-self: start;
+    width: min(100%, 15rem);
+    margin-top: 4rem;
+    rotate: -2deg;
+  }
+
+  /* Narrow screens have no margins: one column, and only the last drawing stays, below the grid. */
+  @media (max-width: 64rem) {
+    .home {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home > :not(.margin-drawing) {
+      grid-column: 1;
+    }
+
+    .md-name,
+    .md-filters,
+    .md-grid {
+      display: none;
+    }
+
+    .md-end {
+      grid-area: 4 / 1;
+      justify-self: center;
+      width: min(70%, 14rem);
+    }
+  }
+</style>

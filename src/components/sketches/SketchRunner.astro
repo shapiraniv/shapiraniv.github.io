@@ -1,0 +1,121 @@
+---
+/**
+ * Notebook page 7: a boy mid-kick, one leg swung back, a dark ball beside him.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { curls, hatch, oval, smooth, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 3.4 } = Astro.props;
+const vb = '0 0 375 518';
+
+const head = smooth([[170, 128], [178, 160], [205, 177], [250, 181], [285, 171], [306, 146], [315, 105], [310, 70], [296, 48]]);
+const headPaper = `${head}L250 30L180 50L160 100Z`;
+const hairArea: Pt[] = [[150, 92], [160, 50], [190, 20], [240, 8], [290, 20], [322, 46], [318, 72], [300, 62], [278, 56], [250, 60], [220, 74], [200, 90], [186, 116], [172, 140], [155, 130]];
+const hair = curls(hairArea, 70, 7, [5, 11]);
+const hairTone = hatch(hairArea, { angle: -60, gap: 4.5, seed: 8, ragged: 14, tilt: 16, skip: 0.2 });
+
+const body = [
+  smooth([[230, 180], [228, 196], [215, 222], [207, 255], [205, 290]]),
+  smooth([[256, 180], [258, 197], [266, 209], [272, 216]]),
+  // near arm, hanging
+  smooth([[272, 214], [273, 250], [271, 300], [268, 340], [265, 372]]),
+  smooth([[248, 205], [247, 260], [248, 320], [247, 374]]),
+  'M246 374L267 370',
+  smooth([[247, 376], [246, 400], [250, 420], [262, 424], [268, 402], [266, 374]]),
+  // the other arm, bent, hand hanging lower down
+  smooth([[208, 340], [206, 362], [205, 382]]),
+  smooth([[226, 336], [222, 360], [217, 383]]),
+  'M203 384L219 380',
+  smooth([[204, 384], [202, 406], [208, 428], [220, 425], [223, 403], [217, 382]]),
+  // back of the body, down to the hip, and the hem of the shorts
+  smooth([[215, 291], [195, 290], [160, 302], [130, 328], [112, 350], [100, 376]]),
+  smooth([[104, 386], [150, 396], [200, 392], [248, 380]]),
+].join('');
+const farArm =
+  smooth([[205, 300], [185, 330], [166, 360], [156, 392]]) +
+  smooth([[215, 312], [196, 342], [180, 370], [170, 390]]) +
+  smooth([[155, 392], [156, 412], [163, 424], [172, 420], [173, 400], [168, 390]]) +
+  smooth([[208, 322], [220, 309], [240, 307], [244, 318], [230, 330], [212, 333]], true);
+const sleeveShade = hatch([[214, 262], [236, 256], [242, 276], [222, 286]], { angle: -30, gap: 2, seed: 9, ragged: 4, tilt: 8 });
+
+// the leg swung back: foot kicked up behind, shin running down to the hip
+const backLeg = [
+  smooth([[70, 243], [82, 262], [93, 283], [110, 310], [128, 336]]),
+  smooth([[75, 290], [84, 312], [92, 332], [107, 357], [116, 366]]),
+  smooth([[50, 250], [56, 234], [70, 227], [80, 235], [84, 246], [75, 262], [68, 278], [55, 292], [44, 288], [40, 270]], true),
+].join('');
+const backLegInner = smooth([[80, 254], [95, 280], [112, 307]]);
+// the standing leg
+const standingLeg = [
+  smooth([[100, 377], [98, 410], [102, 447], [103, 483], [102, 503]]),
+  smooth([[132, 396], [127, 423], [123, 457], [120, 487]]),
+  'M102 485L130 488',
+  smooth([[102, 503], [106, 510], [122, 510], [147, 503], [153, 478], [140, 486], [128, 490]]),
+].join('');
+
+const ball = oval([309, 286], 44, 44);
+const ballShade = [
+  hatch(ball, { angle: -40, gap: 2.2, seed: 11, ragged: 6, tilt: 10 }),
+  hatch(ball, { angle: 35, gap: 3.4, seed: 12, ragged: 6, tilt: 14 }),
+].join('');
+---
+
+<div class:list={['sk', 'sk-runner', cls]} style={`aspect-ratio:375/518;--sk-w:${weight}`} data-eyes="0.19" aria-hidden="true">
+  <svg class="sk-l runner-body" viewBox={vb} style="--d:.4s">
+    <path class="o" d={backLeg}></path>
+    <path class="o thin" stroke-opacity=".6" d={backLegInner}></path>
+    <path class="o" d={standingLeg}></path>
+    <path class="h" stroke-opacity=".5" d={sleeveShade}></path>
+    <path class="o" d={body}></path>
+    <path class="o thin" d={farArm}></path>
+
+    <path class="p" d={headPaper}></path>
+    <path class="t" fill-opacity=".3" d="M160 100C165 50 210 18 255 18C295 20 318 45 318 70C290 56 240 60 205 92C190 110 178 128 168 132Z"></path>
+    <path class="h" stroke-opacity=".35" d={hairTone}></path>
+    <path class="h" style="--h-w:.55" stroke-opacity=".75" d={hair}></path>
+    <path class="o" d={head}></path>
+    <path class="o thin" d="M184 104C175 110 178 124 190 122"></path>
+    <g class="eye">
+      <ellipse class="p" cx="225" cy="95" rx="18" ry="29" transform="rotate(8 225 95)"></ellipse>
+      <ellipse class="o thin" cx="225" cy="95" rx="18" ry="29" transform="rotate(8 225 95)"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="231" cy="105" rx="5.5" ry="9"></ellipse></g>
+    </g>
+    <g class="eye">
+      <ellipse class="p" cx="271" cy="92" rx="20" ry="28" transform="rotate(-5 271 92)"></ellipse>
+      <ellipse class="o thin" cx="271" cy="92" rx="20" ry="28" transform="rotate(-5 271 92)"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="273" cy="105" rx="6" ry="9"></ellipse></g>
+    </g>
+    <path class="o thin" d="M248 120C244 128 250 134 258 132"></path>
+    <path class="o" d="M222 143C240 150 265 151 285 142C275 156 245 162 222 143Z"></path>
+  </svg>
+
+  <svg class="sk-l runner-ball" viewBox={vb} style="--d:.9s">
+    <circle class="p" cx="309" cy="286" r="44"></circle>
+    <path class="t" fill-opacity=".55" d="M275 262C290 245 320 244 338 262C326 262 300 266 280 280Z"></path>
+    <path class="h" style="--h-w:.55" stroke-opacity=".75" d={ballShade}></path>
+    <circle class="o" cx="309" cy="286" r="44"></circle>
+    <path class="p" d="M296 322C305 312 322 312 330 320C322 330 304 330 296 322Z"></path>
+    <path class="o thin" d="M296 322C305 312 322 312 330 320M300 326C308 332 320 332 328 326"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .runner-body {
+    animation: runner-bob 1.6s ease-in-out infinite alternate;
+  }
+  .runner-ball {
+    animation: runner-bounce 1.6s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+  }
+  @keyframes runner-bob {
+    from { translate: 0 0; }
+    to { translate: 0 -0.5%; }
+  }
+  @keyframes runner-bounce {
+    from { translate: 0 0.8%; }
+    to { translate: 0 -2.2%; }
+  }
+</style>
