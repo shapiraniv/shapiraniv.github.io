@@ -12,6 +12,8 @@ export const GET: APIRoute = async ({ site }) => {
   const t = useTranslations('en');
   const url = (path: string) => new URL(path, site).href;
   const products = await getCollection('products');
+  // Earlier animation and design work, listed after the current work (newest first).
+  const works = (await getCollection('works')).map((w) => w.data).sort((a, b) => b.year.localeCompare(a.year));
   const posts = await getSubstackPosts();
 
   const lines = [
@@ -29,6 +31,10 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Writing',
     ...posts.map((p) => `- [${p.title}](${p.link}) (${p.year})`),
+    '',
+    '## Earlier work and side projects: animation and design',
+    'Before turning to AI policy, Niv worked in 3D animation and design: client work and his own short films.',
+    ...works.map((w) => `- [${w.title.en}](${url(`/${w.id}/`)}) (${w.year}): ${w.description.en}`),
     '',
     '## Elsewhere',
     '- [LinkedIn](https://www.linkedin.com/in/niv-shapira/)',
