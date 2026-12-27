@@ -29,7 +29,9 @@ function decode(text: string): string {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
     .replace(/&hellip;/g, '…')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
@@ -83,7 +85,11 @@ async function save(posts: SubstackPost[]): Promise<void> {
 
 async function load(): Promise<SubstackPost[]> {
   try {
-    const res = await fetch(FEED_URL, { headers: { 'User-Agent': 'Mozilla/5.0 (site build)' } });
+    const res = await fetch(FEED_URL, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (site build)' },
+      // A feed that never answers must not hold up the deploy: give up and use the saved list.
+      signal: AbortSignal.timeout(10_000),
+    });
     if (!res.ok) throw new Error(`feed answered ${res.status}`);
     const posts = parseFeed(await res.text());
     if (posts.length === 0) throw new Error('feed had no posts');
