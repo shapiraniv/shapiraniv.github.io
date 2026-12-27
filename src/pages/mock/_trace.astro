@@ -1,0 +1,99 @@
+---
+/**
+ * Working page, not linked from the site: each redrawn sketch beside the notebook original
+ * it was traced from, plus the two laid over each other. Used to check that a redraw follows
+ * the original's lines. Needs the lifted originals (scripts/extract_drawings.py).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SketchHeads from '../../../components/sketches/SketchHeads.astro';
+import SketchBook from '../../../components/sketches/SketchBook.astro';
+import SketchScope from '../../../components/sketches/SketchScope.astro';
+import SketchRoom from '../../../components/sketches/SketchRoom.astro';
+import SketchRing from '../../../components/sketches/SketchRing.astro';
+import SketchCurly from '../../../components/sketches/SketchCurly.astro';
+import SketchSole from '../../../components/sketches/SketchSole.astro';
+import SketchGrip from '../../../components/sketches/SketchGrip.astro';
+import SketchRunner from '../../../components/sketches/SketchRunner.astro';
+import SketchPortal from '../../../components/sketches/SketchPortal.astro';
+
+const rows = [
+  { id: 'heads', Sketch: SketchHeads, ratio: '455 / 360' },
+  { id: 'book', Sketch: SketchBook, ratio: '625 / 1014' },
+  { id: 'scope', Sketch: SketchScope, ratio: '605 / 686' },
+  { id: 'room', Sketch: SketchRoom, ratio: '801 / 727' },
+  { id: 'peek', Sketch: SketchRing, ratio: '500 / 458' },
+  { id: 'curly', Sketch: SketchCurly, ratio: '391 / 347' },
+  { id: 'foot-arm', Sketch: SketchSole, ratio: '602 / 569' },
+  { id: 'foot-hand', Sketch: SketchGrip, ratio: '352 / 250' },
+  { id: 'runner', Sketch: SketchRunner, ratio: '375 / 518' },
+  { id: 'portal', Sketch: SketchPortal, ratio: '601 / 1230' },
+];
+---
+
+<BaseLayout title="Trace check" lang="en">
+  {rows.map(({ id, Sketch, ratio }) => (
+    <section class="trace" id={id}>
+      <figure style={`aspect-ratio:${ratio}`}>
+        <img src={`/img/notebook/${id}.webp`} alt="" />
+      </figure>
+      <figure style={`aspect-ratio:${ratio}`}>
+        <Sketch />
+      </figure>
+      <figure class="over" style={`aspect-ratio:${ratio}`}>
+        <img src={`/img/notebook/${id}.webp`} alt="" />
+        <Sketch />
+      </figure>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .trace {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100dvh;
+    padding-block: 0.5rem;
+  }
+
+  .trace figure {
+    position: relative;
+    margin: 0;
+    height: 100%;
+    max-height: 46rem;
+  }
+
+  .trace img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .trace :global(.sk) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .over img {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+  }
+
+  .over :global(.sk) {
+    position: absolute;
+    inset: 0;
+    filter: hue-rotate(0deg) drop-shadow(0 0 0 red);
+    mix-blend-mode: multiply;
+  }
+
+  .over :global(.sk .p) {
+    fill: none;
+  }
+
+  .over :global(.sk :is(.o, .h)) {
+    stroke: #e0301e;
+  }
+</style>

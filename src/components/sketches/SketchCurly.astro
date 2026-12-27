@@ -1,0 +1,60 @@
+---
+/**
+ * Notebook page 5 (right): a round head with a mass of curly hair, looking down and smiling.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { curls, hatch, smooth, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 3.6 } = Astro.props;
+const vb = '0 0 391 347';
+
+const face = smooth([[62, 200], [70, 240], [85, 280], [110, 305], [150, 322], [200, 330], [250, 328], [290, 312], [318, 290], [332, 250], [338, 200], [335, 155]]);
+const facePaper = `${face}L300 120L200 150L90 150Z`;
+const hairArea: Pt[] = [[40, 120], [50, 85], [80, 60], [120, 30], [170, 15], [230, 10], [285, 20], [330, 40], [360, 70], [372, 110], [360, 160], [340, 172], [320, 152], [290, 170], [250, 180], [200, 176], [175, 165], [150, 140], [130, 150], [112, 190], [96, 216], [70, 216], [50, 180]];
+const hairLoops = curls(hairArea, 150, 4, [7, 16]);
+const stubble = hatch([[140, 302], [222, 300], [212, 330], [150, 322]], { angle: 72, gap: 4, seed: 8, ragged: 8, tilt: 14, skip: 0.3 });
+---
+
+<div class:list={['sk', 'sk-curly', cls]} style={`aspect-ratio:391/347;--sk-w:${weight}`} data-eyes="0.68" aria-hidden="true">
+  <svg class="sk-l curly-head" viewBox={vb} style="--d:.2s">
+    <path class="p" d={facePaper}></path>
+    <path class="t" fill-opacity=".7" d="M60 120C80 60 160 18 240 20C310 26 360 70 366 120C330 160 260 170 200 165C140 160 100 190 70 200Z"></path>
+    <path class="h" style="--h-w:.55" stroke-opacity=".75" d={hairLoops}></path>
+    <path class="o" d={face}></path>
+    <path class="o" style="--sk-w:5.5" d="M100 300C140 318 185 327 235 326"></path>
+    <path class="h" stroke-opacity=".4" d={stubble}></path>
+
+    <path class="p" d="M132 205C128 185 130 160 140 140C150 128 166 128 172 148L168 200Z"></path>
+    <path class="o" d="M132 205C128 185 130 160 140 140C150 128 166 128 172 148"></path>
+    <path class="o" style="--sk-w:7" d="M134 200C131 178 132 160 136 148"></path>
+    <path class="o thin" d="M146 160C150 152 158 151 161 158"></path>
+
+    <g class="eye">
+      <path class="p" d="M215 206C230 192 250 186 270 186C262 202 245 216 222 224C214 220 212 212 215 206Z"></path>
+      <path class="o thin" d="M215 206C230 192 250 186 270 186C262 202 245 216 222 224C214 220 212 212 215 206Z"></path>
+      <g class="pupil"><ellipse class="k" cx="224" cy="216" rx="8" ry="6"></ellipse></g>
+    </g>
+    <g class="eye">
+      <path class="p" d="M262 258C266 240 280 220 298 214C300 232 290 250 268 262Z"></path>
+      <path class="o thin" d="M262 258C266 240 280 220 298 214C300 232 290 250 268 262Z"></path>
+      <g class="pupil"><ellipse class="k" cx="268" cy="252" rx="5" ry="7"></ellipse></g>
+    </g>
+    <path class="o" d="M245 256C232 262 224 270 235 274"></path>
+    <path class="o" d="M188 262C200 274 215 286 240 292C248 294 254 292 258 290M195 270C212 288 232 296 252 293"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .curly-head {
+    transform-origin: 52% 80%;
+    animation: curly-tilt 6s ease-in-out infinite alternate;
+  }
+  @keyframes curly-tilt {
+    from { rotate: -2deg; }
+    to { rotate: 2.4deg; }
+  }
+</style>

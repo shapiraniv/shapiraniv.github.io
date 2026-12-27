@@ -29,3 +29,11 @@ pnpm-debug.log*
 # claude
 CLAUDE.md
 .playwright-mcp/
+
+# claude worktrees
+.claude/worktrees/
+
+# raw notebook photos (source for scripts/extract_drawings.py); not for the public repo
+.sketch-sources/
+# drawings lifted from those photos: tracing references only, regenerate with the script
+public/img/notebook/

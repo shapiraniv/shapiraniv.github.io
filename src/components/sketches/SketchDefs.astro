@@ -1,0 +1,75 @@
+---
+/**
+ * The pencil. Rendered once per page (in BaseLayout); every sketch points at these filters.
+ *
+ *  sk-fill  — wobbles a shape's edge (used for the white "paper" under each part)
+ *  sk-line  — same wobble + light graphite grain (outlines)
+ *  sk-shade — same wobble + heavy grain (solid dark or coloured areas with a real edge)
+ *  sk-diagram — a gentler sk-line for product-page diagrams and screen sketches: those are drawn
+ *             on a small grid and stretched, which would magnify sk-line's wobble several times.
+ *             Same pace as the rest (a slower boil reads as lag), much smaller movement.
+ *  sk-tone  — a soft graphite haze with no edge at all; sits under hatching to darken it.
+ *             Its working area is the whole sketch, so the haze is never cropped to a box.
+ *
+ * All three share one wobble pattern, so a part's fill, shading and outline move together.
+ * The pattern steps through three variants about 3x a second: the "line boil" of
+ * hand-drawn animation. The layout script pauses it for visitors who ask for reduced motion.
+ */
+const warpSeeds = '4;17;29';
+const grainSeeds = '9;31;52';
+const boil = '0.96s';
+---
+
+<svg class="sk-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="sk-fill" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="warp">
+        <animate attributeName="seed" values={warpSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <filter id="sk-line" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="warp">
+        <animate attributeName="seed" values={warpSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="grain">
+        <animate attributeName="seed" values={grainSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 5 -1.45" result="tooth" />
+      <feComposite in="wobbled" in2="tooth" operator="in" />
+    </filter>
+
+    <filter id="sk-diagram" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="warp">
+        <animate attributeName="seed" values={warpSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 5 -1.2" result="tooth" />
+      <feComposite in="wobbled" in2="tooth" operator="in" />
+    </filter>
+
+    <filter id="sk-shade" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="warp">
+        <animate attributeName="seed" values={warpSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="wobbled" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 0.85" numOctaves="3" seed="9" result="grain">
+        <animate attributeName="seed" values={grainSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.4 -1.1" result="tooth" />
+      <feComposite in="wobbled" in2="tooth" operator="in" />
+    </filter>
+
+    <filter id="sk-tone" filterUnits="userSpaceOnUse" x="-150" y="-150" width="1500" height="1700" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="soft" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 0.85" numOctaves="3" seed="9" result="grain">
+        <animate attributeName="seed" values={grainSeeds} dur={boil} calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.4 -1.1" result="tooth" />
+      <feComposite in="soft" in2="tooth" operator="in" />
+    </filter>
+  </defs>
+</svg>

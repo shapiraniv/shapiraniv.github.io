@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SketchPeek from '../components/sketches/SketchPeek.astro';
+import { ui } from '../i18n/ui';
+---
+
+<BaseLayout title="404 | Niv Shapira" lang="en" doodle="ring" noindex>
+  <section class="lost">
+    <SketchPeek mode="shy" weight={3.4} />
+    <p class="note">404</p>
+    <h1>{ui.en['notfound.title']}</h1>
+    <div class="btn-row">
+      <a class="btn btn--ink" href="/">{ui.en['notfound.back']}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding-block: clamp(3rem, 10vw, 7rem) 2rem;
+    text-align: center;
+  }
+
+  .lost :global(.sk) {
+    width: min(100%, 20rem);
+    margin-bottom: 1rem;
+  }
+
+  .lost h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+  }
+
+  .lost .note,
+  .lost .he {
+    margin: 0;
+  }
+
+  .lost .he {
+    font-size: 1.4rem;
+    color: var(--ink-2);
+  }
+
+  .lost .btn-row {
+    justify-content: center;
+    margin-top: 1.4rem;
+  }
+</style>

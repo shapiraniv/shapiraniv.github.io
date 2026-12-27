@@ -1,0 +1,319 @@
+---
+/**
+ * A hand-drawn sketch of a product screen, used on product pages instead of a screenshot: the
+ * layout and the idea, with no real data, names or logos (placeholder bars stand in for text).
+ * Pencil lines like the site's drawings; colours only where they carry the idea.
+ *   dashboard — two summary cards over a bar per course, coloured by how many answered
+ *   start     — a phone-sized form: language, course, start
+ *   report    — a report page: goals as gauges over a table
+ *   coverage  — coverage cards: required standards full, optional material partly
+ *   game      — a memory game the generator fills in: card pairs, some turned over, with pictures
+ */
+export type View = 'dashboard' | 'start' | 'report' | 'coverage' | 'game';
+
+interface Props {
+  view: View;
+  label?: string;
+}
+
+const { view, label } = Astro.props;
+
+// dashboard: a bar per course, heights and colours varied by hand (green = most answered, yellow, red)
+const bars = [0.9, 0.55, 0.3, 0.75, 0.95, 0.4, 0.62, 0.2, 0.85, 0.5, 0.7, 0.15, 0.92, 0.6, 0.35, 0.8, 0.88, 0.45];
+const tone = (v: number) => (v >= 0.75 ? 'var(--sd-green)' : v >= 0.45 ? 'var(--sd-yellow)' : 'var(--sd-red)');
+
+// report: six goal gauges, each filled part of the way
+const gauges = [0.74, 0.76, 0.83, 0.9, 0.73, 0.68];
+// game: a 4 x 2 board; turned cards show a simple picture, the rest show their backs; one pair is matched
+const cards = [
+  { pic: 'sun', up: true, match: true },
+  { up: false },
+  { pic: 'tree', up: true },
+  { up: false },
+  { up: false },
+  { pic: 'sun', up: true, match: true },
+  { up: false },
+  { pic: 'fish', up: true },
+];
+
+const arc = (cx: number, cy: number, r: number, f: number) => {
+  const a = Math.PI * (1 - f);
+  return `M${cx - r} ${cy}A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a)).toFixed(2)} ${(cy - r * Math.sin(a)).toFixed(2)}`;
+};
+---
+
+<figure class:list={['ss', `ss-${view}`]} role="img" aria-label={label}>
+  {view === 'dashboard' && (
+    <svg viewBox="0 0 200 120">
+      <rect class="ss-frame" x="2" y="2" width="196" height="116" rx="6" />
+      <rect class="ss-card" x="10" y="10" width="86" height="30" rx="4" />
+      <rect class="ss-card" x="104" y="10" width="86" height="30" rx="4" />
+      <rect class="ss-faint" x="16" y="16" width="34" height="3" rx="1.5" />
+      <rect class="ss-dark" x="16" y="24" width="24" height="9" rx="2" />
+      <rect class="ss-faint" x="110" y="16" width="40" height="3" rx="1.5" />
+      <rect class="ss-dark" x="110" y="24" width="28" height="9" rx="2" />
+      <line class="ss-line" x1="12" y1="110" x2="188" y2="110" />
+      {bars.map((v, i) => (
+        <rect class="ss-bar" x={15 + i * 9.6} y={110 - v * 58} width="6" height={v * 58} rx="1.5" style={`fill:${tone(v)}`} />
+      ))}
+    </svg>
+  )}
+
+  {view === 'start' && (
+    <svg viewBox="0 0 120 124">
+      <rect class="ss-frame" x="22" y="2" width="76" height="120" rx="9" />
+      <circle class="ss-line" cx="60" cy="20" r="7" />
+      <rect class="ss-dark" x="42" y="34" width="36" height="5" rx="2" />
+      <text class="ss-text" x="32" y="52">language</text>
+      <rect class="ss-card" x="30" y="55" width="60" height="12" rx="3" />
+      <path class="ss-line" d="M80 59l3 3 3-3" />
+      <text class="ss-text" x="32" y="80">course</text>
+      <rect class="ss-card" x="30" y="83" width="60" height="12" rx="3" />
+      <path class="ss-line" d="M80 87l3 3 3-3" />
+      <rect class="ss-button" x="30" y="103" width="60" height="12" rx="3" />
+    </svg>
+  )}
+
+  {view === 'report' && (
+    <svg viewBox="0 0 150 186">
+      <rect class="ss-frame" x="2" y="2" width="146" height="182" rx="4" />
+      <rect class="ss-dark" x="80" y="12" width="56" height="7" rx="2" />
+      <rect class="ss-faint" x="60" y="23" width="76" height="3" rx="1.5" />
+      {gauges.map((f, i) => {
+        const cx = i % 2 ? 42 : 108;
+        const cy = 56 + Math.floor(i / 2) * 36;
+        return (
+          <g>
+            <path class="ss-track" d={arc(cx, cy, 15, 1)} />
+            <path class="ss-gauge" d={arc(cx, cy, 15, f)} />
+            <rect class="ss-faint" x={cx - 14} y={cy + 6} width="28" height="3" rx="1.5" />
+          </g>
+        );
+      })}
+      {[0, 1, 2, 3, 4, 5].map((r) => (
+        <g>
+          <line class="ss-rule" x1="12" y1={150 + r * 5.6} x2="138" y2={150 + r * 5.6} />
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {view === 'game' && (
+    <svg viewBox="0 0 200 130">
+      <rect class="ss-frame" x="2" y="2" width="196" height="126" rx="9" />
+      <rect class="ss-dark" x="14" y="12" width="58" height="6" rx="2" />
+      <circle class="ss-dot" cx="170" cy="15" r="2.6" />
+      <circle class="ss-dot" cx="178" cy="15" r="2.6" />
+      <circle class="ss-dot ss-dot-empty" cx="186" cy="15" r="2.6" />
+      {cards.map((c, i) => {
+        const x = 18 + (i % 4) * 43;
+        const y = 28 + Math.floor(i / 4) * 49;
+        const mx = x + 17;
+        const my = y + 21;
+        return (
+          <g>
+            <rect class:list={['ss-card', c.match && 'ss-matched', !c.up && 'ss-back']} x={x} y={y} width="34" height="42" rx="4" />
+            {!c.up && <path class="ss-hatch" d={`M${x + 6} ${y + 36}L${x + 28} ${y + 6}M${x + 6} ${y + 24}L${x + 19} ${y + 6}M${x + 15} ${y + 36}L${x + 28} ${y + 18}`} />}
+            {c.pic === 'sun' && (
+              <g>
+                <circle class="ss-sun" cx={mx} cy={my} r="6" />
+                <path class="ss-line" d={`M${mx} ${my - 11}v3M${mx} ${my + 8}v3M${mx - 11} ${my}h3M${mx + 8} ${my}h3M${mx - 8} ${my - 8}l2 2M${mx + 6} ${my + 6}l2 2M${mx + 8} ${my - 8}l-2 2M${mx - 6} ${my + 6}l-2 2`} />
+              </g>
+            )}
+            {c.pic === 'tree' && (
+              <g>
+                <path class="ss-leaf" d={`M${mx} ${my - 12}L${mx + 9} ${my + 4}H${mx - 9}Z`} />
+                <path class="ss-line" d={`M${mx} ${my + 4}v8`} />
+              </g>
+            )}
+            {c.pic === 'fish' && (
+              <g>
+                <path class="ss-fish" d={`M${mx - 9} ${my}C${mx - 4} ${my - 7} ${mx + 4} ${my - 7} ${mx + 7} ${my}C${mx + 4} ${my + 7} ${mx - 4} ${my + 7} ${mx - 9} ${my}Z`} />
+                <path class="ss-line" d={`M${mx + 7} ${my}l5 -5v10z`} />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  )}
+
+  {view === 'coverage' && (
+    <svg viewBox="0 0 200 96">
+      <rect class="ss-frame" x="2" y="2" width="196" height="92" rx="6" />
+      <rect class="ss-dark" x="12" y="12" width="64" height="7" rx="2" />
+      <rect class="ss-card" x="12" y="30" width="84" height="52" rx="4" />
+      <text class="ss-text" x="19" y="44">required standards</text>
+      <text class="ss-big" x="19" y="62">all</text>
+      <rect class="ss-track-bar" x="19" y="70" width="70" height="4" rx="2" />
+      <rect class="ss-fill" x="19" y="70" width="70" height="4" rx="2" />
+      <path class="ss-tick" d="M80 51l4 4 8-9" />
+      <rect class="ss-card" x="104" y="30" width="84" height="52" rx="4" />
+      <text class="ss-text" x="111" y="44">optional material</text>
+      <text class="ss-big" x="111" y="62">some</text>
+      <rect class="ss-track-bar" x="111" y="70" width="70" height="4" rx="2" />
+      <rect class="ss-fill ss-fill-part" x="111" y="70" width="12" height="4" rx="2" />
+    </svg>
+  )}
+</figure>
+
+<style>
+  .ss {
+    --sd-green: #6cbf7f;
+    --sd-yellow: #e9c25a;
+    --sd-red: #e47e70;
+    margin: 0;
+    width: min(100%, 30rem);
+  }
+
+  .ss-start {
+    width: min(100%, 15rem);
+  }
+
+  .ss-report {
+    width: min(100%, 17rem);
+  }
+
+  .ss svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ss :is(.ss-frame, .ss-card, .ss-line, .ss-button, .ss-track, .ss-gauge, .ss-rule, .ss-tick) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: url(#sk-diagram);
+  }
+
+  .ss .ss-frame {
+    fill: var(--paper);
+    stroke-width: 1.6;
+  }
+
+  .ss .ss-card {
+    fill: var(--paper);
+    stroke-opacity: 0.7;
+  }
+
+  .ss .ss-faint {
+    fill: var(--ink);
+    opacity: 0.22;
+  }
+
+  .ss .ss-dark {
+    fill: var(--ink);
+    opacity: 0.75;
+  }
+
+  .ss .ss-bar {
+    opacity: 0.9;
+  }
+
+  /* Thick strokes and fills are drawn plain: the pencil grain makes them look speckled. */
+  .ss .ss-button {
+    fill: var(--teal);
+    stroke: var(--teal);
+    filter: none;
+  }
+
+  .ss .ss-track {
+    stroke-opacity: 0.14;
+    stroke-width: 5;
+    filter: none;
+  }
+
+  .ss .ss-gauge {
+    stroke: var(--teal);
+    stroke-width: 5;
+    filter: none;
+  }
+
+  .ss .ss-rule {
+    stroke-opacity: 0.25;
+    stroke-width: 1;
+  }
+
+  .ss .ss-track-bar {
+    fill: var(--ink);
+    opacity: 0.12;
+  }
+
+  .ss .ss-fill {
+    fill: var(--ink);
+    opacity: 0.85;
+  }
+
+  .ss .ss-tick {
+    stroke: var(--teal);
+    stroke-width: 2.2;
+  }
+
+  .ss .ss-back {
+    fill: color-mix(in srgb, var(--teal) 12%, var(--paper));
+  }
+
+  .ss .ss-matched {
+    stroke: var(--teal);
+    stroke-width: 2.2;
+    stroke-opacity: 1;
+  }
+
+  .ss :is(.ss-hatch, .ss-dot) {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 1;
+    stroke-opacity: 0.55;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ss .ss-dot {
+    fill: var(--teal);
+    stroke: none;
+  }
+
+  .ss .ss-dot-empty {
+    fill: none;
+    stroke: var(--teal);
+    stroke-opacity: 0.6;
+  }
+
+  .ss .ss-sun {
+    fill: var(--sd-yellow);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ss .ss-leaf {
+    fill: var(--sd-green);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ss .ss-fish {
+    fill: var(--sky);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ss .ss-text {
+    font-family: var(--font-hand);
+    font-size: 7.5px;
+    fill: var(--ink-2);
+  }
+
+  .ss .ss-big {
+    font-family: var(--font-hand);
+    font-size: 13px;
+    fill: var(--ink);
+  }
+</style>

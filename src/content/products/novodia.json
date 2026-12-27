@@ -1,0 +1,116 @@
+{
+  "id": "novodia",
+  "title": {
+    "en": "NovoDia Curriculum Generator",
+    "he": "NovoDia Curriculum Generator"
+  },
+  "tagline": {
+    "en": "Generates full school curricula that meet a district's standards, play as the platform's games, and stay editable by education specialists.",
+    "he": "מחולל תוכניות לימודים שלמות שעומדות בסטנדרטים של המחוז, עובדות כמשחקים של הפלטפורמה ונשארות פתוחות לעריכה בידי מומחי החינוך."
+  },
+  "year": "2026",
+  "date": "2026-05-11",
+  "card": "img/products/novodia/card.webp",
+  "facts": {
+    "for": {
+      "en": "NovoDia and its education specialists",
+      "he": "NovoDia ומומחי החינוך שלה"
+    },
+    "role": {
+      "en": "AI Architect: designed and built the new version",
+      "he": "ארכיטקט AI: תכננתי ובניתי את הגרסה החדשה"
+    },
+    "status": {
+      "en": "In production since May 2026",
+      "he": "בשימוש מבצעי ממאי 2026"
+    }
+  },
+  "problem": {
+    "en": "A curriculum is dozens of lessons. They must meet the district's standards, follow the education team's guidance and run as the platform's ready-made games, and they must stay editable after they are written.",
+    "he": "תוכנית לימודים היא עשרות שיעורים. הם צריכים לעמוד בסטנדרטים של המחוז, ללכת לפי ההנחיות של צוות החינוך ולרוץ כמשחקים המוכנים של הפלטפורמה, ולהישאר פתוחים לעריכה אחרי שנכתבו."
+  },
+  "decisions": [
+    {
+      "title": {
+        "en": "Fit the standards, and prove it",
+        "he": "לעמוד בסטנדרטים, ולהוכיח את זה"
+      },
+      "text": {
+        "en": "Lessons are written against the district's standards, and coverage is counted from the lessons themselves.",
+        "he": "השיעורים נכתבים מול הסטנדרטים של המחוז, והכיסוי נספר מתוך השיעורים עצמם."
+      },
+      "sketch": {
+        "view": "coverage",
+        "label": {
+          "en": "Sketch of the coverage screen: every required standard covered, optional material partly",
+          "he": "סקיצה של מסך הכיסוי: כל הסטנדרטים המחייבים מכוסים, חומר רשות בחלקו"
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Let the education specialists steer the AI",
+        "he": "מומחי החינוך מכוונים את ה-AI"
+      },
+      "text": {
+        "en": "Specialists write the guidance for each kind of activity in plain language, and add their own guidelines.",
+        "he": "המומחים כותבים בשפה פשוטה את ההנחיות לכל סוג פעילות, ומוסיפים הנחיות משלהם."
+      },
+      "flow": {
+        "en": [
+          "Guidance for each kind of activity",
+          "The specialists' own guidelines",
+          "District standards",
+          "Generated lessons"
+        ],
+        "he": [
+          "הנחיות לכל סוג פעילות",
+          "ההנחיות של המומחים",
+          "הסטנדרטים של המחוז",
+          "שיעורים שנוצרים"
+        ]
+      },
+      "shape": "merge"
+    },
+    {
+      "title": {
+        "en": "Write for the games that already exist",
+        "he": "לכתוב בשביל המשחקים שכבר קיימים"
+      },
+      "text": {
+        "en": "The platform has a fixed set of games. Each activity comes out as the exact data its game expects, including generating the images it needs.",
+        "he": "לפלטפורמה יש סט קבוע של משחקים. כל פעילות יוצאת בדיוק במבנה הנתונים שהמשחק שלה מצפה לו, כולל יצירת התמונות שהיא צריכה."
+      },
+      "sketch": {
+        "view": "game",
+        "label": {
+          "en": "Sketch of a memory game the generator fills in: card pairs and their pictures",
+          "he": "סקיצה של משחק זיכרון שהמחולל ממלא: זוגות כרטיסים והתמונות שלהם"
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Keep it live, so editing breaks nothing",
+        "he": "להשאיר אותה חיה, כך שעריכה לא שוברת כלום"
+      },
+      "text": {
+        "en": "The curriculum is a living document. Any unit, lesson or activity can be edited or regenerated alone, and when a guideline changes, affected lessons get a ready edit to approve instead of a silent rewrite.",
+        "he": "תוכנית הלימודים היא מסמך חי. כל יחידה, שיעור או פעילות אפשר לערוך או ליצור מחדש בנפרד, וכשהנחיה משתנה, שיעורים שהושפעו מקבלים עריכה מוכנה לאישור במקום שכתוב שקט."
+      },
+      "flow": {
+        "en": [
+          "Edit or regenerate one piece",
+          "Affected lessons are flagged",
+          "Approve a ready edit"
+        ],
+        "he": [
+          "עריכה או יצירה מחדש של חלק אחד",
+          "שיעורים שהושפעו מסומנים",
+          "אישור של עריכה מוכנה"
+        ]
+      },
+      "shape": "loop"
+    }
+  ]
+}

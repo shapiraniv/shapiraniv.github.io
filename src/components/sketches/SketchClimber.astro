@@ -1,0 +1,51 @@
+---
+/**
+ * The tiny red figure from notebook sketch 3 (it climbs out of the face's mouth there),
+ * given a hole of its own. It waves from the footer.
+ */
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 3.6 } = Astro.props;
+const vb = '0 0 160 120';
+const lipBand = 'M28 98A52 16 0 0 0 132 98L125 98A45 11 0 0 1 35 98Z';
+---
+
+<div class:list={['sk', 'sk-climber', cls]} style={`aspect-ratio:160/120;--sk-w:${weight}`} aria-hidden="true">
+  <svg class="sk-l" viewBox={vb}>
+    <ellipse class="p" cx="80" cy="98" rx="52" ry="16"></ellipse>
+    <ellipse class="s" fill="var(--teal)" fill-opacity=".85" cx="80" cy="98" rx="52" ry="16"></ellipse>
+    <ellipse class="s" fill-opacity=".97" cx="80" cy="98" rx="45" ry="11"></ellipse>
+    <ellipse class="s" fill-opacity=".9" cx="80" cy="98" rx="44" ry="10"></ellipse>
+    <ellipse class="o" cx="80" cy="98" rx="52" ry="16"></ellipse>
+  </svg>
+
+  <svg class="sk-l climber-figure" viewBox={vb} style="--d:.3s">
+    <path class="o red" style="--sk-w:9" d="M80 106C79 88 77 70 74 54"></path>
+    <path class="o red climber-arm" style="--sk-w:7" d="M75 58C64 50 54 42 46 33"></path>
+    <path class="o red" style="--sk-w:6.5" d="M75 56C84 45 91 33 95 21C96 13 105 16 101 24"></path>
+    <circle class="k red" cx="44" cy="31" r="6"></circle>
+    <path class="o thin" stroke-opacity=".55" d="M74 104C73 88 71 72 68 58"></path>
+  </svg>
+
+  <svg class="sk-l" viewBox={vb}>
+    <path class="p" d="M0 98L35 98A45 11 0 0 0 125 98L160 98L160 122L0 122Z"></path>
+    <path class="p" d={lipBand}></path>
+    <path class="s" fill="var(--teal)" fill-opacity=".85" d={lipBand}></path>
+    <path class="o" d="M28 98A52 16 0 0 0 132 98"></path>
+    <path class="o thin" d="M35 98A45 11 0 0 0 125 98"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .climber-figure {
+    transform-origin: 50% 84%;
+    animation: climber-wave 2.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes climber-wave {
+    from { rotate: -7deg; }
+    to { rotate: 6deg; }
+  }
+</style>

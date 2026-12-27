@@ -1,0 +1,28 @@
+---
+/** Working page, not linked from the site: Niv's three handwriting fonts set in sample text. */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const samples = [
+  { cls: 'en', dir: 'ltr', lines: ['Publications — Animation and Graphics', '0123456789 ?!@&()[]{} → ←', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', 'The quick, brown fox jumps over the lazy dog.', 'No one shall be subjected to arbitrary arrest, detention or exile.'] },
+  { cls: 'he', dir: 'rtl', lines: ['פרסומים · אנימציה וגרפיקה · מדריך 2026', 'כם נן כן מנם צפס לכל', 'אבגדהוזחטיכלמנסעפצקרשת ךםןףץ', 'זה הדבר אשר צוה ה׳, לקטו ממנו איש לפי אכלו.', 'עמר לגלגלת מספר נפשתיכם. איש לאשר באהלו תקחו.'] },
+  { cls: 'he-cursive', dir: 'rtl', lines: ['פרסומים · אנימציה וגרפיקה · מדריך 2026', 'אבגדהוזחטיכלמנסעפצקרשת ךםןףץ', 'זה הדבר אשר צוה ה׳, לקטו ממנו איש לפי אכלו.', 'עמר לגלגלת מספר נפשתיכם. איש לאשר באהלו תקחו.'] },
+];
+---
+
+<BaseLayout title="Fonts" lang="en">
+  {samples.map((s) => (
+    <section class:list={['spec', s.cls]} dir={s.dir}>
+      {s.lines.map((line) => <p>{line}</p>)}
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  @font-face { font-family: 'Spec En'; src: url('/fonts/niv-hand-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Spec He'; src: url('/fonts/niv-hand-hebrew.woff2') format('woff2'); }
+  @font-face { font-family: 'Spec HeC'; src: url('/fonts/niv-hand-hebrew-cursive.woff2') format('woff2'); }
+  .spec { padding-block: 1.2rem; border-bottom: 1px solid var(--rule); font-size: 2.1rem; line-height: 1.35; }
+  .spec p { margin: 0.2em 0; }
+  .en { font-family: 'Spec En', serif; }
+  .he { font-family: 'Spec He', 'Spec En', serif; }
+  .he-cursive { font-family: 'Spec HeC', 'Spec En', serif; }
+</style>

@@ -1,0 +1,66 @@
+---
+/**
+ * Notebook page 5 (left): a big round head rising out of a flat ring, looking up.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { hatch, oval, smooth, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 4.4 } = Astro.props;
+const vb = '0 0 500 458';
+
+const head = smooth([[397, 232], [392, 290], [372, 334], [340, 362], [290, 380], [230, 388], [165, 385], [126, 370], [108, 336], [105, 290], [115, 240], [135, 190], [165, 150], [200, 112]]);
+const headPaper = `${head}L250 90L340 105L385 170Z`;
+// spiky hair along the top: a zigzag, plus light scribble below it
+const spikes = 'M204 110L208 96L213 104M220 102L223 86L229 100M238 98L244 90L247 101M262 96L267 84L271 97M284 98L290 91L292 104M300 104L310 95L309 110M322 114L331 108L330 122M345 128L355 124L352 138M362 148L372 147L367 160';
+const hairArea: Pt[] = [[204, 108], [260, 96], [320, 104], [360, 140], [382, 172], [360, 168], [320, 150], [280, 140], [240, 142], [205, 130]];
+const hair = hatch(hairArea, { angle: -70, gap: 4, seed: 3, ragged: 14, tilt: 12, skip: 0.15 });
+const neckShade = hatch(oval([372, 360], 44, 34, { tilt: -30 }), { angle: 55, gap: 3, seed: 5, ragged: 16, tilt: 12, skip: 0.15 });
+const ringShade = hatch([[20, 375], [120, 350], [110, 365], [40, 400], [30, 420], [10, 400]], { angle: 15, gap: 5, seed: 7, ragged: 20, tilt: 8, skip: 0.3 });
+---
+
+<div class:list={['sk', 'sk-ring', cls]} style={`aspect-ratio:500/458;--sk-w:${weight}`} data-eyes="0.47" aria-hidden="true">
+  <svg class="sk-l" viewBox={vb}>
+    <path class="h" stroke-opacity=".35" d={ringShade}></path>
+    <ellipse class="o" cx="248" cy="396" rx="244" ry="54"></ellipse>
+    <ellipse class="o e" cx="248" cy="396" rx="244" ry="54"></ellipse>
+    <ellipse class="o thin" cx="262" cy="386" rx="205" ry="38"></ellipse>
+  </svg>
+
+  <svg class="sk-l ring-head" viewBox={vb} style="--d:.4s">
+    <path class="p" d={headPaper}></path>
+    <path class="h" stroke-opacity=".5" d={neckShade}></path>
+    <path class="h" stroke-opacity=".45" d={hair}></path>
+    <path class="o" d={head}></path>
+    <path class="o thin" stroke-opacity=".6" d={spikes}></path>
+
+    <g class="eye">
+      <ellipse class="p" cx="186" cy="198" rx="28" ry="40" transform="rotate(35 186 198)"></ellipse>
+      <ellipse class="o thin" cx="186" cy="198" rx="28" ry="40" transform="rotate(35 186 198)"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="171" cy="214" rx="12" ry="13"></ellipse></g>
+    </g>
+    <g class="eye">
+      <ellipse class="p" cx="282" cy="215" rx="34" ry="42" transform="rotate(15 282 215)"></ellipse>
+      <ellipse class="o thin" cx="282" cy="215" rx="34" ry="42" transform="rotate(15 282 215)"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="264" cy="232" rx="13" ry="13"></ellipse></g>
+    </g>
+    <path class="o" d="M170 160C180 150 195 146 207 149M300 163C314 168 325 176 331 192"></path>
+    <path class="o" d="M218 255C204 262 190 272 188 285C192 296 207 293 215 288"></path>
+    <path class="o" d="M157 300C195 312 235 318 262 325C255 342 225 350 200 347C176 344 162 326 157 300Z"></path>
+    <path class="o" d="M352 212C362 202 380 195 398 198C400 235 386 262 348 276M372 228C366 232 365 240 370 245"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .ring-head {
+    transform-origin: 50% 85%;
+    animation: ring-rise 5.4s ease-in-out infinite alternate;
+  }
+  @keyframes ring-rise {
+    from { translate: 0 0.8%; rotate: -1deg; }
+    to { translate: 0 -0.8%; rotate: 1.2deg; }
+  }
+</style>

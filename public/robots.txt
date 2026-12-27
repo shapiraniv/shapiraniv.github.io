@@ -1,0 +1,11 @@
+# Pages and papers are open to search engines and AI crawlers. Pictures are not, except Niv's
+# portrait (search results and link previews use it): Niv asked to keep the rest out of search.
+User-agent: *
+Allow: /img/niv-shapira-studio/niv-portrait.jpg
+Disallow: /img/
+Disallow: /video/
+Disallow: /publications/*.jpeg
+Disallow: /publications/*.jpg
+Allow: /
+
+Sitemap: https://shapiraniv.com/sitemap-index.xml

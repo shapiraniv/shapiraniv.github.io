@@ -1,0 +1,202 @@
+---
+/**
+ * Notebook sketch 3: a round face with a telescope for one eye and a brown lens for the other,
+ * and a tiny red figure climbing out of its mouth.
+ *
+ * Traced from the notebook page: coordinates are the page's own (1 unit = 1 px of the photo crop).
+ * The telescope's four sections are separate layers so it can extend on arrival.
+ */
+import { hatch, oval, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 4 } = Astro.props;
+const vb = '0 0 605 686';
+
+const disc = 'M360 262C440 262 520 320 542 410C560 500 500 600 390 612C290 620 190 560 170 460C158 380 200 300 270 275C300 265 330 262 360 262Z';
+
+// --- telescope, narrowest section (at the face) first. Each wider section overlaps the next one's top.
+// `under`: the shadow the wider section above casts on this one. `side`: the shaded left flank.
+const sections: { cls: string; d: string; under?: Pt[]; side: Pt[]; press: number }[] = [
+  {
+    cls: 'scope-4',
+    d: 'M206 366L244 428C268 448 312 446 330 420C336 400 336 360 334 320',
+    under: [[208, 366], [240, 380], [276, 380], [310, 362], [334, 326], [336, 352], [312, 384], [276, 402], [240, 404], [216, 392]],
+    side: [[206, 368], [228, 372], [264, 440], [244, 430]],
+    press: 0.8,
+  },
+  {
+    cls: 'scope-3',
+    d: 'M172 286L200 366C232 390 310 384 334 320L320 238',
+    under: [[160, 288], [200, 298], [246, 294], [290, 270], [322, 236], [328, 260], [294, 294], [246, 316], [200, 322], [170, 310]],
+    side: [[172, 288], [198, 292], [226, 374], [200, 366]],
+    press: 0.5,
+  },
+  {
+    cls: 'scope-2',
+    d: 'M124 208L150 286C190 306 290 296 329 226L306 156',
+    under: [[124, 210], [160, 226], [208, 222], [260, 202], [302, 166], [308, 190], [266, 226], [210, 246], [160, 250], [132, 236]],
+    side: [[124, 210], [152, 214], [178, 294], [150, 286]],
+    press: 0.5,
+  },
+  {
+    cls: 'scope-1',
+    d: 'M46 110L104 214C150 240 262 228 318 148L276 34',
+    side: [[46, 112], [84, 106], [140, 216], [104, 214]],
+    press: 0.5,
+  },
+];
+const sectionShade = sections.map((section, i) => ({
+  ...section,
+  underShade: section.under && hatch(section.under, { angle: -16, gap: 2.2, seed: 40 + i, ragged: 16, tilt: 8 }),
+  sideShade: hatch(section.side, { angle: 63, gap: section.press > 0.6 ? 1.5 : 3, seed: 50 + i, ragged: 16, tilt: 6 }),
+}));
+
+// The dark crescent just under the lip of the big lens.
+const lensCentre: Pt = [160, 78];
+const lensInside: Pt[] = [
+  ...oval(lensCentre, 106, 38, { from: 180, to: 360, tilt: -18 }),
+  ...oval(lensCentre, 106, 6, { from: 180, to: 360, tilt: -18 }).reverse(),
+];
+const lensShade = [
+  hatch(lensInside, { angle: -18, gap: 2.3, seed: 4, ragged: 26, tilt: 6 }),
+  hatch(lensInside, { angle: 30, gap: 5, seed: 9, ragged: 14, tilt: 12, skip: 0.2 }),
+].join('');
+
+// --- cast shadow on the paper, lower left: dense against the face, thinning outwards
+const shadowNear = hatch([[150, 430], [176, 470], [196, 530], [244, 586], [296, 614], [246, 616], [190, 580], [150, 520], [120, 458]], { angle: 46, gap: 2.4, seed: 3, ragged: 30, tilt: 8 });
+const shadowFar = hatch([[60, 410], [160, 404], [176, 470], [250, 600], [190, 612], [110, 520]], { angle: 44, gap: 6, seed: 12, ragged: 40, tilt: 10, skip: 0.25 });
+const shadowTube = hatch([[122, 258], [166, 300], [206, 376], [240, 446], [176, 446], [150, 384], [118, 312]], { angle: 60, gap: 3.4, seed: 21, ragged: 26, tilt: 8, skip: 0.1 });
+const speckle = hatch([[16, 150], [70, 150], [140, 292], [88, 304]], { angle: 62, gap: 9, seed: 30, ragged: 30, tilt: 14, skip: 0.45 });
+const faceShade = hatch([[176, 440], [236, 452], [262, 520], [304, 598], [240, 584], [190, 524]], { angle: 46, gap: 5, seed: 7, ragged: 26, tilt: 8, skip: 0.2 });
+
+// --- the brown lens: coloured pencil, pressed harder at the top left
+const brown = [
+  hatch(oval([417, 386], 55, 55, { from: 100, to: 380 }), { angle: -52, gap: 1.5, seed: 5, ragged: 18, tilt: 8 }),
+  hatch(oval([417, 386], 55, 55, { from: 130, to: 350 }), { angle: 30, gap: 2.6, seed: 16, ragged: 16, tilt: 14 }),
+].join('');
+---
+
+<div class:list={['sk', 'sk-scope', cls]} style={`aspect-ratio:605/686;--sk-w:${weight}`} aria-hidden="true">
+  <svg class="sk-l" viewBox={vb} style="--d:.2s">
+    <defs>
+      <clipPath id="sc-lens"><circle cx="417" cy="386" r="55"></circle></clipPath>
+    </defs>
+
+    <!-- shadow on the paper -->
+    <path class="t" fill-opacity=".9" d="M168 450C172 520 208 580 270 612C216 612 164 572 140 506Z"></path>
+    <path class="h" stroke-opacity=".4" d={speckle}></path>
+    <path class="h" stroke-opacity=".5" d={shadowFar}></path>
+    <path class="h" style="--h-w:.5" stroke-opacity=".6" d={shadowTube}></path>
+    <path class="h" style="--h-w:.6" stroke-opacity=".8" d={shadowNear}></path>
+
+    <!-- the face -->
+    <path class="p" d={disc}></path>
+    <path class="h" stroke-opacity=".4" d={faceShade}></path>
+    <path class="o" d={disc}></path>
+    <path class="o e" d={disc}></path>
+
+    <!-- brown lens, with the bridge and the arm of the glasses -->
+    <circle class="p" cx="417" cy="386" r="55"></circle>
+    <circle class="t brown" fill-opacity=".95" clip-path="url(#sc-lens)" cx="398" cy="366" r="40"></circle>
+    <path class="h brown" style="--h-w:.75" stroke-opacity="1" clip-path="url(#sc-lens)" d={brown}></path>
+    <g class="o">
+      <circle cx="417" cy="386" r="55"></circle>
+      <path class="thin" d="M326 326C344 334 358 346 368 358M470 398C494 402 518 408 540 412"></path>
+      <path class="thin" d="M356 452l-2 8M363 447l2 6"></path>
+    </g>
+
+    <!-- mouth: a hole -->
+    <g transform="rotate(-6 355 536)">
+      <ellipse class="p" cx="355" cy="536" rx="33" ry="23"></ellipse>
+      <ellipse class="s" fill-opacity=".95" cx="355" cy="536" rx="33" ry="23"></ellipse>
+    </g>
+  </svg>
+
+  <svg class="sk-l scope-climber" viewBox={vb} style="--d:1.3s">
+    <path class="o red" style="--sk-w:10" d="M348 540C342 520 334 500 327 480"></path>
+    <path class="o red" style="--sk-w:7" d="M327 482C316 478 304 470 296 458C292 452 296 448 302 452"></path>
+    <path class="o red" style="--sk-w:6.5" d="M328 480C334 470 339 460 341 450C340 444 334 444 333 450"></path>
+    <path class="o thin" stroke-opacity=".5" d="M341 538C336 520 329 502 322 486"></path>
+  </svg>
+
+  <!-- near rim of the mouth, over the climber's feet -->
+  <svg class="sk-l" viewBox={vb} style="--d:.2s">
+    <path class="s" fill-opacity=".95" d="M322 539A33 23 -6 0 0 388 533Z"></path>
+    <path class="s" fill-opacity=".9" d="M384 526C394 516 408 520 413 528C404 536 392 538 384 532Z"></path>
+    <path class="o thin" d="M322 539A33 23 -6 0 0 388 533"></path>
+  </svg>
+
+  <div class="sk-g scope-tube">
+    {sectionShade.map((section, i) => (
+      <svg class:list={['sk-l', section.cls]} viewBox={vb} style={`--d:${0.5 + i * 0.12}s`}>
+        <path class="p" d={`${section.d}Z`}></path>
+        {section.underShade && <path class="h" style="--h-w:.5" stroke-opacity=".65" d={section.underShade}></path>}
+        <path class="h" style={`--h-w:${section.press}`} stroke-opacity={section.press > 0.6 ? 0.95 : 0.55} d={section.sideShade}></path>
+        <path class="o" d={section.d}></path>
+        {section.cls === 'scope-4' && <path class="o" style="--sk-w:9" d="M208 372C220 394 232 414 246 432"></path>}
+        {section.cls === 'scope-1' && (
+          <>
+            <g transform="rotate(-18 160 72)">
+              <ellipse class="p" cx="160" cy="72" rx="120" ry="50"></ellipse>
+            </g>
+            <path class="h" style="--h-w:.56" stroke-opacity=".7" d={lensShade}></path>
+            <g class="o" transform="rotate(-18 160 72)">
+              <ellipse cx="160" cy="72" rx="120" ry="50"></ellipse>
+              <ellipse class="thin" cx="160" cy="78" rx="106" ry="38"></ellipse>
+            </g>
+            <g transform="rotate(-18 160 72)"><ellipse class="o e" cx="160" cy="72" rx="120" ry="50"></ellipse></g>
+          </>
+        )}
+      </svg>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+  /* The telescope starts collapsed into the face and slides out section by section,
+     then slowly scans; the climber waves. */
+  .scope-tube {
+    transform-origin: 47% 63%;
+    animation: scope-scan 9s ease-in-out infinite alternate;
+  }
+
+  .scope-1,
+  .scope-2,
+  .scope-3 {
+    transition: translate 1.1s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+
+  .scope-3 { transition-delay: 0.25s; }
+  .scope-2 { transition-delay: 0.4s; }
+  .scope-1 { transition-delay: 0.55s; }
+
+  .js .sk-scope:not(.is-in) .scope-3 { translate: 3% 6.9%; }
+  .js .sk-scope:not(.is-in) .scope-2 { translate: 5.9% 13.9%; }
+  .js .sk-scope:not(.is-in) .scope-1 { translate: 8.9% 20.8%; }
+
+  .scope-climber {
+    transform-origin: 57.9% 78.4%;
+    animation: scope-wave 2.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes scope-scan {
+    from { rotate: -1.4deg; }
+    to { rotate: 1.6deg; }
+  }
+
+  @keyframes scope-wave {
+    from { rotate: -6deg; }
+    to { rotate: 5deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .sk-scope .scope-1,
+    .js .sk-scope .scope-2,
+    .js .sk-scope .scope-3 {
+      translate: none !important;
+    }
+  }
+</style>

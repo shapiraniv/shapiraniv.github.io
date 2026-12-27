@@ -1,0 +1,70 @@
+---
+/**
+ * Notebook page 6 (small): a foot from the side, a hand coming up out of a hole on top and gripping it.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { hatch, oval, smooth } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 2.6 } = Astro.props;
+const vb = '0 0 352 250';
+
+const leg = smooth([[100, 125], [70, 145], [35, 165], [10, 182]]) + smooth([[300, 115], [250, 145], [180, 180], [110, 215], [50, 245]]);
+const toes = smooth([[140, 14], [118, 18], [112, 28], [124, 34], [106, 42], [100, 52], [111, 60], [96, 66], [90, 76], [100, 83], [114, 86], [98, 96], [88, 108], [92, 122], [110, 125]]);
+const top = smooth([[140, 14], [175, 9], [210, 13], [232, 18]]);
+const heel = smooth([[270, 30], [300, 36], [330, 54], [342, 80], [335, 100], [318, 110], [296, 116], [260, 122], [230, 123]]);
+const sole = smooth([[110, 125], [150, 127], [185, 122], [205, 118]]);
+const footPaper = `${toes}L140 14L232 20L270 30L342 80L296 116L230 123L205 118L110 125Z`;
+const toeLines = 'M112 28C120 26 126 30 124 34M100 52C108 50 114 55 111 60M90 76C98 74 106 78 100 83';
+const holeDark = hatch(oval([198, 50], 34, 14), { angle: -10, gap: 1.8, seed: 3, ragged: 5, tilt: 8 });
+const heelShade = hatch([[300, 40], [335, 60], [342, 85], [330, 105], [300, 112], [312, 80]], { angle: 70, gap: 4, seed: 5, ragged: 10, tilt: 8, skip: 0.25 });
+
+// The arm comes up out of the hole, bends over the top of the foot and comes down its side to grip it.
+// Its inner edge curves round the hole; that drawn edge is what hides the rest of the hole.
+const armInner = smooth([[234, 13], [233, 33], [225, 60], [213, 95], [205, 118]]);
+const armOuter = smooth([[240, 9], [257, 19], [270, 31], [266, 50], [272, 64]]);
+const fingers = smooth([[272, 64], [280, 72], [287, 82], [291, 93], [285, 101], [272, 110], [256, 118], [246, 121]]);
+const knuckles = smooth([[226, 70], [232, 64], [240, 66], [246, 61], [255, 64], [262, 63], [270, 70]]);
+const handPaper = `M234 13L240 9L257 19L270 31L266 50L272 64L287 82L291 93L285 101L256 118L246 121L205 118L213 95L225 60L233 33Z`;
+---
+
+<div class:list={['sk', 'sk-grip', cls]} style={`aspect-ratio:352/250;--sk-w:${weight}`} aria-hidden="true">
+  <svg class="sk-l" viewBox={vb}>
+    <path class="o thin" d={leg}></path>
+    <path class="p" d={footPaper}></path>
+    <path class="h" stroke-opacity=".35" d={heelShade}></path>
+    <path class="o" d={toes}></path>
+    <path class="o thin" d={toeLines}></path>
+    <path class="o" d={top}></path>
+    <path class="o" d={heel}></path>
+    <path class="o" d={sole}></path>
+    <ellipse class="p" cx="203" cy="50" rx="46" ry="22"></ellipse>
+    <path class="h" style="--h-w:.6" stroke-opacity=".9" d={holeDark}></path>
+    <ellipse class="o" cx="203" cy="50" rx="46" ry="22"></ellipse>
+    <ellipse class="o thin" cx="199" cy="50" rx="36" ry="15"></ellipse>
+  </svg>
+
+  <svg class="sk-l grip-hand" viewBox={vb} style="--d:.6s">
+    <path class="p" d={handPaper}></path>
+    <path class="o" d={armInner}></path>
+    <path class="o" d={armOuter}></path>
+    <path class="o" d={fingers}></path>
+    <path class="o thin" d={knuckles}></path>
+    <path class="o thin" d="M240 70L244 96M255 68L258 94M268 76L270 98M280 86L278 100"></path>
+    <path class="o" d="M205 118L246 121"></path>
+  </svg>
+</div>
+
+<style is:global>
+  .grip-hand {
+    transform-origin: 66% 8%;
+    animation: grip-squeeze 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes grip-squeeze {
+    from { rotate: -1.2deg; }
+    to { rotate: 1deg; }
+  }
+</style>

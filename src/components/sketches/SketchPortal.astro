@@ -1,0 +1,149 @@
+---
+/**
+ * Notebook page 8: a very tall figure with a ring opening in its body, its own head leaning out
+ * of the ring; beside it a small figure drinking through a straw from a little ring.
+ * The tall figure runs off the top of the notebook page; here its lines fade out instead.
+ * Traced on the original's coordinates (1 unit = 2 px of the reference lift).
+ */
+import { curls, hatch, oval, smooth, type Pt } from '../../lib/sketch';
+
+interface Props {
+  class?: string;
+  weight?: number;
+}
+const { class: cls, weight = 4.6 } = Astro.props;
+const vb = '0 0 601 1230';
+
+// the tall figure
+const body = [
+  smooth([[352, 20], [348, 50], [334, 76], [324, 100], [322, 200], [320, 350], [318, 500], [318, 600], [318, 690]]),
+  smooth([[452, 20], [460, 90], [470, 190], [480, 280], [490, 352]]),
+  smooth([[362, 150], [364, 250], [368, 362]]),
+].join('');
+const arm = smooth([[334, 360], [380, 402], [430, 452]]) + smooth([[330, 386], [370, 424], [424, 472]]);
+const hips = smooth([[318, 690], [322, 740], [350, 772], [400, 782], [460, 772], [490, 742], [496, 700], [490, 650]]);
+const legs = [
+  smooth([[324, 720], [326, 820], [330, 950], [335, 1100], [340, 1170]]),
+  smooth([[400, 800], [402, 950], [405, 1100], [410, 1166]]),
+  smooth([[432, 820], [430, 950], [426, 1100], [422, 1160]]),
+  smooth([[490, 748], [486, 900], [478, 1050], [470, 1168]]),
+  smooth([[340, 1170], [346, 1186], [398, 1182], [400, 1166]]),
+  smooth([[410, 1162], [414, 1176], [468, 1176], [472, 1160]]),
+].join('');
+const hipShade = hatch([[322, 700], [494, 690], [490, 742], [460, 772], [400, 784], [350, 772], [326, 742]], { angle: -12, gap: 3, seed: 3, ragged: 20, tilt: 6 });
+const legShade = hatch([[330, 800], [400, 805], [402, 950], [336, 950]], { angle: 85, gap: 6, seed: 4, ragged: 30, tilt: 4, skip: 0.3 });
+
+// the ring in its body, and its own head leaning out of it
+const ringOuter = { cx: 400, cy: 475, rx: 72, ry: 205, tilt: -6 };
+const ringInner = { cx: 396, cy: 520, rx: 42, ry: 150 };
+const ringShade = hatch(oval([ringInner.cx, ringInner.cy], ringInner.rx, ringInner.ry, { tilt: ringOuter.tilt }), { angle: 80, gap: 3.6, seed: 5, ragged: 12, tilt: 8, skip: 0.15 });
+const headHair: Pt[] = [[505, 425], [535, 440], [560, 470], [575, 510], [560, 560], [530, 580], [510, 560], [528, 520], [530, 480]];
+const hair = curls(headHair, 48, 8, [5, 10]);
+
+// the small figure, drinking from a little ring through a straw
+const smallHair: Pt[] = [[128, 252], [138, 222], [165, 202], [200, 200], [236, 214], [246, 236], [220, 232], [190, 240], [166, 260], [150, 282], [134, 272]];
+const smallCurls = curls(smallHair, 46, 9, [5, 10]);
+const smallBody = [
+  smooth([[222, 345], [225, 380], [230, 410], [232, 425]]),
+  smooth([[240, 330], [242, 370], [245, 405], [248, 425]]),
+  smooth([[186, 350], [205, 358], [222, 360]]),
+  smooth([[200, 390], [150, 392], [100, 388], [45, 385]]),
+  smooth([[200, 410], [150, 418], [90, 412], [45, 410]]),
+  smooth([[45, 385], [30, 370], [20, 355], [10, 360], [15, 380], [5, 395], [15, 410], [45, 412]]),
+  smooth([[162, 450], [166, 470], [175, 492]]),
+  smooth([[202, 446], [206, 470], [210, 492]]),
+].join('');
+const cupShade = hatch(oval([245, 434], 20, 9), { angle: -10, gap: 2, seed: 10, ragged: 4, tilt: 8 });
+const otherHand = smooth([[268, 510], [285, 505], [300, 520], [302, 560], [295, 590], [280, 598], [265, 580], [258, 545]], true);
+---
+
+<div class:list={['sk', 'sk-portal', cls]} style={`aspect-ratio:601/1230;--sk-w:${weight}`} aria-hidden="true">
+  <svg class="sk-l" viewBox={vb}>
+    <defs>
+      <!-- the figure continues off the top of the page; its lines fade out there -->
+      <linearGradient id="pt-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+        <stop offset=".13" stop-color="#fff" stop-opacity="1"></stop>
+      </linearGradient>
+      <mask id="pt-top" maskUnits="userSpaceOnUse" x="0" y="0" width="601" height="1230">
+        <rect width="601" height="1230" fill="url(#pt-fade)"></rect>
+      </mask>
+    </defs>
+    <g mask="url(#pt-top)">
+      <path class="o" d={body}></path>
+    </g>
+    <path class="o" d={arm}></path>
+    <path class="h" stroke-opacity=".45" d={hipShade}></path>
+    <path class="h" stroke-opacity=".25" d={legShade}></path>
+    <path class="o" d={hips}></path>
+    <path class="o" d={legs}></path>
+
+    <g transform={`rotate(${ringOuter.tilt} ${ringOuter.cx} ${ringOuter.cy})`}>
+      <ellipse class="p" cx={ringOuter.cx} cy={ringOuter.cy} rx={ringOuter.rx} ry={ringOuter.ry}></ellipse>
+    </g>
+    <path class="h" stroke-opacity=".35" d={ringShade}></path>
+    <g transform={`rotate(${ringOuter.tilt} ${ringOuter.cx} ${ringOuter.cy})`}>
+      <ellipse class="o" cx={ringOuter.cx} cy={ringOuter.cy} rx={ringOuter.rx} ry={ringOuter.ry}></ellipse>
+      <ellipse class="o thin" cx={ringInner.cx} cy={ringInner.cy} rx={ringInner.rx} ry={ringInner.ry}></ellipse>
+    </g>
+
+    <path class="p" d={otherHand}></path>
+    <path class="o thin" d={otherHand}></path>
+    <path class="o thin" stroke-opacity=".6" d="M272 530L292 528M270 552L294 552M272 574L290 578"></path>
+  </svg>
+
+  <!-- its head, leaning out of the ring -->
+  <svg class="sk-l portal-head" viewBox={vb} style="--d:.6s">
+    <path class="p" d="M430 455L520 410C560 430 580 500 560 560C530 590 470 585 440 560L418 500Z"></path>
+    <path class="h" style="--h-w:.55" stroke-opacity=".75" d={hair}></path>
+    <path class="o" d="M430 452C440 420 470 405 505 410C540 418 556 460 552 505C548 545 520 572 485 574C460 575 440 560 432 540"></path>
+    <g class="eye">
+      <ellipse class="p" cx="452" cy="440" rx="12" ry="17"></ellipse>
+      <ellipse class="o thin" cx="452" cy="440" rx="12" ry="17"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="455" cy="446" rx="5" ry="7"></ellipse></g>
+    </g>
+    <g class="eye">
+      <ellipse class="p" cx="494" cy="430" rx="14" ry="17"></ellipse>
+      <ellipse class="o thin" cx="494" cy="430" rx="14" ry="17"></ellipse>
+      <g class="pupil"><ellipse class="k" cx="492" cy="437" rx="5" ry="7"></ellipse></g>
+    </g>
+    <path class="o thin" d="M470 466C465 474 470 480 478 478"></path>
+    <path class="o" d="M438 498C455 514 478 522 502 518C496 538 470 542 450 528C444 520 440 510 438 498Z"></path>
+  </svg>
+
+  <!-- the small figure, sipping -->
+  <svg class="sk-l portal-sip" viewBox={vb} style="--d:.9s">
+    <ellipse class="p" cx="205" cy="280" rx="32" ry="35"></ellipse>
+    <path class="h" style="--h-w:.55" stroke-opacity=".75" d={smallCurls}></path>
+    <path class="o" d="M176 262C172 290 182 318 205 322C226 324 240 308 242 288"></path>
+    <ellipse class="o thin" cx="200" cy="272" rx="8" ry="12"></ellipse>
+    <ellipse class="k" cx="202" cy="276" rx="3.5" ry="5"></ellipse>
+    <ellipse class="o thin" cx="230" cy="270" rx="10" ry="12"></ellipse>
+    <ellipse class="k" cx="231" cy="275" rx="4" ry="5"></ellipse>
+    <path class="o thin" d="M178 290C172 296 176 304 184 302"></path>
+    <path class="o" d="M232 310C240 306 252 310 250 320C246 328 234 326 232 318Z"></path>
+    <path class="o" d={smallBody}></path>
+    <ellipse class="p" cx="245" cy="434" rx="28" ry="14"></ellipse>
+    <path class="h" style="--h-w:.6" stroke-opacity=".85" d={cupShade}></path>
+    <ellipse class="o" cx="245" cy="434" rx="28" ry="14"></ellipse>
+  </svg>
+</div>
+
+<style is:global>
+  .portal-head {
+    transform-origin: 72% 40%;
+    animation: portal-lean 5.8s ease-in-out infinite alternate;
+  }
+  .portal-sip {
+    transform-origin: 40% 35%;
+    animation: portal-sip 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes portal-lean {
+    from { rotate: -1.5deg; }
+    to { rotate: 2deg; }
+  }
+  @keyframes portal-sip {
+    from { translate: 0 0; }
+    to { translate: 0 0.25%; }
+  }
+</style>

@@ -1,0 +1,94 @@
+{
+  "id": "dweeno",
+  "title": {
+    "en": "dweeno",
+    "he": "dweeno"
+  },
+  "tagline": {
+    "en": "Turns the material a founder already has into a complete, checked grant application to the Israel Innovation Authority.",
+    "he": "הופך את החומר שכבר יש ליזמים לבקשת מענק מלאה ובדוקה לרשות החדשנות."
+  },
+  "year": "2026",
+  "date": "2026-11-05",
+  "card": "img/products/dweeno/card.webp",
+  "facts": {
+    "for": {
+      "en": "Founders of early-stage ventures who apply on their own",
+      "he": "יזמים בתחילת הדרך שמגישים לבד"
+    },
+    "role": {
+      "en": "Founder: product, design and build",
+      "he": "מייסד: מוצר, עיצוב ופיתוח"
+    },
+    "status": {
+      "en": "Launched in November 2026, for four grant tracks",
+      "he": "הושק בנובמבר 2026, לארבעה מסלולי מענק"
+    }
+  },
+  "problem": {
+    "en": "An application is hundreds of fields across a locked Word form, a locked Excel budget and an online portal. Filling it in is painstaking, and the numbers must agree across every document. Founders already have some of the content, but it is scattered and in the wrong shape.",
+    "he": "בקשה היא מאות שדות בטופס Word נעול, בתקציב Excel נעול ובפורטל מקוון. המילוי דורש עבודה קפדנית, והמספרים חייבים להתאים בין כל המסמכים. ליזמים כבר יש חלק מהתוכן, אבל הוא מפוזר ובמבנה הלא נכון."
+  },
+  "decisions": [
+    {
+      "title": {
+        "en": "Ask only for what is missing",
+        "he": "לשאול רק על מה שחסר"
+      },
+      "text": {
+        "en": "It reads the founder's files first, fills what it can, and asks about 20 questions to close the gaps, next to the real form.",
+        "he": "המערכת קוראת קודם את הקבצים של היזם, ממלאת מה שאפשר ושואלת כ-20 שאלות כדי להשלים את החסר, ליד הטופס האמיתי."
+      },
+      "image": "img/products/dweeno/questions-blurred.webp",
+      "caption": {
+        "en": "Questions on one side, the Authority's own form on the other. The company is invented.",
+        "he": "שאלות בצד אחד, הטופס של הרשות בצד השני. החברה בדויה."
+      }
+    },
+    {
+      "title": {
+        "en": "Fill in what is missing",
+        "he": "להשלים את מה שחסר"
+      },
+      "text": {
+        "en": "When the founder's own material isn't enough, the platform does its own research to fill the gap, instead of leaving a blank field.",
+        "he": "כשהחומר של היזם לא מספיק, המערכת עושה מחקר משלה כדי להשלים את החסר, במקום להשאיר שדה ריק."
+      },
+      "image": "img/products/dweeno/review.webp",
+      "caption": {
+        "en": "The dots show what is left in each section.",
+        "he": "הנקודות מראות מה נשאר בכל סעיף."
+      }
+    },
+    {
+      "title": {
+        "en": "Leave arithmetic to rules, not to AI",
+        "he": "חשבון עושים כללים, לא AI"
+      },
+      "text": {
+        "en": "AI reads and drafts; fixed rules do the sums.",
+        "he": "ה-AI קורא ומנסח; חוקים קבועים מחשבים."
+      },
+      "image": "img/products/dweeno/budget-blurred.webp",
+      "caption": {
+        "en": "The Authority's own budget file, filled in.",
+        "he": "קובץ התקציב של הרשות, ממולא."
+      }
+    },
+    {
+      "title": {
+        "en": "Go the last mile, but not past the signature",
+        "he": "ללכת עד הסוף, אבל לא במקום החתימה"
+      },
+      "text": {
+        "en": "A browser extension fills the online portal from the same answers and lists what it could not fill. The founder reads the declarations and submits.",
+        "he": "תוסף לדפדפן ממלא את הפורטל המקוון מאותן תשובות ומפרט מה לא הצליח למלא. היזם קורא את ההצהרות ומגיש בעצמו."
+      },
+      "image": "img/products/dweeno/portal.webp",
+      "caption": {
+        "en": "The extension at work on the Authority's portal.",
+        "he": "התוסף בפעולה בפורטל של הרשות."
+      }
+    }
+  ]
+}
