@@ -62,7 +62,7 @@ const person = {
     </article>
 
     {Object.values(p).map((proj) => (
-      <a class="cv-pic" data-link={proj.id} data-caption={proj.title} href={proj.href} {...tabAttrs(proj.href)} title={proj.title}>
+      <a class="cv-pic" data-link={proj.id} data-caption={proj.title} href={proj.picHref ?? proj.href} {...tabAttrs(proj.picHref ?? proj.href)} title={proj.title}>
         <span class="cv-frame"><img src={proj.img} alt="" loading="lazy" /></span>
         <span class="note">{proj.title}</span>
       </a>
