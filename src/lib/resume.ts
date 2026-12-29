@@ -12,7 +12,10 @@ export interface ResumeProject {
   id: string;
   title: string;
   img: string;
+  /** Where the phrase leads. */
   href: string;
+  /** Where the margin picture leads, when not the same place (e.g. the picture itself). */
+  picHref?: string;
 }
 
 // Works shown in the margins; each hangs its banner (a small thumbnail made for this).
@@ -30,9 +33,12 @@ const DORA = { en: 'Seminar paper: DORA in a mouse labyrinth', he: 'עבודה �
 // pictures are shown; no CT scans and no measurements. The picture opens the full set in the viewer.
 const WORKSPACE = { en: '3D models of clots and the planned entry path', he: 'מודלים תלת-ממדיים של קרישים ומסלול הכניסה המתוכנן' };
 
-// The Beyond Intelligence forum has no page of its own: its picture opens the full photo.
+// The Beyond Intelligence forum: the phrase opens the President's Office announcement of the forum
+// (Mosaic is a founding partner); the picture opens the full photo of Niv with the President.
 const FORUM = { en: 'With President Herzog at the forum', he: 'עם הנשיא הרצוג בפורום' };
 const FORUM_IMG = '/img/beyond-intelligence/with-president-herzog';
+const FORUM_ANNOUNCEMENT =
+  'https://www.president.gov.il/en/the-office-of-the-president-and-the-national-ai-directorate-in-the-prime-ministers-office-launch-the-beyond-intelligence-forum-on-the-future-of-humanity-and-society-in-the-a/';
 
 /** Every linked project, by id. */
 export async function getResumeProjects(lang: Lang): Promise<Record<string, ResumeProject>> {
@@ -48,7 +54,7 @@ export async function getResumeProjects(lang: Lang): Promise<Record<string, Resu
     }),
     { id: 'tamar-workspace', title: WORKSPACE[lang], img: '/img/tamar-workspace/clot-model-square.webp', href: '/img/tamar-workspace/clot-models.webp' },
     { id: 'dora', title: DORA[lang], img: '/img/dora/maze.png', href: '/papers/dora-exploration-seminar-2024.pdf' },
-    { id: 'beyond-intelligence', title: FORUM[lang], img: `${FORUM_IMG}-square.jpg`, href: `${FORUM_IMG}.jpg` },
+    { id: 'beyond-intelligence', title: FORUM[lang], img: `${FORUM_IMG}-square.jpg`, href: FORUM_ANNOUNCEMENT, picHref: `${FORUM_IMG}.jpg` },
     { id: 'mabua-haifa', title: MABUA[lang], img: '/img/mabua-haifa/mabua-haifa-logo-500x500.jpg', href: 'https://linktr.ee/mabua.haifa' },
   ];
   return Object.fromEntries(list.map((p) => [p.id, p]));
