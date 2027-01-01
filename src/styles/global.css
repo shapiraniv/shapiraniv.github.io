@@ -61,6 +61,9 @@
   /* The tallest a picture or video may be: the window's height, less a margin, so it is seen whole
      without scrolling. */
   --fit-height: calc(100svh - 3rem);
+  /* And never taller than this, however tall the window: pictures sit in the page, not over it. */
+  --picture-max: 34rem;
+  --picture-height: min(var(--picture-max), var(--fit-height));
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --wrap: 70rem;
 }
@@ -455,11 +458,11 @@ a:hover .arrow {
   background: #f5f5f3;
 }
 
-/* Pictures keep their shape and stop at the window's height. */
+/* Pictures keep their shape and stop at the cap, or the window's height if that is less. */
 .media > img {
   width: auto;
   max-width: 100%;
-  max-height: var(--fit-height);
+  max-height: var(--picture-height);
 }
 
 /* Videos keep their shape too, so a height limit becomes a width limit. */
