@@ -35,7 +35,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...posts.map((p) => `- [${p.title}](${p.link}) (${p.year})`),
     '',
     '## Community',
-    "Niv co-leads Mabua Haifa (https://linktr.ee/mabua.haifa), a liberal Jewish study community, for which he created the learning series 'Almost' (near misses and longing, through poetry, mathematics, music and psychoanalysis) and 'Translation' (why the same poem is translated again and again, from Hofstadter's translators to AI models).",
+    "Niv co-leads Mabua Haifa (https://linktr.ee/mabua.haifa), a liberal Jewish study community, for which he created the learning series 'Almost' (near misses and longing, through poetry, mathematics, music and psychoanalysis) and 'Twice Translation, Once Scripture' (why the same poem is translated again and again, from Hofstadter's translators to AI models).",
     ...community.map((w) => `- [${w.title.en}](${url(`/${w.id}/`)}) (${w.year}): ${w.description.en}`),
     '',
     '## Earlier work and side projects: animation and design',
