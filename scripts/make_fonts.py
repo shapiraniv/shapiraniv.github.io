@@ -165,10 +165,13 @@ def outlines(mask: np.ndarray) -> list[tuple[np.ndarray, bool]]:
     return shapes
 
 
-def draw_glyph(letter: Letter, scale: float, lsb: int, rsb: int):
-    """TrueType glyph + advance width. Outlines are smooth quadratic curves through the traced points."""
+def draw_glyph(letter: Letter, scale: float, lsb: int, rsb: int, marks=()):
+    """TrueType glyph + advance width. Outlines are smooth quadratic curves through the traced points.
+    `marks`: extra pen marks (ellipses, font units) drawn with the letter, such as an accent."""
     scale *= letter.size
     pen = TTGlyphPen(None)
+    for part in marks:
+        pen_mark(pen, *part)
     h, w = letter.mask.shape
     for shape, is_hole in outlines(letter.mask):
         pts = [((x / UP) * scale + lsb, (letter.baseline - (letter.top + y / UP)) * scale) for x, y in shape]
@@ -182,17 +185,22 @@ def draw_glyph(letter: Letter, scale: float, lsb: int, rsb: int):
     return pen.glyph(), round(w * scale + lsb + rsb)
 
 
+def pen_mark(pen, cx: float, cy: float, rx: float, ry: float, ang: float) -> None:
+    """One mark of the pen: an ellipse (centre, half-length, half-width, angle°) in font units."""
+    a = np.radians(ang)
+    pts = []
+    for t in np.linspace(0, 2 * np.pi, 12, endpoint=False)[::-1]:  # clockwise
+        x, y = rx * np.cos(t), ry * np.sin(t)
+        pts.append((round(cx + x * np.cos(a) - y * np.sin(a)), round(cy + x * np.sin(a) + y * np.cos(a))))
+    pen.qCurveTo(*pts, None)
+    pen.closePath()
+
+
 def blob_glyph(parts: list[tuple[float, float, float, float, float]], advance: int):
     """Punctuation from the pen's own size: each part is an ellipse (cx, cy, rx, ry, angle°) in font units."""
     pen = TTGlyphPen(None)
-    for cx, cy, rx, ry, ang in parts:
-        a = np.radians(ang)
-        pts = []
-        for t in np.linspace(0, 2 * np.pi, 12, endpoint=False)[::-1]:  # clockwise
-            x, y = rx * np.cos(t), ry * np.sin(t)
-            pts.append((round(cx + x * np.cos(a) - y * np.sin(a)), round(cy + x * np.sin(a) + y * np.cos(a))))
-        pen.qCurveTo(*pts, None)
-        pen.closePath()
+    for part in parts:
+        pen_mark(pen, *part)
     return pen.glyph(), advance
 
 
@@ -212,6 +220,43 @@ def punctuation(pen_w: float) -> dict[str, tuple]:
         "·": blob_glyph([(r * 2.2, 280, r, r, 0)], round(r * 4.4)),
         "/": blob_glyph([(170, 300, 300, r * 0.55, 66)], 340),
     }
+
+
+# Accented letters are his own letter with the accent drawn above it at his pen width, so a name like
+# Clément stays in his hand instead of falling back to another font for one letter. (Not î ï: his i
+# has its own dot, so they would need the stem alone.)
+ACCENTED = {
+    "é": ("e", "acute"), "è": ("e", "grave"), "ê": ("e", "circumflex"), "ë": ("e", "diaeresis"),
+    "à": ("a", "grave"), "â": ("a", "circumflex"), "ä": ("a", "diaeresis"),
+    "ô": ("o", "circumflex"), "ö": ("o", "diaeresis"),
+    "ù": ("u", "grave"), "û": ("u", "circumflex"), "ü": ("u", "diaeresis"),
+}
+
+
+def accent_marks(kind: str, cx: float, top: float, pen_w: float) -> list[tuple]:
+    """The accent's pen marks, centred at cx, a short gap above the letter's top, as thick as his pen."""
+    r = pen_w * 0.62  # half the pen's width: the same size as the punctuation's dots
+    base = top + pen_w * 0.9
+    stroke = pen_w * 1.55  # half-length of an accent stroke
+    if kind == "acute":
+        return [(cx + stroke * 0.3, base + stroke * 0.8, stroke, r, 58)]
+    if kind == "grave":
+        return [(cx - stroke * 0.3, base + stroke * 0.8, stroke, r, -58)]
+    if kind == "circumflex":
+        return [(cx - stroke * 0.55, base + stroke * 0.6, stroke * 0.8, r, 48),
+                (cx + stroke * 0.55, base + stroke * 0.6, stroke * 0.8, r, -48)]
+    return [(cx - r * 2.1, base + r, r, r, 0), (cx + r * 2.1, base + r, r, r, 0)]  # diaeresis
+
+
+def accented_glyphs(letters: dict[str, "Letter"], scale: float, side: int, pen_w: float) -> dict[str, tuple]:
+    out = {}
+    for char, (base, kind) in ACCENTED.items():
+        letter = letters[base]
+        s = scale * letter.size
+        width = letter.mask.shape[1] * s
+        top = (letter.baseline - letter.top) * s
+        out[char] = draw_glyph(letter, scale, side, side, accent_marks(kind, side + width / 2, top, pen_w))
+    return out
 
 
 def build(family: str, style: str, out_name: str, glyphs: dict[str, tuple], space: int) -> None:
@@ -372,6 +417,9 @@ def make_font(rows: list[list[Letter]], height_rows: list[int], target: int, fam
     for letter, own_scale in extra or []:
         glyphs[letter.char] = draw_glyph(letter, own_scale(scale) if callable(own_scale) else own_scale, side, side)
     glyphs.update(punctuation(pen_w))
+    letters = {l.char: l for l in all_letters}
+    if "e" in letters:
+        glyphs.update(accented_glyphs(letters, scale, side, pen_w))
     build(family, style, out_name, glyphs, space=round(target * 0.42))
     return scale
 

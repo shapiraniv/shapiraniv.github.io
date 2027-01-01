@@ -70,7 +70,7 @@ if (poem && poem.original.lines.length !== poem.translation.lines.length) {
         <div class="poem-lines">
           {[poem.original, poem.translation].map((side) => (
             <p class="poem-head" lang={side.lang} dir={side.lang === 'he' ? 'rtl' : 'ltr'}>
-              <strong>{side.title}</strong><br /><span class="poem-by">{side.by}</span>
+              <strong>{side.title}</strong><br /><span class="note">{side.by}</span>
             </p>
           ))}
           {poem.original.lines.map((line, i) => (
@@ -121,12 +121,6 @@ if (poem && poem.original.lines.length !== poem.translation.lines.length) {
   .poem-head {
     margin: 0 0 0.8rem;
     line-height: 1.3;
-  }
-
-  /* In the serif, not the handwriting: the hand has no accented letters, and its capital C reads as a
-     small one, so 'Clément' came out looking like 'clément'. */
-  .poem-by {
-    color: var(--ink-2);
   }
 
   .poem-lines [dir='rtl'] {
