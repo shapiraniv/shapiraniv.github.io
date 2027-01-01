@@ -45,6 +45,10 @@
   ],
   "media": [
     {
+      "src": "img/mabua-translation/translation-flyer.webp",
+      "type": "image"
+    },
+    {
       "src": "img/mabua-translation/niv-marot-translation.webp",
       "type": "image"
     }
