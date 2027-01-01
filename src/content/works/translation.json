@@ -1,0 +1,52 @@
+{
+  "id": "translation",
+  "title": {
+    "en": "Form and Content in Translation",
+    "he": "צורה ותוכן בתרגום"
+  },
+  "year": "2025",
+  "kind": "community",
+  "tags": {
+    "en": [
+      "Mabua Haifa",
+      "Learning series"
+    ],
+    "he": [
+      "מבוע חיפה",
+      "סדרת לימוד"
+    ]
+  },
+  "description": {
+    "en": "A learning series I created and taught for Mabua Haifa, in two meetings, subtitled 'or why translate the same poem 88 times'. Much of the credit goes to Douglas Hofstadter and his book Le Ton beau de Marot: we compared human and AI translations of the same poems and weighed what each one keeps and gives up.",
+    "he": "סדרת לימוד שיצרתי והעברתי במבוע חיפה, בשני מפגשים, 'או למה לתרגם את אותו השיר 88 פעמים'. רוב הקרדיט לדאגלס הופשטטר ולספרו Le Ton beau de Marot: השווינו תרגומים של בני אדם ושל מודלי AI לאותם שירים, ושקלנו מה כל אחד מהם שומר ומה הוא מוותר."
+  },
+  "banner": "img/mabua-translation/translation-thumb.webp",
+  "sessions": [
+    {
+      "title": {
+        "en": "I · Form or content?",
+        "he": "מפגש I · צורה או תוכן?"
+      },
+      "text": {
+        "en": "Clément Marot's 16th-century 'A une Damoyselle malade' and the 'cage' of rules Hofstadter finds in it (28 lines of three syllables, rhyming couplets, the poet's own name inside the poem); translations by Hofstadter, David Moser, Robert French and others, a Hebrew one by Aminadav Dykman, my own Hebrew translations, and translations by AI models (ChatGPT, Gemini and Claude, October 2025); then the Tao Te Ching, chapter 13, in Hebrew and English.",
+        "he": "'לעלמה חולה' של קלמאן מארו, מהמאה ה־16, וה'כלוב' של חוקים שהופשטטר מוצא בו (28 שורות בנות שלוש הברות, חריזה זוגית, שם המשורר בתוך השיר); תרגומים של הופשטטר, דייוויד מוזר, רוברט פרנץ' ואחרים, תרגום לעברית של עמינדב דיקמן, התרגומים שלי לעברית, ותרגומים של מודלי AI (ChatGPT,‏ Gemini ו־Claude, אוקטובר 2025); ואז הדאו דה ג'ינג, שיר י\"ג, בעברית ובאנגלית."
+      }
+    },
+    {
+      "title": {
+        "en": "II · Written in pencil in the sealed railway car",
+        "he": "מפגש II · כתוב בעפרון בקרון החתום"
+      },
+      "text": {
+        "en": "Dan Pagis's six-line poem and three translations of it (Stephen Mitchell, T. Carmi, Michel Garl), read with Dori Manor's essay on what each translator kept; then a poem written in English in Hebrew letters, and my translation of it into Hebrew in English letters.",
+        "he": "שש השורות של דן פגיס ושלושה תרגומים שלהן (סטיבן מיטשל, ט' כרמי, מישל גארל), לצד המסה של דורי מנור על מה שכל מתרגם שמר; ואז שיר שנכתב באנגלית באותיות עבריות, והתרגום שלי שלו לעברית באותיות לטיניות."
+      }
+    }
+  ],
+  "media": [
+    {
+      "src": "img/mabua-translation/niv-marot-translation.webp",
+      "type": "image"
+    }
+  ]
+}

@@ -21,14 +21,11 @@ export interface ResumeProject {
 // Works shown in the margins; each hangs its banner (a small thumbnail made for this).
 const WORK_IDS = [
   'tamar-explainer-2', 'tamar-explainer', 'tamar-business-overview', 'declining-clot', 'niv-in-a-hood-logos',
-  'nini-gia', 'nini-games', 'the-lolluitar', 'waterclimbs', 'reincarnation', 'tabula-rasa', 'no-more-walking-to-school', 'al-af-shmo', 'north-pole',
+  'nini-gia', 'nini-games', 'the-lolluitar', 'waterclimbs', 'reincarnation', 'tabula-rasa', 'no-more-walking-to-school', 'al-af-shmo', 'almost', 'translation', 'north-pole',
 ];
 
 const MABUA = { en: 'Mabua Haifa', he: 'מבוע חיפה' };
 
-// 'Almost', a learning series Niv created for Mabua Haifa: no page of its own; the picture and the
-// phrase open its flyer. (The source sheets reprint whole poems and book passages, so they stay off the site.)
-const ALMOST = { en: "'Almost', a learning series for Mabua Haifa", he: "'כמעט', סדרת לימוד למבוע חיפה" };
 
 // His seminar paper on DORA, kept on the site: the picture is the paper's own map of the maze.
 const DORA = { en: 'Seminar paper: DORA in a mouse labyrinth', he: 'עבודה סמינריונית: DORA במבוך עכברים' };
@@ -59,7 +56,6 @@ export async function getResumeProjects(lang: Lang): Promise<Record<string, Resu
     { id: 'tamar-workspace', title: WORKSPACE[lang], img: '/img/tamar-workspace/clot-model-square.webp', href: '/img/tamar-workspace/clot-models.webp' },
     { id: 'dora', title: DORA[lang], img: '/img/dora/maze.png', href: '/papers/dora-exploration-seminar-2024.pdf' },
     { id: 'beyond-intelligence', title: FORUM[lang], img: `${FORUM_IMG}-square.jpg`, href: FORUM_ANNOUNCEMENT, picHref: `${FORUM_IMG}.jpg` },
-    { id: 'almost', title: ALMOST[lang], img: '/img/mabua-almost/almost-thumb.webp', href: '/img/mabua-almost/almost-flyer.webp' },
     { id: 'mabua-haifa', title: MABUA[lang], img: '/img/mabua-haifa/mabua-haifa-logo-500x500.jpg', href: 'https://linktr.ee/mabua.haifa' },
   ];
   return Object.fromEntries(list.map((p) => [p.id, p]));

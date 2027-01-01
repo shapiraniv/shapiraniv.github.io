@@ -45,6 +45,32 @@ if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${lin
         )}
       </p>
     </div>
+    {workData.sessions && (
+      <ol class="sessions" data-reveal>
+        {workData.sessions.map((session) => (
+          <li>
+            <h2 class="section-title">{session.title[lang]}</h2>
+            <p>{session.text[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    )}
     <MediaGallery media={workData.media} />
   </article>
 </BaseLayout>
+
+<style>
+  /* A learning series' meetings: each a handwritten heading and what it covered. */
+  .sessions {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 40rem;
+    margin: 0 0 2.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sessions p {
+    margin: 0;
+  }
+</style>

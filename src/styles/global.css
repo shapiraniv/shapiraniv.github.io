@@ -58,6 +58,9 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* The uneven corners of a picture frame drawn by hand (pictures, the viewer, diagrams' screens). */
   --radius-frame: 7px 3px 8px 2px / 3px 8px 2px 7px;
+  /* The tallest a picture or video may be: the window's height, less a margin, so it is seen whole
+     without scrolling. */
+  --fit-height: calc(100svh - 3rem);
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --wrap: 70rem;
 }
@@ -452,8 +455,20 @@ a:hover .arrow {
   background: #f5f5f3;
 }
 
+/* Pictures keep their shape and stop at the window's height. */
+.media > img {
+  width: auto;
+  max-width: 100%;
+  max-height: var(--fit-height);
+}
+
+/* Videos keep their shape too, so a height limit becomes a width limit. */
+.media > iframe {
+  max-width: calc(var(--fit-height) * 16 / 9);
+}
+
 .media .is-portrait {
-  max-width: 25rem;
+  max-width: min(25rem, calc(var(--fit-height) * 9 / 16));
 }
 
 /* --------------------------------------------------------------------------
@@ -481,6 +496,8 @@ a:hover .arrow {
 
 .pub-cover img {
   width: 100%;
+  max-height: var(--fit-height);
+  object-fit: contain;
 }
 
 @media (max-width: 36rem) {

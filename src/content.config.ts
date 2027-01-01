@@ -21,6 +21,8 @@ const worksCollection = defineCollection({
       he: z.string(),
     }),
     banner: z.string(),
+    /** A learning series' meetings, in order: a title and what the meeting covered (with its sources). */
+    sessions: z.array(z.object({ title: z.object({ en: z.string(), he: z.string() }), text: z.object({ en: z.string(), he: z.string() }) })).optional(),
     link: z.string().optional(),
     /** The words in the description that carry the link; without it the address is shown after the text. */
     linkText: z.object({ en: z.string(), he: z.string() }).optional(),
