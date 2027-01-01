@@ -18,15 +18,18 @@ const tags = workData.tags?.[lang] ?? [];
 // The link sits on its own words in the description when they're given, else after it as the address.
 const description = workData.description[lang];
 const linkWords = workData.linkText?.[lang];
-const at = linkWords ? description.indexOf(linkWords) : -1;
-if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${linkWords}" is not in its description`);
+if (linkWords && !description.includes(linkWords)) throw new Error(`work "${workData.id}": linkText "${linkWords}" is not in its description`);
+// A blank line in the description starts a new paragraph on the page; search results and the meta
+// description get it as one line.
+const paragraphs = description.split('\n\n');
+const oneLine = paragraphs.join(' ');
 const poem = workData.poem;
 if (poem && poem.original.lines.length !== poem.translation.lines.length) {
   throw new Error(`work "${workData.id}": the poem and its translation have different numbers of lines`);
 }
 ---
 
-<BaseLayout title={`${workData.title[lang]} | ${t('site.name')}`} lang={lang} doodle={doodle} description={workData.description[lang]}>
+<BaseLayout title={`${workData.title[lang]} | ${t('site.name')}`} lang={lang} doodle={doodle} description={oneLine}>
   <article class="work-detail">
     <BackLink href="/" label={t('back.home')} />
     <div class:list={[{ 'head-aside': workData.flyer }]} data-reveal>
@@ -37,22 +40,29 @@ if (poem && poem.original.lines.length !== poem.translation.lines.length) {
       )}
       <h1>{workData.title[lang]}</h1>
       <p class="note">{[workData.year, ...tags].join(' · ')}</p>
-      <p class="lead">
-        {workData.link && at >= 0 ? (
-          <>
-            {description.slice(0, at)}
-            <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{linkWords}</a>
-            {description.slice(at + linkWords!.length)}
-          </>
-        ) : (
-          <>
-            {description}
-            {workData.link && (
-              <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{workData.link}</a>
-            )}
-          </>
-        )}
-      </p>
+      <div class="lead">
+        {paragraphs.map((text, i) => {
+          const at = linkWords ? text.indexOf(linkWords) : -1;
+          return (
+            <p>
+              {workData.link && at >= 0 ? (
+                <>
+                  {text.slice(0, at)}
+                  <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{linkWords}</a>
+                  {text.slice(at + linkWords!.length)}
+                </>
+              ) : (
+                <>
+                  {text}
+                  {workData.link && !linkWords && i === paragraphs.length - 1 && (
+                    <a class="faint-link" href={workData.link} {...tabAttrs(workData.link)}>{workData.link}</a>
+                  )}
+                </>
+              )}
+            </p>
+          );
+        })}
+      </div>
     </div>
     {workData.sessions && (
       <ol class="sessions" data-reveal>
