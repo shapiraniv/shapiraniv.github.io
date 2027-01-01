@@ -10,6 +10,8 @@ const worksCollection = defineCollection({
       he: z.string(),
     }),
     year: z.string(),
+    /** What kind of work: animation and design (the default), or community work such as Mabua Haifa's events. */
+    kind: z.enum(['graphics', 'community']).default('graphics'),
     tags: z.object({
       en: z.array(z.string()),
       he: z.array(z.string()),

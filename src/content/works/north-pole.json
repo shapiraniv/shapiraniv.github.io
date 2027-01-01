@@ -1,0 +1,42 @@
+{
+  "id": "north-pole",
+  "title": {
+    "en": "The North Pole",
+    "he": "הקוטב הצפוני"
+  },
+  "year": "2025",
+  "kind": "community",
+  "tags": {
+    "en": [
+      "Mabua Haifa",
+      "Tisha B'Av"
+    ],
+    "he": [
+      "מבוע חיפה",
+      "ט' באב"
+    ]
+  },
+  "description": {
+    "en": "Mabua Haifa's largest event: an evening of study for Tisha B'Av 2025, looking at Haifa as a city of many identities, and at the polarisation between them (the Hebrew name plays on kotev, a pole, and kituv, polarisation). Prof. Noam Gidron spoke on the cost of polarisation to Israeli democracy. Then representatives of five of the city's communities, LGBTQ, liberal Jewish, religious Zionist, Ahmadiyya and Russian-speaking, led small salon talks on how polarisation is lived in their own community.",
+    "he": "האירוע הגדול ביותר של מבוע חיפה: ערב עיון לט' באב תשפ\"ה, מבט על חיפה כעיר מרובת זהויות ועל הקיטוב ביניהן. פרופ' נעם גדרון דיבר על המחיר של הקיטוב לדמוקרטיה הישראלית, ואחריו נציגים ונציגות של חמש קהילות בעיר, הקהילה הגאה, היהדות הליברלית, הדתיים הלאומיים, הקהילה האחמדית ודוברי הרוסית, הובילו שיחות סלון על הקיטוב כפי שהוא נחווה בקהילה שלהם."
+  },
+  "banner": "img/north-pole/north-pole-thumb.webp",
+  "media": [
+    {
+      "src": "img/north-pole/north-pole-flyer.webp",
+      "type": "image"
+    },
+    {
+      "src": "img/north-pole/north-pole-program.webp",
+      "type": "image"
+    },
+    {
+      "src": "img/north-pole/north-pole-map.webp",
+      "type": "image"
+    },
+    {
+      "src": "img/north-pole/north-pole-talk.webp",
+      "type": "image"
+    }
+  ]
+}
