@@ -40,7 +40,7 @@ if (poem && poem.original.lines.length !== poem.translation.lines.length) {
       )}
       <h1>{workData.title[lang]}</h1>
       <p class="note">{[workData.year, ...tags].join(' · ')}</p>
-      <div class="lead">
+      <div class="lead head-aside-below">
         {paragraphs.map((text, i) => {
           const at = linkWords ? text.indexOf(linkWords) : -1;
           return (

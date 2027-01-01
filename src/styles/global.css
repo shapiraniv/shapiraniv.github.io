@@ -497,13 +497,15 @@ a:hover .arrow {
   width: clamp(7rem, 20vw, 14rem);
 }
 
-/* On a phone the picture stays beside the title alone; the text below it runs the full width. */
+/* On a phone the picture stays beside the title (and the line under it) alone; the text marked
+   .head-aside-below (a series' description) runs the full width beneath. A product's tagline stays
+   beside its small logo (Niv preferred it so). */
 @media (max-width: 40rem) {
   .head-aside-pic {
     grid-row: 1 / span 2;
   }
 
-  .head-aside > .lead {
+  .head-aside > .head-aside-below {
     grid-column: 1 / -1;
   }
 }
