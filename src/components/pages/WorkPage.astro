@@ -20,12 +20,21 @@ const description = workData.description[lang];
 const linkWords = workData.linkText?.[lang];
 const at = linkWords ? description.indexOf(linkWords) : -1;
 if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${linkWords}" is not in its description`);
+const poem = workData.poem;
+if (poem && poem.original.lines.length !== poem.translation.lines.length) {
+  throw new Error(`work "${workData.id}": the poem and its translation have different numbers of lines`);
+}
 ---
 
 <BaseLayout title={`${workData.title[lang]} | ${t('site.name')}`} lang={lang} doodle={doodle} description={workData.description[lang]}>
   <article class="work-detail">
     <BackLink href="/" label={t('back.home')} />
-    <div data-reveal>
+    <div class:list={[{ 'head-aside': workData.flyer }]} data-reveal>
+      {workData.flyer && (
+        <a class="head-aside-pic head-aside-pic--flyer" href={`/${workData.flyer}`} data-caption={workData.title[lang]}>
+          <img src={`/${workData.flyer}`} alt={workData.title[lang]} />
+        </a>
+      )}
       <h1>{workData.title[lang]}</h1>
       <p class="note">{[workData.year, ...tags].join(' · ')}</p>
       <p class="lead">
@@ -55,7 +64,25 @@ if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${lin
         ))}
       </ol>
     )}
-    <MediaGallery media={workData.media} />
+    {poem && (
+      <figure class="poem" data-reveal>
+        <figcaption class="section-title">{poem.caption[lang]}</figcaption>
+        <div class="poem-lines">
+          {[poem.original, poem.translation].map((side) => (
+            <p class="poem-head" lang={side.lang} dir={side.lang === 'he' ? 'rtl' : 'ltr'}>
+              <strong>{side.title}</strong><br /><span class="note">{side.by}</span>
+            </p>
+          ))}
+          {poem.original.lines.map((line, i) => (
+            <>
+              <span lang={poem.original.lang} dir="ltr">{line}</span>
+              <span lang={poem.translation.lang} dir="rtl">{poem.translation.lines[i]}</span>
+            </>
+          ))}
+        </div>
+      </figure>
+    )}
+    {workData.media.length > 0 && <MediaGallery media={workData.media} />}
   </article>
 </BaseLayout>
 
@@ -72,5 +99,31 @@ if (linkWords && at < 0) throw new Error(`work "${workData.id}": linkText "${lin
 
   .sessions p {
     margin: 0;
+  }
+
+  /* A poem and its translation side by side, each line level with the line it translates. */
+  .poem {
+    max-width: 34rem;
+    margin: 0 0 2.4rem;
+  }
+
+  .poem figcaption {
+    margin-bottom: 0.8rem;
+  }
+
+  .poem-lines {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(1.5rem, 6vw, 4rem);
+    line-height: 1.55;
+  }
+
+  .poem-head {
+    margin: 0 0 0.8rem;
+    line-height: 1.3;
+  }
+
+  .poem-lines [dir='rtl'] {
+    text-align: right;
   }
 </style>

@@ -21,6 +21,83 @@
     "he": "סדרת לימוד שיצרתי והעברתי במבוע חיפה, בשני מפגשים: 'או למה לתרגם את אותו השיר 88 פעמים'. השם הופך את המנהג לקרוא את פרשת השבוע 'שניים מקרא ואחד תרגום'. רוב הקרדיט לדאגלס הופשטטר ולספרו Le Ton beau de Marot: השווינו תרגומים של בני אדם ושל מודלי AI לאותם שירים, ושקלנו מה כל אחד מהם שומר ומה הוא מוותר."
   },
   "banner": "img/mabua-translation/translation-thumb.webp",
+  "flyer": "img/mabua-translation/translation-flyer.webp",
+  "poem": {
+    "caption": {
+      "en": "Marot's poem, and my translation of it",
+      "he": "השיר של מארו, והתרגום שלי"
+    },
+    "original": {
+      "title": "A une Damoyselle malade",
+      "by": "Clément Marot",
+      "lang": "fr",
+      "lines": [
+        "Ma mignonne,",
+        "Je vous donne",
+        "Le bon jour;",
+        "Le séjour",
+        "C’est prison.",
+        "Guérison",
+        "Recouvrez,",
+        "Puis ouvrez",
+        "Votre porte",
+        "Et qu’on sorte",
+        "Vitement,",
+        "Car Clément",
+        "Le vous mande.",
+        "Va, friande",
+        "De ta bouche,",
+        "Qui se couche",
+        "En danger",
+        "Pour manger",
+        "Confitures;",
+        "Si tu dures",
+        "Trop malade,",
+        "Couleur fade",
+        "Tu prendras,",
+        "Et perdras",
+        "L’embonpoint.",
+        "Dieu te doint",
+        "Santé bonne,",
+        "Ma mignonne."
+      ]
+    },
+    "translation": {
+      "title": "יקירה",
+      "by": "ת: ניב שפירא",
+      "lang": "he",
+      "lines": [
+        "יַקִּירָה,",
+        "שְׂאִי בְּרָכָה",
+        "וְכָל טוּב.",
+        "זֶהוּ כְּלוּב",
+        "רִתּוּקֵךְ.",
+        "בְּרִיאוּתֵךְ",
+        "תִּשְׁתַּפֵּר,",
+        "אָז מַהֵר",
+        "צְאִי מִכָּאן",
+        "כְּבָר מוּכָן",
+        "הַפֶּתַח,",
+        "קלֶמאן לָךְ",
+        "מְצַפֶּה.",
+        "וּבַפֶּה",
+        "טַעַם מַר,",
+        "כִּי הַכַּר",
+        "מְסֻכָּן",
+        "לְלֹא מָן",
+        "וְרִבָּה –",
+        "וְלֹא בָּא",
+        "הַמַּרְפֵּא",
+        "הֵן יִרְפֶּה",
+        "גּוֹן עוֹרֵךְ",
+        "קִמּוּרֵךְ",
+        "יִשְׁתַּפֵּל.",
+        "שְׁמוֹר נָא אֵל",
+        "מִצָּרָה,",
+        "יַקִּירָה."
+      ]
+    }
+  },
   "sessions": [
     {
       "title": {
@@ -38,19 +115,10 @@
         "he": "מפגש II · כתוב בעפרון בקרון החתום"
       },
       "text": {
-        "en": "Dan Pagis's six-line poem and three translations of it (Stephen Mitchell, T. Carmi, Michel Garl), read with Dori Manor's essay on what each translator kept; then a poem written in English in Hebrew letters, and my translation of it into Hebrew in English letters.",
-        "he": "שש השורות של דן פגיס ושלושה תרגומים שלהן (סטיבן מיטשל, ט' כרמי, מישל גארל), לצד המסה של דורי מנור על מה שכל מתרגם שמר; ואז שיר שנכתב באנגלית באותיות עבריות, והתרגום שלי שלו לעברית באותיות לטיניות."
+        "en": "Dan Pagis's six-line poem and three translations of it (Stephen Mitchell, T. Carmi, Michel Garl), read with Dori Manor's essay on what each translator kept; then 'El Eretz Tzvi' by Yael Statman, and my translation of it.",
+        "he": "שש השורות של דן פגיס ושלושה תרגומים שלהן (סטיבן מיטשל, ט' כרמי, מישל גארל), לצד המסה של דורי מנור על מה שכל מתרגם שמר; ואז 'אל ארץ צבי' של יעל סטטמן, והתרגום שלי שלו."
       }
     }
   ],
-  "media": [
-    {
-      "src": "img/mabua-translation/translation-flyer.webp",
-      "type": "image"
-    },
-    {
-      "src": "img/mabua-translation/niv-marot-translation.webp",
-      "type": "image"
-    }
-  ]
+  "media": []
 }
