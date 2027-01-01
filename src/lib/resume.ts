@@ -26,7 +26,6 @@ const WORK_IDS = [
 
 const MABUA = { en: 'Mabua Haifa', he: 'מבוע חיפה' };
 
-
 // His seminar paper on DORA, kept on the site: the picture is the paper's own map of the maze.
 const DORA = { en: 'Seminar paper: DORA in a mouse labyrinth', he: 'עבודה סמינריונית: DORA במבוך עכברים' };
 

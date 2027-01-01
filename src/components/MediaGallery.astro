@@ -29,14 +29,14 @@ function cssRatio(ratio?: string): string {
     return item.embed ? (
       <iframe
         class:list={[shape]}
-        style={`aspect-ratio:${ratio}`}
+        style={`--ratio:${ratio};aspect-ratio:var(--ratio)`}
         src={item.src}
         allowfullscreen
         allow="autoplay; fullscreen; picture-in-picture"
         loading="lazy"
       />
     ) : (
-      <video class:list={[shape]} style={`aspect-ratio:${ratio}`} controls>
+      <video class:list={[shape]} style={`--ratio:${ratio};aspect-ratio:var(--ratio)`} controls>
         <source src={`/${item.src}`} type="video/mp4" />
       </video>
     );

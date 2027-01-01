@@ -61,9 +61,8 @@
   /* The tallest a picture or video may be: the window's height, less a margin, so it is seen whole
      without scrolling. */
   --fit-height: calc(100svh - 3rem);
-  /* And never taller than this, however tall the window: pictures sit in the page, not over it. */
-  --picture-max: 34rem;
-  --picture-height: min(var(--picture-max), var(--fit-height));
+  /* And never taller than 34rem, however tall the window: pictures sit in the page, not over it. */
+  --picture-height: min(34rem, var(--fit-height));
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --wrap: 70rem;
 }
@@ -524,13 +523,13 @@ a:hover .arrow {
   max-height: var(--picture-height);
 }
 
-/* Videos keep their shape too, so a height limit becomes a width limit. */
-.media > iframe {
-  max-width: calc(var(--fit-height) * 16 / 9);
+/* Videos keep their shape too (--ratio, set per video), so a height limit becomes a width limit. */
+.media > :is(iframe, video) {
+  max-width: calc(var(--fit-height) * (var(--ratio)));
 }
 
 .media .is-portrait {
-  max-width: min(25rem, calc(var(--fit-height) * 9 / 16));
+  max-width: min(25rem, calc(var(--fit-height) * (var(--ratio))));
 }
 
 /* --------------------------------------------------------------------------

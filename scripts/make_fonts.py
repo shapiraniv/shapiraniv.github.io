@@ -251,6 +251,8 @@ def accent_marks(kind: str, cx: float, top: float, pen_w: float) -> list[tuple]:
 def accented_glyphs(letters: dict[str, "Letter"], scale: float, side: int, pen_w: float) -> dict[str, tuple]:
     out = {}
     for char, (base, kind) in ACCENTED.items():
+        if base not in letters:  # not this font's script (the Hebrew fonts)
+            continue
         letter = letters[base]
         s = scale * letter.size
         width = letter.mask.shape[1] * s
@@ -417,9 +419,7 @@ def make_font(rows: list[list[Letter]], height_rows: list[int], target: int, fam
     for letter, own_scale in extra or []:
         glyphs[letter.char] = draw_glyph(letter, own_scale(scale) if callable(own_scale) else own_scale, side, side)
     glyphs.update(punctuation(pen_w))
-    letters = {l.char: l for l in all_letters}
-    if "e" in letters:
-        glyphs.update(accented_glyphs(letters, scale, side, pen_w))
+    glyphs.update(accented_glyphs({l.char: l for l in all_letters}, scale, side, pen_w))
     build(family, style, out_name, glyphs, space=round(target * 0.42))
     return scale
 

@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { publications } from '../data/publications';
 import { getSubstackPosts } from '../lib/substack';
 import { useTranslations } from '../i18n/utils';
+import { oneLine } from '../lib/paragraphs';
 
 export const GET: APIRoute = async ({ site }) => {
   const t = useTranslations('en');
@@ -16,6 +17,7 @@ export const GET: APIRoute = async ({ site }) => {
   const allWorks = (await getCollection('works')).map((w) => w.data).sort((a, b) => b.year.localeCompare(a.year));
   const works = allWorks.filter((w) => w.kind === 'graphics');
   const community = allWorks.filter((w) => w.kind === 'community');
+  const workLine = (w: (typeof allWorks)[number]) => `- [${w.title.en}](${url(`/${w.id}/`)}) (${w.year}): ${oneLine(w.description.en)}`;
   const posts = await getSubstackPosts();
 
   const lines = [
@@ -35,12 +37,12 @@ export const GET: APIRoute = async ({ site }) => {
     ...posts.map((p) => `- [${p.title}](${p.link}) (${p.year})`),
     '',
     '## Community',
-    "Niv co-leads Mabua Haifa (https://linktr.ee/mabua.haifa), a liberal Jewish study community, for which he created the learning series 'Almost' (near misses and longing, through poetry, mathematics, music and psychoanalysis) and 'Twice Translation, Once Scripture' (why the same poem is translated again and again, from Hofstadter's translators to AI models).",
-    ...community.map((w) => `- [${w.title.en}](${url(`/${w.id}/`)}) (${w.year}): ${w.description.en.replace(/\n\n/g, ' ')}`),
+    'Niv co-leads Mabua Haifa (https://linktr.ee/mabua.haifa), a liberal Jewish study community.',
+    ...community.map(workLine),
     '',
     '## Earlier work and side projects: animation and design',
     'Before turning to AI policy, Niv worked in 3D animation and design: client work and his own short films.',
-    ...works.map((w) => `- [${w.title.en}](${url(`/${w.id}/`)}) (${w.year}): ${w.description.en.replace(/\n\n/g, ' ')}`),
+    ...works.map(workLine),
     '',
     '## Elsewhere',
     '- [LinkedIn](https://www.linkedin.com/in/niv-shapira/)',
