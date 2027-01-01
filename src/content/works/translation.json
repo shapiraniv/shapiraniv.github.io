@@ -17,8 +17,8 @@
     ]
   },
   "description": {
-    "en": "A learning series I created and taught for Mabua Haifa, in two meetings: 'or why translate the same poem 88 times'. The title turns around the custom of reading the weekly Torah portion twice in the original and once in translation. Much of the credit goes to Douglas Hofstadter and his book Le Ton beau de Marot: we compared human and AI translations of the same poems and weighed what each one keeps and gives up.",
-    "he": "סדרת לימוד שיצרתי והעברתי במבוע חיפה, בשני מפגשים: 'או למה לתרגם את אותו השיר 88 פעמים'. השם הופך את המנהג לקרוא את פרשת השבוע 'שניים מקרא ואחד תרגום'. רוב הקרדיט לדאגלס הופשטטר ולספרו Le Ton beau de Marot: השווינו תרגומים של בני אדם ושל מודלי AI לאותם שירים, ושקלנו מה כל אחד מהם שומר ומה הוא מוותר."
+    "en": "A learning series in two meetings that I created and taught for Mabua Haifa, subtitled 'or why translate the same poem 88 times'. The title turns around the custom of reading the weekly Torah portion twice in the original and once in translation. Much of the credit goes to Douglas Hofstadter and his book Le Ton beau de Marot: we compared human and AI translations of the same poems and weighed what each one keeps and gives up.",
+    "he": "סדרת לימוד בשני מפגשים שיצרתי והעברתי במבוע חיפה, ושמה המשני 'או למה לתרגם את אותו השיר 88 פעמים'. השם הופך את המנהג לקרוא את פרשת השבוע 'שניים מקרא ואחד תרגום'. רוב הקרדיט לדאגלס הופשטטר ולספרו Le Ton beau de Marot: השווינו תרגומים של בני אדם ושל מודלי AI לאותם שירים, ושקלנו מה כל אחד מהם שומר ומה הוא מוותר."
   },
   "banner": "img/mabua-translation/translation-thumb.webp",
   "flyer": "img/mabua-translation/translation-flyer.webp",
