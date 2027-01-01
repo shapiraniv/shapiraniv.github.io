@@ -8,8 +8,8 @@
    Anything he hasn't written (e.g. %, #, the geresh ׳) falls through to the next font in the stack. */
 @font-face {
   font-family: 'Niv Hand';
-  src: url('/fonts/niv-hand-latin.woff2?v=6') format('woff2');
-  unicode-range: U+0020-007E, U+00B7, U+2013-2014, U+2019, U+2190, U+2192;
+  src: url('/fonts/niv-hand-latin.woff2?v=7') format('woff2');
+  unicode-range: U+0020-007E, U+00B7, U+00E0-00FC, U+2013-2014, U+2019, U+2190, U+2192;
   font-display: swap;
 }
 /* Hebrew is set in his cursive everywhere (Niv, 2026-12-22). His Hebrew print font is still built
@@ -22,8 +22,8 @@
 }
 @font-face {
   font-family: 'Niv Hand Cursive';
-  src: url('/fonts/niv-hand-latin.woff2?v=6') format('woff2');
-  unicode-range: U+0020-007E, U+00B7, U+2013-2014, U+2019, U+2190, U+2192;
+  src: url('/fonts/niv-hand-latin.woff2?v=7') format('woff2');
+  unicode-range: U+0020-007E, U+00B7, U+00E0-00FC, U+2013-2014, U+2019, U+2190, U+2192;
   font-display: swap;
 }
 @font-face {
@@ -58,6 +58,11 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* The uneven corners of a picture frame drawn by hand (pictures, the viewer, diagrams' screens). */
   --radius-frame: 7px 3px 8px 2px / 3px 8px 2px 7px;
+  /* The tallest a picture or video may be: the window's height, less a margin, so it is seen whole
+     without scrolling. */
+  --fit-height: calc(100svh - 3rem);
+  /* And never taller than 34rem, however tall the window: pictures sit in the page, not over it. */
+  --picture-height: min(34rem, var(--fit-height));
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --wrap: 70rem;
 }
@@ -440,6 +445,15 @@ a:hover .arrow {
   max-width: 40rem;
 }
 
+/* A work's description can run to a few paragraphs (a blank line in its text starts one). */
+.work-detail .lead > p {
+  margin: 0;
+}
+
+.work-detail .lead > p + p {
+  margin-top: 0.9rem;
+}
+
 .media {
   display: grid;
   gap: clamp(0.9rem, 2vw, 1.4rem);
@@ -452,8 +466,70 @@ a:hover .arrow {
   background: #f5f5f3;
 }
 
+/* A page's title block with a picture at the top of its other side: a product's logo (its card),
+   a learning series' flyer (--flyer, larger; it opens in the picture viewer). */
+.head-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.head-aside > :not(.head-aside-pic) {
+  grid-column: 1;
+}
+
+.head-aside-pic {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: clamp(4.5rem, 12vw, 8rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-top: 1.6rem;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-frame);
+}
+
+.head-aside-pic--flyer {
+  width: clamp(7rem, 20vw, 14rem);
+}
+
+/* On a phone the picture stays beside the title (and the line under it) alone; the text marked
+   .head-aside-below (a series' description) runs the full width beneath. A product's tagline stays
+   beside its small logo (Niv preferred it so). */
+@media (max-width: 40rem) {
+  .head-aside-pic {
+    grid-row: 1 / span 2;
+  }
+
+  .head-aside > .head-aside-below {
+    grid-column: 1 / -1;
+  }
+}
+
+.head-aside-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pictures keep their shape and stop at the cap, or the window's height if that is less. */
+.media > img {
+  width: auto;
+  max-width: 100%;
+  max-height: var(--picture-height);
+}
+
+/* Videos keep their shape too (--ratio, set per video), so a height limit becomes a width limit. */
+.media > :is(iframe, video) {
+  max-width: calc(var(--fit-height) * (var(--ratio)));
+}
+
 .media .is-portrait {
-  max-width: 25rem;
+  max-width: min(25rem, calc(var(--fit-height) * (var(--ratio))));
 }
 
 /* --------------------------------------------------------------------------
@@ -481,6 +557,8 @@ a:hover .arrow {
 
 .pub-cover img {
   width: 100%;
+  max-height: var(--fit-height);
+  object-fit: contain;
 }
 
 @media (max-width: 36rem) {

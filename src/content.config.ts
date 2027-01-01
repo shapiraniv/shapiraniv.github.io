@@ -10,6 +10,8 @@ const worksCollection = defineCollection({
       he: z.string(),
     }),
     year: z.string(),
+    /** What kind of work: animation and design (the default), or community work such as Mabua Haifa's events. */
+    kind: z.enum(['graphics', 'community']).default('graphics'),
     tags: z.object({
       en: z.array(z.string()),
       he: z.array(z.string()),
@@ -19,6 +21,18 @@ const worksCollection = defineCollection({
       he: z.string(),
     }),
     banner: z.string(),
+    /** A flyer shown beside the title (learning series), instead of in the pictures below. */
+    flyer: z.string().optional(),
+    /** A poem beside its translation, line against line (both must have the same number of lines). */
+    poem: z
+      .object({
+        caption: z.object({ en: z.string(), he: z.string() }),
+        original: z.object({ title: z.string(), by: z.string(), lang: z.string(), lines: z.array(z.string()) }),
+        translation: z.object({ title: z.string(), by: z.string(), lang: z.string(), lines: z.array(z.string()) }),
+      })
+      .optional(),
+    /** A learning series' meetings, in order: a title and what the meeting covered (with its sources). */
+    sessions: z.array(z.object({ title: z.object({ en: z.string(), he: z.string() }), text: z.object({ en: z.string(), he: z.string() }) })).optional(),
     link: z.string().optional(),
     /** The words in the description that carry the link; without it the address is shown after the text. */
     linkText: z.object({ en: z.string(), he: z.string() }).optional(),

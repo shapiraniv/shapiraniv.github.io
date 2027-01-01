@@ -21,7 +21,7 @@ export interface ResumeProject {
 // Works shown in the margins; each hangs its banner (a small thumbnail made for this).
 const WORK_IDS = [
   'tamar-explainer-2', 'tamar-explainer', 'tamar-business-overview', 'declining-clot', 'niv-in-a-hood-logos',
-  'nini-gia', 'nini-games', 'the-lolluitar', 'waterclimbs', 'reincarnation', 'tabula-rasa', 'no-more-walking-to-school', 'al-af-shmo',
+  'nini-gia', 'nini-games', 'the-lolluitar', 'waterclimbs', 'reincarnation', 'tabula-rasa', 'no-more-walking-to-school', 'al-af-shmo', 'almost', 'translation', 'north-pole',
 ];
 
 const MABUA = { en: 'Mabua Haifa', he: 'מבוע חיפה' };

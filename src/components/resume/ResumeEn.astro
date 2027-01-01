@@ -64,6 +64,7 @@ const { p, posts } = Astro.props;
 
 <section class="cv-education">
   <h2 class="section-title section-title--strong">Education</h2>
+  <p><strong>MSc, Management Sciences</strong>, behavioural economics focus <span class="note">Tel Aviv University · 2026 – present, part-time</span></p>
   <p><strong>BSc, Mathematics and Cognitive Sciences</strong>, magna cum laude in Cognitive Sciences <span class="note">Hebrew University · 2021 – 2024</span></p>
   <p>Exchange semester <span class="note">National University of Singapore · 2023</span></p>
   <p><strong><a class="faint-link" href="https://www.hartman.org.il/program/hazon/" {...tabAttrs('https://www.hartman.org.il/program/hazon/')}>Hazon Leadership Initiative</a></strong> <span class="note">Shalom Hartman Institute · Pioneer cohort (Hazon Halutz) · 2024</span></p>
@@ -77,5 +78,11 @@ const { p, posts } = Astro.props;
 
 <section>
   <h2 class="section-title section-title--strong">Community</h2>
-  <p>I co-lead <CvLink p={p['mabua-haifa']}>Mabua Haifa</CvLink>, a liberal Jewish study community. I also train in Jiu Jitsu and play the guitar.</p>
+  <p>I co-lead <CvLink p={p['mabua-haifa']}>Mabua Haifa</CvLink>, a liberal Jewish study community: its events, online presence and partnerships. Highlights:</p>
+  <ul>
+    <li><CvLink p={p['almost']}>'Almost'</CvLink>, a learning series I created and taught, here and at Mabua Jerusalem: near misses and longing, through poetry, mathematics, music and psychoanalysis.</li>
+    <li><CvLink p={p['translation']}>'Twice Translation, Once Scripture'</CvLink>, a learning series I created and taught: why the same poem is translated again and again, from Hofstadter's translators to AI models.</li>
+    <li><CvLink p={p['north-pole']}>'The North Pole'</CvLink>, our largest event: an evening on polarisation in Haifa for Tisha B'Av 2025, with Prof. Noam Gidron and representatives of five of the city's communities. About 50 young people came.</li>
+  </ul>
+  <p>I also train in Jiu Jitsu and play the guitar.</p>
 </section>

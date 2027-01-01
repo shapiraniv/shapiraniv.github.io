@@ -1,0 +1,60 @@
+{
+  "id": "almost",
+  "title": {
+    "en": "Almost",
+    "he": "כמעט"
+  },
+  "year": "2023, 2025",
+  "kind": "community",
+  "tags": {
+    "en": [
+      "Mabua Jerusalem",
+      "Mabua Haifa",
+      "Learning series"
+    ],
+    "he": [
+      "מבוע ירושלים",
+      "מבוע חיפה",
+      "סדרת לימוד"
+    ]
+  },
+  "description": {
+    "en": "A learning series I created and taught, in three meetings: on near misses, longing and the almost, read through poetry, mathematics, music and psychoanalysis. I first taught it at Mabua Jerusalem in 2023, and again at Mabua Haifa in 2025.",
+    "he": "סדרת לימוד שיצרתי והעברתי, בשלושה מפגשים: על החמצה, שאיפה וה'כמעט', דרך שירה, מתמטיקה, מוזיקה ופסיכואנליזה. העברתי אותה לראשונה במבוע ירושלים ב־2023, ושוב במבוע חיפה ב־2025."
+  },
+  "banner": "img/mabua-almost/almost-thumb.webp",
+  "flyer": "img/mabua-almost/almost-flyer.webp",
+  "sessions": [
+    {
+      "title": {
+        "en": "I · It was almost worth it",
+        "he": "מפגש I · היה כמעט כדאי"
+      },
+      "text": {
+        "en": "Natan Zach's poems 'As Agreed' and 'Almost Good'; the I & U game from Douglas Hofstadter's Gödel, Escher, Bach, where the goal can never quite be reached; and the Tristan chord, the dissonance Wagner leaves unresolved for about three hours.",
+        "he": "'כמוסכם' ו'כמעט טוב' של נתן זך; משחק I & U מתוך 'גדל, אשר, באך' של דאגלס הופשטטר, שבו אי אפשר להגיע ליעד; ואקורד טריסטן, הדיסוננס שוואגנר משאיר בלי פתרון כשלוש שעות."
+      }
+    },
+    {
+      "title": {
+        "en": "II · Longing is a very big thing in life",
+        "he": "מפגש II · שאיפה היא דבר גדול מאוד בחיים"
+      },
+      "text": {
+        "en": "The mathematical limit, approaching without arriving; Yehuda Amichai's 'A Man's Life Is Very Long'; Adam Phillips's Missing Out, on frustration, satisfaction and the unlived life.",
+        "he": "הגבול המתמטי, התקרבות בלי הגעה; 'אדם חייו ארוכים מאוד' של יהודה עמיחי; 'החמצה' של אדם פיליפס, על תסכול, סיפוק והחיים שלא נחיו."
+      }
+    },
+    {
+      "title": {
+        "en": "III · We did not become one",
+        "he": "מפגש III · לא היינו לאחד"
+      },
+      "text": {
+        "en": "The wish to be one, from Genesis to Erich Fromm's The Art of Loving; completeness in mathematics and Gödel's incompleteness theorems; and translation as a longing for one perfect language, with Walter Benjamin, Vladimir Nabokov and Rudolf Pannwitz.",
+        "he": "הרצון להיות לאחד, מבראשית ועד 'אמנות האהבה' של אריך פרום; שלמות במתמטיקה ומשפטי האי־שלמות של גדל; ותרגום כערגה לשפה שלמה אחת, עם ולטר בנימין, ולדימיר נבוקוב ורודולף פאנוויץ."
+      }
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,124 @@
+{
+  "id": "translation",
+  "title": {
+    "en": "Twice Translation, Once Scripture",
+    "he": "שניים תרגום אחד מקרא"
+  },
+  "year": "2025",
+  "kind": "community",
+  "tags": {
+    "en": [
+      "Mabua Haifa",
+      "Learning series"
+    ],
+    "he": [
+      "מבוע חיפה",
+      "סדרת לימוד"
+    ]
+  },
+  "description": {
+    "en": "A learning series in two meetings that I created and taught for Mabua Haifa, subtitled 'or why translate the same poem 88 times'. The title turns around the custom of reading the weekly Torah portion twice in the original and once in translation. Much of the credit goes to Douglas Hofstadter and his book Le Ton beau de Marot: we compared human and AI translations of the same poems and weighed what each one keeps and gives up.",
+    "he": "סדרת לימוד בשני מפגשים שיצרתי והעברתי במבוע חיפה, ושמה המשני 'או למה לתרגם את אותו השיר 88 פעמים'. השם הופך את המנהג לקרוא את פרשת השבוע 'שניים מקרא ואחד תרגום'. רוב הקרדיט לדאגלס הופשטטר ולספרו Le Ton beau de Marot: השווינו תרגומים של בני אדם ושל מודלי AI לאותם שירים, ושקלנו מה כל אחד מהם שומר ומה הוא מוותר."
+  },
+  "banner": "img/mabua-translation/translation-thumb.webp",
+  "flyer": "img/mabua-translation/translation-flyer.webp",
+  "poem": {
+    "caption": {
+      "en": "Marot's poem, and my translation of it",
+      "he": "השיר של מארו, והתרגום שלי"
+    },
+    "original": {
+      "title": "A une Damoyselle malade",
+      "by": "Clément Marot",
+      "lang": "fr",
+      "lines": [
+        "Ma mignonne,",
+        "Je vous donne",
+        "Le bon jour;",
+        "Le séjour",
+        "C’est prison.",
+        "Guérison",
+        "Recouvrez,",
+        "Puis ouvrez",
+        "Votre porte",
+        "Et qu’on sorte",
+        "Vitement,",
+        "Car Clément",
+        "Le vous mande.",
+        "Va, friande",
+        "De ta bouche,",
+        "Qui se couche",
+        "En danger",
+        "Pour manger",
+        "Confitures;",
+        "Si tu dures",
+        "Trop malade,",
+        "Couleur fade",
+        "Tu prendras,",
+        "Et perdras",
+        "L’embonpoint.",
+        "Dieu te doint",
+        "Santé bonne,",
+        "Ma mignonne."
+      ]
+    },
+    "translation": {
+      "title": "יקירה",
+      "by": "ת: ניב שפירא",
+      "lang": "he",
+      "lines": [
+        "יַקִּירָה,",
+        "שְׂאִי בְּרָכָה",
+        "וְכָל טוּב.",
+        "זֶהוּ כְּלוּב",
+        "רִתּוּקֵךְ.",
+        "בְּרִיאוּתֵךְ",
+        "תִּשְׁתַּפֵּר,",
+        "אָז מַהֵר",
+        "צְאִי מִכָּאן",
+        "כְּבָר מוּכָן",
+        "הַפֶּתַח,",
+        "קלֶמאן לָךְ",
+        "מְצַפֶּה.",
+        "וּבַפֶּה",
+        "טַעַם מַר,",
+        "כִּי הַכַּר",
+        "מְסֻכָּן",
+        "לְלֹא מָן",
+        "וְרִבָּה –",
+        "וְלֹא בָּא",
+        "הַמַּרְפֵּא",
+        "הֵן יִרְפֶּה",
+        "גּוֹן עוֹרֵךְ",
+        "קִמּוּרֵךְ",
+        "יִשְׁתַּפֵּל.",
+        "שְׁמוֹר נָא אֵל",
+        "מִצָּרָה,",
+        "יַקִּירָה."
+      ]
+    }
+  },
+  "sessions": [
+    {
+      "title": {
+        "en": "I · Form or content?",
+        "he": "מפגש I · צורה או תוכן?"
+      },
+      "text": {
+        "en": "Clément Marot's 16th-century 'A une Damoyselle malade' and the 'cage' of rules Hofstadter finds in it (28 lines of three syllables, rhyming couplets, the poet's own name inside the poem); translations by Hofstadter, David Moser, Robert French and others, a Hebrew one by Aminadav Dykman, my own Hebrew translations, and translations by AI models (ChatGPT, Gemini and Claude, October 2025); then the Tao Te Ching, chapter 13, in Hebrew and English.",
+        "he": "'לעלמה חולה' של קלמאן מארו, מהמאה ה־16, וה'כלוב' של חוקים שהופשטטר מוצא בו (28 שורות בנות שלוש הברות, חריזה זוגית, שם המשורר בתוך השיר); תרגומים של הופשטטר, דייוויד מוזר, רוברט פרנץ' ואחרים, תרגום לעברית של עמינדב דיקמן, התרגומים שלי לעברית, ותרגומים של מודלי AI (ChatGPT,‏ Gemini ו־Claude, אוקטובר 2025); ואז הדאו דה ג'ינג, שיר י\"ג, בעברית ובאנגלית."
+      }
+    },
+    {
+      "title": {
+        "en": "II · Written in pencil in the sealed railway car",
+        "he": "מפגש II · כתוב בעפרון בקרון החתום"
+      },
+      "text": {
+        "en": "Dan Pagis's six-line poem and three translations of it (Stephen Mitchell, T. Carmi, Michel Garl), read with Dori Manor's essay on what each translator kept; then 'El Eretz Tzvi' by Yael Statman, and my translation of it.",
+        "he": "שש השורות של דן פגיס ושלושה תרגומים שלהן (סטיבן מיטשל, ט' כרמי, מישל גארל), לצד המסה של דורי מנור על מה שכל מתרגם שמר; ואז 'אל ארץ צבי' של יעל סטטמן, והתרגום שלי שלו."
+      }
+    }
+  ],
+  "media": []
+}
