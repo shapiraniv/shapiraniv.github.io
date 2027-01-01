@@ -35,7 +35,7 @@ if (poem && poem.original.lines.length !== poem.translation.lines.length) {
     <div class:list={[{ 'head-aside': workData.flyer }]} data-reveal>
       {workData.flyer && (
         <a class="head-aside-pic head-aside-pic--flyer" href={`/${workData.flyer}`} data-caption={workData.title[lang]}>
-          <img src={`/${workData.flyer}`} alt={workData.title[lang]} />
+          <img src={`/${workData.flyer}`} alt={`Flyer: ${workData.title[lang]}`} />
         </a>
       )}
       <h1>{workData.title[lang]}</h1>
